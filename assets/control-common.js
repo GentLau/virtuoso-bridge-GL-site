@@ -314,7 +314,7 @@
     if (path.startsWith('/flow')) return 'flow';
     if (path.startsWith('/register')) return 'register';
     if (path.startsWith('/admin')) return 'admin';
-    if (path.startsWith('/announcements')) return 'announcements';
+    if (path.startsWith('/virtuoso-bridge-GL-site/announcements')) return 'announcements';
     return '';
   }
 

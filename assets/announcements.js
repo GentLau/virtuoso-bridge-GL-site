@@ -141,7 +141,7 @@
     state.error = '';
     renderFeed();
     try {
-      const res = await requestJSON('/announcements/data', {
+      const res = await requestJSON('/virtuoso-bridge-GL-site/announcements/data', {
         headers: { Accept: 'application/json' },
       });
       const payload = (res && res.data) ? res.data : (res || {});
