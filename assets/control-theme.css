@@ -1,0 +1,431 @@
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--muted);
+  background: var(--card);
+  font-size: 15px;
+  line-height: 1;
+  transition: border-color .16s, background .16s, color .16s, transform .16s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary2);
+  transform: rotate(12deg);
+}
+
+.topbar {
+  position: relative;
+  z-index: 40;
+}
+
+html[data-theme="dark"] body {
+  background: var(--page-background);
+}
+
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .gate-card,
+html[data-theme="dark"] .gate-close,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .management-panel,
+html[data-theme="dark"] .mode-body,
+html[data-theme="dark"] .advanced,
+html[data-theme="dark"] .advanced-body,
+html[data-theme="dark"] .config-summary-group,
+html[data-theme="dark"] .registry-json-list details,
+html[data-theme="dark"] .registry-json-list pre,
+html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .detail-scroll {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--card);
+}
+
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .gate-close {
+  background: var(--surface-hover);
+}
+
+html[data-theme="dark"] .config-summary-body,
+html[data-theme="dark"] .registry-json-list pre,
+html[data-theme="dark"] .detail-scroll {
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .gate-overlay {
+  background: color-mix(in srgb, var(--shadow-color) 70%, transparent);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  border-color: var(--line2);
+  color: var(--ink);
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--soft);
+}
+
+html[data-theme="dark"] input:hover,
+html[data-theme="dark"] select:hover,
+html[data-theme="dark"] textarea:hover {
+  border-color: color-mix(in srgb, var(--muted) 45%, var(--line2));
+}
+
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .field-help,
+html[data-theme="dark"] .mode-desc,
+html[data-theme="dark"] .registry-json-list summary,
+html[data-theme="dark"] .registry-json-list pre,
+html[data-theme="dark"] .comparison-row strong,
+html[data-theme="dark"] .comparison-result,
+html[data-theme="dark"] .confirm-row label,
+html[data-theme="dark"] .trust-guide strong,
+html[data-theme="dark"] .trust-guide ul {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .field-help,
+html[data-theme="dark"] .mode-desc,
+html[data-theme="dark"] .comparison-result {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .mode-option > input:checked + .mode-body {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+
+html[data-theme="dark"] .mode-name {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .mode-desc {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .mode-dot {
+  border-color: var(--line2);
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .icon-btn {
+  border-color: var(--line2);
+  color: var(--ink);
+  background: var(--surface-hover);
+}
+
+html[data-theme="dark"] .btn-secondary:hover,
+html[data-theme="dark"] .icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary2);
+  background: var(--purple-soft);
+}
+
+html[data-theme="dark"] .notice.success {
+  border-color: var(--success-border);
+  color: var(--success-ink);
+  background: var(--success-surface);
+}
+
+html[data-theme="dark"] .notice {
+  border-color: var(--line2);
+  color: var(--muted);
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .notice.warning {
+  border-color: color-mix(in srgb, var(--warning-border) 38%, transparent);
+  color: var(--warning-ink);
+  background: var(--warn-bg);
+}
+
+html[data-theme="dark"] .notice.danger,
+html[data-theme="dark"] .error-list li,
+html[data-theme="dark"] .form-error {
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+}
+
+html[data-theme="dark"] .warning-list li {
+  border-left-color: var(--warn);
+  color: var(--warning-ink);
+  background: var(--warn-bg);
+}
+
+html[data-theme="dark"] .trust-guides,
+html[data-theme="dark"] .trust-guide + .trust-guide,
+html[data-theme="dark"] .tech-details pre {
+  border-color: var(--line);
+  color: var(--muted);
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .trust-guides h3,
+html[data-theme="dark"] .trust-guide strong {
+  color: var(--primary2);
+}
+
+html[data-theme="dark"] .comparison-row {
+  border-top-color: var(--line);
+}
+
+html[data-theme="dark"] .comparison-row strong,
+html[data-theme="dark"] .comparison-result {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .detail-scroll {
+  scrollbar-color: color-mix(in srgb, var(--soft) 55%, var(--subtle)) var(--subtle);
+}
+
+html[data-theme="dark"] .detail-scroll::-webkit-scrollbar-track {
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .detail-scroll::-webkit-scrollbar-thumb {
+  border-color: var(--subtle);
+  background: color-mix(in srgb, var(--soft) 55%, var(--subtle));
+}
+
+html[data-theme="dark"] .gate-card {
+  box-shadow: 0 26px 70px color-mix(in srgb, var(--shadow-color) 50%, transparent);
+}
+
+html[data-theme="dark"] .progress-panel {
+  border-color: var(--line);
+  background: var(--card);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow-color) 28%, transparent);
+}
+
+html[data-theme="dark"] .step-marker {
+  border-color: var(--line2);
+  color: var(--muted);
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .complete .step-marker {
+  border-color: var(--success-border);
+  color: var(--success-icon);
+  background: var(--success-bg);
+}
+
+html[data-theme="dark"] .complete .step-copy strong {
+  color: var(--success-ink);
+}
+
+html[data-theme="dark"] .step-copy strong {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .step-copy span {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .flow-guide {
+  border-color: var(--purple-border);
+  background: var(--purple-soft);
+}
+
+html[data-theme="dark"] .flow-guide-label span {
+  color: var(--primary2);
+  background: var(--primary-bg);
+}
+
+html[data-theme="dark"] .safety-note {
+  border-color: var(--success-border);
+  color: var(--success-ink);
+  background: var(--success-surface);
+}
+
+html[data-theme="dark"] .safety-note b {
+  background: var(--success-icon-bg);
+}
+
+html[data-theme="dark"] .token-generate-btn {
+  border-color: var(--line2);
+  color: var(--primary2);
+  background: var(--surface-hover);
+}
+
+html[data-theme="dark"] .role-config-panel {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--card);
+}
+
+html[data-theme="dark"] .advanced-group h3,
+html[data-theme="dark"] .advanced-subgroup h4 {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .diff-row {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--card);
+}
+
+html[data-theme="dark"] .kv dd,
+html[data-theme="dark"] .editor-section-head,
+html[data-theme="dark"] .diff-box h3 {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .diff-box,
+html[data-theme="dark"] .diff-row {
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .diff-box {
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .badge:not(.ok):not(.warn):not(.danger):not(.info) {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+html[data-theme="dark"] .config-preview {
+  border-color: var(--line2);
+  color: var(--ink);
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .registry-table thead th {
+  color: var(--muted);
+  background: var(--subtle);
+}
+
+html[data-theme="dark"] .token-save-reminder {
+  background: linear-gradient(135deg, var(--purple-surface-tint), var(--purple-surface-fade));
+}
+
+html[data-theme="dark"] .token-save-reminder>strong,
+html[data-theme="dark"] .token-save-value {
+  color: var(--primary2);
+}
+
+html[data-theme="dark"] .token-save-reminder>p {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .token-save-line {
+  border-color: var(--line2);
+  background: var(--card);
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+.shell {
+  width: min(1500px, calc(100% - 40px));
+  padding: 0 0 56px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 61px;
+  margin: 0 calc(50% - 50vw) 28px;
+  padding: 0 max(20px, calc((100vw - 1500px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-theme="dark"] .topbar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+.brand {
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: .98rem;
+  font-weight: 750;
+  letter-spacing: -.02em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 25px;
+  height: 21px;
+  flex: none;
+}
+
+.brand-wordmark {
+  white-space: nowrap;
+}
+
+.brand-wordmark .gl {
+  color: var(--violet);
+}
+
+.topbar-actions {
+  gap: 9px;
+}
+
+.theme-toggle {
+  min-height: 36px;
+  font-size: .8rem;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  color: var(--muted);
+  background: var(--card);
+}
+
+.theme-toggle:hover {
+  color: var(--primary2);
+}
+
+html[data-theme="dark"] .theme-toggle {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+@media (max-width: 780px) {
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .topbar {
+    height: 61px;
+    margin: 0 -16px 20px;
+    padding: 0 16px;
+  }
+
+  .brand-wordmark {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .brand-wordmark {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+}

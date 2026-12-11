@@ -1,0 +1,760 @@
+/* Single color source for the docs frontend. Component CSS consumes tokens only. */
+:root,
+html[data-theme="light"] {
+  --palette-legacy-accent: #5b4ce6;
+  --palette-silicon-accent: #c85c1b;
+  --palette-edagreen-accent: #0f8a62;
+  --palette-porcelain-accent: #1c2028;
+  --palette-swatch-border: rgb(128 128 128 / 30%);
+  --mask-visible: #fff;
+  --mask-hidden: #000;
+  --danger-button-ink: var(--white);
+  --tab-shadow: 0 1px 4px rgb(15 23 42 / 8%);
+  --modal-backdrop: rgb(13 17 23 / 56%);
+  --dialog-backdrop: rgb(14 18 35 / 40%);
+
+  /* Fixed artwork colors for generated mock attachments. */
+  --mock-image-bg: #f7f8fc;
+  --mock-image-ink: #18213a;
+  --mock-image-muted: #54637a;
+  --mock-image-grid: #dbe0ec;
+  --mock-image-accent: #5749d6;
+  --mock-image-accent-bg: #efedff;
+  --mock-image-accent-ink: #5145ce;
+
+  --bg: var(--color-f3f5fa);
+  --card: var(--color-ffffff);
+  --subtle: var(--color-f8f9fc);
+  --ink: var(--color-172033);
+  --muted: var(--color-667085);
+  --soft: var(--color-98a2b3);
+  --line: var(--color-e4e7ec);
+  --line2: var(--color-d0d5dd);
+  --card-border: var(--color-ffffff-alpha-0940);
+  --field-label: var(--color-344054);
+  --field-help: var(--muted);
+  --field-placeholder: var(--color-b0b7c3);
+  --primary-shadow: 0 8px 18px var(--color-5b4ce6-alpha-0220);
+  --primary: var(--palette-legacy-accent);
+  --primary2: #4638c8;
+  --primary-bg: #efedff;
+  --violet: #5b4ce6;
+  --primary-border: color-mix(in srgb, var(--primary) 20%, transparent);
+  --primary-border-strong: color-mix(
+    in srgb,
+    var(--primary) 22%,
+    transparent
+  );
+  --primary-outline-strong: color-mix(
+    in srgb,
+    var(--primary) 35%,
+    transparent
+  );
+  --primary-focus-ring: color-mix(
+    in srgb,
+    var(--primary) 12%,
+    transparent
+  );
+  --page-background:
+    radial-gradient(
+      circle at 8% 4%,
+      var(--color-5b4ce6-alpha-0100),
+      transparent 25rem
+    ),
+    radial-gradient(
+      circle at 96% 0,
+      rgb(var(--blue-accent-rgb) / 8%),
+      transparent 22rem
+    ),
+    var(--bg);
+  --shadow: 0 18px 48px var(--color-1b233d-alpha-0090);
+
+  /* Shared site aliases consumed by the landing and guide pages. */
+  --bg-deep: #eef1f6;
+  --panel: var(--card);
+  --border: var(--line2);
+  --line-2: var(--line2);
+  --line-strong: var(--line2);
+  --dim: var(--muted);
+  --white: #fff;
+  --shadow-color: var(--color-1b233d);
+  --surface-secondary: var(--subtle);
+  --surface-hover: #eef2f8;
+  --surface-route: #f3f5fa;
+  --surface-toolbar: var(--subtle);
+  --text-interactive: var(--muted);
+  --text-mid: var(--soft);
+  --text-code: var(--color-344054);
+  --surface-code: var(--color-eef0f4);
+  --blue: var(--primary);
+  --blue-deep: var(--primary2);
+  --blue-2: var(--primary2);
+  --blue-3: var(--purple-highlight);
+  --site-accent-ink: var(--purple-ink);
+  --blue-soft: var(--primary2);
+  --orange: var(--orange-strong);
+  --orange-number: var(--orange-strong);
+  --green: var(--success);
+  --yellow: var(--orange-solid);
+  --teal: #0f766e;
+  --print-bg: #fff;
+  --print-ink: #111;
+  --print-muted: #222;
+  --print-line: #ccc;
+  --print-code-bg: #f6f8fa;
+  /*
+   * Green family owner. Three anchors only:
+   * ink text, solid accent, pale wash. All remaining green roles below
+   * are derived with alpha compositing or color-mix.
+   */
+  --green-ink: #37604f;
+  --green-solid: #16815d;
+  --green-pale: #dff5ea;
+  --green-solid-rgb: 22 129 93;
+  --green-pale-rgb: 223 245 234;
+  --green-mid: color-mix(in srgb, var(--green-solid) 38%, var(--green-pale));
+  --success: var(--green-solid);
+  --success-bg: rgb(var(--green-pale-rgb) / 66%);
+  --success-surface: rgb(var(--green-pale-rgb) / 40%);
+  --success-border: rgb(var(--green-solid-rgb) / 16%);
+  --success-ink: var(--green-ink);
+  --success-icon: var(--green-solid);
+  --success-icon-bg: var(--green-pale);
+  --success-mid: var(--green-mid);
+  --success-line: color-mix(in srgb, var(--green-mid) 73%, transparent);
+  --red-ink: #89283a;
+  --red-solid: #bf3349;
+  --red-pale: #fff1f3;
+  --red-solid-rgb: 191 51 73;
+  --danger: var(--red-solid);
+  --danger-bg: var(--red-pale);
+  --danger-ink: var(--red-ink);
+  --danger-solid: var(--red-solid);
+  --danger-border: rgb(var(--red-solid-rgb) / 30%);
+  --danger-surface: rgb(var(--red-solid-rgb) / 3%);
+  --danger-focus-ring: rgb(var(--red-solid-rgb) / 9%);
+  --orange-ink: #805121;
+  --orange-solid: #e7a54b;
+  --orange-pale: #fff8ec;
+  --orange-strong: #ad5a05;
+  --warn: var(--orange-strong);
+  --warn-bg: var(--orange-pale);
+  --warning-border: var(--orange-solid);
+  --warning-ink: var(--orange-ink);
+  --warning-surface: var(--orange-pale);
+  --warning-outline-strong: color-mix(
+    in srgb,
+    var(--warning-border) 30%,
+    transparent
+  );
+  --blue-accent: #2864a8;
+  --blue-ink: #45566e;
+  --blue-pale: #edf5ff;
+  --blue-slate: #eef1f5;
+  --blue-accent-rgb: 40 100 168;
+  --info: var(--blue-accent);
+  --info-bg: var(--blue-pale);
+  --info-border: rgb(var(--blue-accent-rgb) / 18%);
+  --info-surface: rgb(var(--blue-accent-rgb) / 4%);
+  --info-ink: var(--blue-ink);
+  --info-slate: var(--blue-slate);
+  /*
+   * Purple family shared by the Token save reminder and processing states.
+   * Brand color remains --primary; these tokens own the supporting roles.
+   */
+  --purple-ink: var(--color-2f2a63);
+  --purple-surface: var(--color-f8f7ff);
+  --purple-surface-tint: color-mix(
+    in srgb,
+    var(--primary) 5%,
+    var(--purple-surface)
+  );
+  --purple-surface-fade: color-mix(
+    in srgb,
+    var(--purple-surface) 50%,
+    var(--color-ffffff)
+  );
+  --purple-border: var(--color-dedaf8);
+  --purple-muted: color-mix(
+    in srgb,
+    var(--purple-ink) 55%,
+    var(--color-98a2b3)
+  );
+  --purple-heading: color-mix(
+    in srgb,
+    var(--primary) 70%,
+    var(--purple-ink)
+  );
+  --purple-step-edge: color-mix(
+    in srgb,
+    var(--primary) 75%,
+    var(--color-ffffff)
+  );
+  --purple-soft: color-mix(
+    in srgb,
+    var(--purple-border) 70%,
+    var(--color-ffffff)
+  );
+  --purple-divider: var(--purple-soft);
+  --purple-shadow: color-mix(
+    in srgb,
+    var(--purple-ink) 3.5%,
+    transparent
+  );
+  --purple-highlight: color-mix(
+    in srgb,
+    var(--primary) 23%,
+    var(--color-ffffff)
+  );
+  /*
+   * Contrast console shared by credential installation and CIW loading.
+   * It is dark in the light theme and light in the dark theme.
+   */
+  --console-surface: var(--color-20243a);
+  --console-inset: var(--color-151827);
+  --console-muted: var(--color-aeb4cf);
+  --console-text: color-mix(
+    in srgb,
+    var(--color-667085) 25%,
+    var(--color-ffffff)
+  );
+  --console-accent: var(--blue-accent);
+  --console-border: var(--color-ffffff-alpha-0100);
+  --console-border-soft: var(--color-ffffff-alpha-0040);
+  --console-button-border: var(--color-ffffff);
+  --console-button-bg: var(--color-ffffff);
+  --console-button-text: var(--console-surface);
+  --console-button-hover: var(--color-f3f5fa);
+  --console-shadow: var(--color-1b233d-alpha-0090);
+  /*
+   * Control-preview debug chrome. It intentionally remains dark in both
+   * product themes; component CSS consumes these semantic tokens only.
+   */
+  --debug-panel: rgba(13, 16, 32, .97);
+  --debug-field: var(--color-151827);
+  --debug-option: var(--color-20243a);
+  --debug-text: #f4f5f7;
+  --debug-panel-border: rgba(91, 76, 230, .32);
+  --debug-line: rgba(255, 255, 255, .14);
+  --debug-line-soft: var(--color-ffffff-alpha-0090);
+  --debug-fill: rgba(255, 255, 255, .07);
+  --debug-fill-soft: var(--color-ffffff-alpha-0040);
+  --debug-muted: var(--color-aeb4cf);
+  --debug-soft: #969dbd;
+  --debug-accent: #8d80ff;
+  --debug-accent-solid: #6556dc;
+  --debug-accent-hover: #7466e8;
+  --debug-accent-border-hover: #978cff;
+  --debug-accent-border-strong: #7869ef;
+  --debug-accent-outline: rgba(141, 128, 255, .56);
+  --debug-accent-surface: rgba(141, 128, 255, .15);
+  --debug-accent-focus: rgba(141, 128, 255, .15);
+  --debug-danger: #ff9cad;
+  --debug-shadow: 0 22px 64px rgba(13, 16, 32, .5);
+  /*
+   * Legacy component palette. Each base color owns its alpha variants.
+   * Keep colors centralized in this theme file; component CSS only references tokens.
+   */
+  --rgb-0d1117: 13 17 23;
+  --color-0d1117-alpha-0880: rgb(var(--rgb-0d1117) / 88%);
+  --rgb-141822: 20 24 34;
+  --color-141822-alpha-0560: rgb(var(--rgb-141822) / 56%);
+  --rgb-141c2d: 20 28 45;
+  --color-141c2d-alpha-0240: rgb(var(--rgb-141c2d) / 24%);
+  --color-151827: #151827;
+  --color-172033: #172033;
+  --rgb-182033: 24 32 51;
+  --color-182033-alpha-0240: rgb(var(--rgb-182033) / 24%);
+  --rgb-1b233d: 27 35 61;
+  --color-1b233d: #1b233d;
+  --color-1b233d-alpha-0060: rgb(var(--rgb-1b233d) / 6%);
+  --color-1b233d-alpha-0090: rgb(var(--rgb-1b233d) / 9%);
+  --rgb-1e273a: 30 39 58;
+  --color-1e273a-alpha-0080: rgb(var(--rgb-1e273a) / 8%);
+  --color-20243a: #20243a;
+  --color-2f2a63: #2f2a63;
+  --color-344054: #344054;
+  --color-475467: #475467;
+  --color-526077: #526077;
+  --rgb-5b4ce6: 91 76 230;
+  --color-5b4ce6-alpha-0100: rgb(var(--rgb-5b4ce6) / 10%);
+  --color-5b4ce6-alpha-0180: rgb(var(--rgb-5b4ce6) / 18%);
+  --color-5b4ce6-alpha-0200: rgb(var(--rgb-5b4ce6) / 20%);
+  --color-5b4ce6-alpha-0220: rgb(var(--rgb-5b4ce6) / 22%);
+  --rgb-667085: 102 112 133;
+  --color-667085: #667085;
+  --color-667085-alpha-0080: rgb(var(--rgb-667085) / 8%);
+  --rgb-7c67ff: 124 103 255;
+  --color-7c67ff: #7c67ff;
+  --color-7c67ff-alpha-0150: rgb(var(--rgb-7c67ff) / 15%);
+  --color-98a2b3: #98a2b3;
+  --color-a69dea: #a69dea;
+  --color-aeb4cf: #aeb4cf;
+  --color-b0b7c3: #b0b7c3;
+  --color-b8afff: #b8afff;
+  --color-b9b2ea: #b9b2ea;
+  --color-d0d5dd: #d0d5dd;
+  --color-dedaf8: #dedaf8;
+  --color-e4e7ec: #e4e7ec;
+  --color-eef0f4: #eef0f4;
+  --color-f3f5fa: #f3f5fa;
+  --color-f4f2ff: #f4f2ff;
+  --color-f8f7ff: #f8f7ff;
+  --color-f8f9fc: #f8f9fc;
+  --color-faf9ff: #faf9ff;
+  --rgb-ffffff: 255 255 255;
+  --color-ffffff: #ffffff;
+  --color-ffffff-alpha-0040: rgb(var(--rgb-ffffff) / 4%);
+  --color-ffffff-alpha-0090: rgb(var(--rgb-ffffff) / 9%);
+  --color-ffffff-alpha-0100: rgb(var(--rgb-ffffff) / 10%);
+  --color-ffffff-alpha-0820: rgb(var(--rgb-ffffff) / 82%);
+  --color-ffffff-alpha-0860: rgb(var(--rgb-ffffff) / 86%);
+  --color-ffffff-alpha-0870: rgb(var(--rgb-ffffff) / 87%);
+  --color-ffffff-alpha-0920: rgb(var(--rgb-ffffff) / 92%);
+  --color-ffffff-alpha-0940: rgb(var(--rgb-ffffff) / 94%);
+  --font-ui: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas,
+    "Liberation Mono", monospace;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --card: #141a23;
+  --subtle: #121820;
+  --ink: #e6edf3;
+  --muted: #9aa7b5;
+  --soft: #7b8692;
+  --line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --line2: color-mix(in srgb, var(--ink) 18%, transparent);
+  --card-border: var(--line);
+  --field-label: var(--ink);
+  --field-help: var(--muted);
+  --field-placeholder: var(--soft);
+  --primary-shadow: 0 8px 18px var(--color-5b4ce6-alpha-0220);
+  --primary: #58a6ff;
+  --primary2: #79b8ff;
+  --primary-bg: color-mix(in srgb, var(--primary) 14%, transparent);
+  --violet: #bc8cff;
+
+  --green-ink: #7ee787;
+  --green-solid: #3fb950;
+  --green-pale: #13251a;
+  --green-solid-rgb: 63 185 80;
+  --green-pale-rgb: 19 37 26;
+  --green-mid: color-mix(in srgb, var(--green-solid) 45%, var(--green-ink));
+  --success: var(--green-solid);
+  --success-bg: color-mix(in srgb, var(--green-solid) 12%, transparent);
+  --success-surface: color-mix(in srgb, var(--green-solid) 8%, transparent);
+  --success-border: color-mix(in srgb, var(--green-solid) 40%, transparent);
+  --success-ink: #7ee787;
+  --success-icon: var(--success);
+  --success-icon-bg: color-mix(in srgb, var(--green-solid) 16%, transparent);
+  --success-mid: var(--green-mid);
+  --success-line: color-mix(in srgb, var(--green-mid) 73%, transparent);
+
+  --red-ink: #ff9b94;
+  --red-solid: #ff7b72;
+  --red-pale: #2a171b;
+  --red-solid-rgb: 255 123 114;
+  --danger: var(--red-solid);
+  --danger-bg: color-mix(in srgb, var(--red-solid) 13%, transparent);
+  --danger-ink: var(--red-ink);
+  --danger-solid: var(--red-solid);
+  --danger-border: color-mix(in srgb, var(--red-solid) 38%, transparent);
+  --danger-surface: color-mix(in srgb, var(--red-solid) 5%, transparent);
+  --danger-focus-ring: color-mix(in srgb, var(--red-solid) 9%, transparent);
+
+  --orange-ink: #e3b341;
+  --orange-solid: #e3b341;
+  --orange-pale: #2a2414;
+  --orange-strong: #ffa657;
+  --warn: var(--orange-strong);
+  --warn-bg: color-mix(in srgb, var(--orange-solid) 12%, transparent);
+  --warning-border: var(--orange-solid);
+  --warning-ink: var(--orange-ink);
+  --warning-surface: color-mix(in srgb, var(--orange-solid) 12%, transparent);
+
+  --blue-accent: #58a6ff;
+  --blue-ink: #a3ceff;
+  --blue-pale: #101c2a;
+  --blue-slate: #121820;
+  --blue-accent-rgb: 88 166 255;
+  --info: var(--blue-accent);
+  --info-bg: color-mix(in srgb, var(--blue-accent) 13%, transparent);
+  --info-border: color-mix(in srgb, var(--blue-accent) 25%, transparent);
+  --info-surface: color-mix(in srgb, var(--blue-accent) 6%, transparent);
+  --info-ink: var(--blue-ink);
+  --info-slate: var(--blue-slate);
+
+  --purple-ink: #d8e6f4;
+  --purple-surface: #121820;
+  --purple-surface-tint: color-mix(in srgb, var(--primary) 8%, var(--purple-surface));
+  --purple-surface-fade: color-mix(in srgb, var(--primary) 3%, var(--purple-surface));
+  --purple-border: color-mix(in srgb, var(--primary) 30%, transparent);
+  --purple-muted: color-mix(in srgb, var(--purple-ink) 55%, var(--soft));
+  --purple-heading: var(--primary2);
+  --purple-step-edge: var(--primary);
+  --purple-soft: color-mix(in srgb, var(--primary) 12%, var(--card));
+  --purple-divider: color-mix(in srgb, var(--primary) 18%, transparent);
+  --purple-shadow: rgb(0 0 0 / 28%);
+  --purple-highlight: #a3ceff;
+
+  --console-surface: var(--color-e4e7ec);
+  --console-inset: var(--color-d0d5dd);
+  --console-muted: var(--color-667085);
+  --console-text: var(--color-172033);
+  --console-accent: var(--violet);
+  --console-border: var(--color-b0b7c3);
+  --console-border-soft: var(--color-d0d5dd);
+  --console-button-border: var(--color-172033);
+  --console-button-bg: var(--color-172033);
+  --console-button-text: var(--color-ffffff);
+  --console-button-hover: var(--color-2f2a63);
+  --console-shadow: var(--purple-shadow);
+
+  --color-344054: #e6edf3;
+  --color-475467: #9aa7b5;
+  --color-526077: #7b8692;
+  --color-a69dea: #79b8ff;
+  --color-b0b7c3: var(--soft);
+  --color-b8afff: #a3ceff;
+  --color-b9b2ea: #79b8ff;
+  --color-eef0f4: #121820;
+  --color-f3f5fa: #0d1117;
+  --color-f4f2ff: #121820;
+  --color-f8f7ff: #121820;
+  --color-f8f9fc: #121820;
+  --color-faf9ff: #121820;
+  --page-background:
+    radial-gradient(
+      circle at 8% 4%,
+      color-mix(in srgb, var(--violet) 15%, transparent),
+      transparent 25rem
+    ),
+    radial-gradient(
+      circle at 96% 0,
+      color-mix(in srgb, var(--primary) 10%, transparent),
+      transparent 22rem
+    ),
+    var(--bg);
+  --shadow: 0 18px 48px rgb(0 0 0 / 38%);
+
+  /* Shared site aliases consumed by the landing and guide pages. */
+  --bg-deep: #0a0e14;
+  --panel: var(--card);
+  --border: color-mix(in srgb, var(--card) 87%, var(--ink) 13%);
+  --line-2: var(--line2);
+  --line-strong: var(--line2);
+  --dim: var(--soft);
+  --white: #fff;
+  --shadow-color: #000;
+  --surface-secondary: color-mix(in srgb, var(--card) 78%, var(--bg) 22%);
+  --surface-hover: color-mix(in hsl, var(--card) 96%, var(--white) 4%);
+  --surface-route: color-mix(in srgb, var(--card) 97%, var(--blue) 3%);
+  --surface-toolbar: color-mix(in srgb, var(--bg-deep) 50%, var(--card) 50%);
+  --text-interactive: color-mix(in srgb, var(--ink) 40%, var(--muted) 60%);
+  --text-mid: color-mix(in srgb, var(--text-interactive) 73.6%, var(--bg) 26.4%);
+  --text-code: color-mix(in srgb, var(--ink) 60%, var(--muted) 40%);
+  --surface-code: color-mix(in srgb, var(--text-mid) 77%, var(--bg) 23%);
+  --blue: var(--primary);
+  --blue-deep: #1f6feb;
+  --blue-2: var(--primary2);
+  --blue-3: #a3ceff;
+  --site-accent-ink: var(--purple-ink);
+  --blue-soft: var(--primary2);
+  --orange: #f78166;
+  --orange-number: #ffa657;
+  --green: var(--success);
+  --yellow: #e3b341;
+  --teal: #39c5cf;
+}
+
+
+/* ==========================================================================
+   Gen-2 Additive Multi-Palette Extension (4 Palettes × Light/Dark = 8 Schemes)
+   HEAD legacy Light & Dark above remain 100% untouched.
+   ========================================================================== */
+html.is-theme-switching *,
+html.is-theme-switching *::before,
+html.is-theme-switching *::after {
+  transition: none !important;
+}
+
+:root,
+html[data-theme="light"] {
+  --btn-primary-bg: var(--primary);
+  --btn-primary-hover: var(--primary2);
+  --btn-primary-ink: #ffffff;
+  --btn-sec-bg: var(--card);
+  --mark-stop-1: #58a6ff;
+  --mark-stop-2: #7c5cff;
+}
+
+html[data-theme="dark"] {
+  --btn-primary-bg: #1f6feb;
+  --btn-primary-hover: #388bfd;
+  --btn-primary-ink: #ffffff;
+  --btn-sec-bg: var(--surface-hover);
+  --mark-stop-1: #58a6ff;
+  --mark-stop-2: #bc8cff;
+}
+
+/* 2. SILICON (晶圆暖石) — LIGHT */
+html[data-palette="silicon"][data-theme="light"] {
+  --bg: #f6f4ef;
+  --bg-deep: #ece9e1;
+  --card: #fffdf9;
+  --subtle: #faf8f4;
+  --surface-secondary: #faf8f4;
+  --surface-hover: #f2eee6;
+  --surface-route: #f6f4ef;
+  --surface-toolbar: #faf8f4;
+  --surface-code: #efeae0;
+  --ink: #231f1a;
+  --muted: #6c6459;
+  --soft: #9c9387;
+  --dim: #6c6459;
+  --line: #e8e2d7;
+  --line2: #d6cebf;
+  --border: var(--line2);
+  --card-border: rgb(255 253 249 / 94%);
+  --field-label: #3f382f;
+  --field-placeholder: #ada496;
+  --primary: var(--palette-silicon-accent);
+  --primary2: #a84912;
+  --primary-bg: #fdf0e6;
+  --violet: #c85c1b;
+  --blue: #c85c1b;
+  --blue-2: #a84912;
+  --blue-deep: #a84912;
+  --blue-soft: #a84912;
+  --primary-shadow: 0 8px 18px rgb(200 92 27 / 22%);
+  --btn-primary-bg: #c85c1b;
+  --btn-primary-hover: #a84912;
+  --btn-primary-ink: #ffffff;
+  --btn-sec-bg: #fffdf9;
+  --purple-ink: #6e3512;
+  --purple-surface: #fdf6ef;
+  --purple-border: #f0d7c2;
+  --purple-soft: #f7e4d2;
+  --purple-highlight: #e39a68;
+  --mark-stop-1: #e07b39;
+  --mark-stop-2: #b84b14;
+  --page-background:
+    radial-gradient(circle at 8% 4%, rgb(200 92 27 / 10%), transparent 25rem),
+    radial-gradient(circle at 96% 0, rgb(180 120 40 / 8%), transparent 22rem),
+    var(--bg);
+  --shadow: 0 18px 48px rgb(48 34 18 / 9%);
+}
+
+/* 2. SILICON (晶圆暖石) — DARK */
+html[data-palette="silicon"][data-theme="dark"] {
+  --bg: #12100e;
+  --bg-deep: #0c0a09;
+  --card: #1b1815;
+  --subtle: #161411;
+  --surface-secondary: #181512;
+  --surface-hover: #25201b;
+  --surface-route: #1d1915;
+  --surface-toolbar: #161411;
+  --ink: #f0ebe3;
+  --muted: #aba092;
+  --soft: #7e7468;
+  --dim: #7e7468;
+  --primary: #ea8842;
+  --primary2: #f4a261;
+  --primary-bg: color-mix(in srgb, #ea8842 15%, transparent);
+  --violet: #f4a261;
+  --blue: #ea8842;
+  --blue-2: #f4a261;
+  --blue-deep: #c85c1b;
+  --blue-3: #f6bd8c;
+  --blue-soft: #f4a261;
+  --btn-primary-bg: #d96b27;
+  --btn-primary-hover: #ea8842;
+  --btn-primary-ink: #ffffff;
+  --mark-stop-1: #f4a261;
+  --mark-stop-2: #d96b27;
+  --page-background:
+    radial-gradient(circle at 8% 4%, rgb(234 136 66 / 14%), transparent 25rem),
+    radial-gradient(circle at 96% 0, rgb(194 122 58 / 9%), transparent 22rem),
+    var(--bg);
+}
+
+/* 3. EDAGREEN (示波翠磷) — LIGHT */
+html[data-palette="edagreen"][data-theme="light"] {
+  --bg: #f1f6f4;
+  --bg-deep: #e6efec;
+  --card: #ffffff;
+  --subtle: #f6faf8;
+  --surface-secondary: #f6faf8;
+  --surface-hover: #eaf3ef;
+  --surface-route: #f1f6f4;
+  --surface-toolbar: #f6faf8;
+  --surface-code: #e8f0ec;
+  --ink: #132520;
+  --muted: #536b63;
+  --soft: #829990;
+  --dim: #536b63;
+  --line: #dde9e4;
+  --line2: #c5d9d1;
+  --border: var(--line2);
+  --card-border: rgb(255 255 255 / 94%);
+  --field-label: #27443b;
+  --field-placeholder: #96aca4;
+  --primary: var(--palette-edagreen-accent);
+  --primary2: #0a6e4d;
+  --primary-bg: #e4f7ef;
+  --violet: #0f8a62;
+  --blue: #0f8a62;
+  --blue-2: #0a6e4d;
+  --blue-deep: #0a6e4d;
+  --blue-soft: #0a6e4d;
+  --primary-shadow: 0 8px 18px rgb(15 138 98 / 22%);
+  --btn-primary-bg: #0f8a62;
+  --btn-primary-hover: #0a6e4d;
+  --btn-primary-ink: #ffffff;
+  --btn-sec-bg: #ffffff;
+  --purple-ink: #0f513b;
+  --purple-surface: #effaf5;
+  --purple-border: #bfe8d6;
+  --purple-soft: #d5f2e6;
+  --purple-highlight: #5cc4a0;
+  --mark-stop-1: #10b981;
+  --mark-stop-2: #0ea5a4;
+  --page-background:
+    radial-gradient(circle at 8% 4%, rgb(15 138 98 / 10%), transparent 25rem),
+    radial-gradient(circle at 96% 0, rgb(14 165 164 / 8%), transparent 22rem),
+    var(--bg);
+  --shadow: 0 18px 48px rgb(15 48 36 / 9%);
+}
+
+/* 3. EDAGREEN (示波翠磷) — DARK */
+html[data-palette="edagreen"][data-theme="dark"] {
+  --bg: #0a1110;
+  --bg-deep: #060b0a;
+  --card: #101a18;
+  --subtle: #0d1514;
+  --surface-secondary: #0f1816;
+  --surface-hover: #172623;
+  --surface-route: #121e1c;
+  --surface-toolbar: #0d1514;
+  --ink: #e5f3ee;
+  --muted: #8ea9a0;
+  --soft: #637d75;
+  --dim: #637d75;
+  --primary: #2fd197;
+  --primary2: #5ce0b0;
+  --primary-bg: color-mix(in srgb, #2fd197 15%, transparent);
+  --violet: #38d9c0;
+  --blue: #2fd197;
+  --blue-2: #5ce0b0;
+  --blue-deep: #0f8a62;
+  --blue-3: #83ecd0;
+  --blue-soft: #5ce0b0;
+  --btn-primary-bg: #12966a;
+  --btn-primary-hover: #1bb17e;
+  --btn-primary-ink: #ffffff;
+  --mark-stop-1: #34d399;
+  --mark-stop-2: #2dd4bf;
+  --page-background:
+    radial-gradient(circle at 8% 4%, rgb(47 209 151 / 14%), transparent 25rem),
+    radial-gradient(circle at 96% 0, rgb(45 212 191 / 9%), transparent 22rem),
+    var(--bg);
+}
+
+/* 4. PORCELAIN (极简墨白) — LIGHT */
+html[data-palette="porcelain"][data-theme="light"] {
+  --bg: #f4f5f7;
+  --bg-deep: #eaecf0;
+  --card: #ffffff;
+  --subtle: #f8f9fb;
+  --surface-secondary: #f8f9fb;
+  --surface-hover: #eef0f4;
+  --surface-route: #f4f5f7;
+  --surface-toolbar: #f8f9fb;
+  --surface-code: #eceef2;
+  --ink: #111318;
+  --muted: #59606e;
+  --soft: #8a92a1;
+  --dim: #59606e;
+  --line: #e4e6eb;
+  --line2: #cfd3dc;
+  --border: var(--line2);
+  --card-border: rgb(255 255 255 / 94%);
+  --field-label: #2c313c;
+  --field-placeholder: #9fa6b5;
+  --primary: var(--palette-porcelain-accent);
+  --primary2: #000000;
+  --primary-bg: #edeff3;
+  --violet: #1c2028;
+  --blue: #1c2028;
+  --blue-2: #000000;
+  --blue-deep: #000000;
+  --blue-soft: #1c2028;
+  --primary-shadow: 0 8px 18px rgb(17 19 24 / 16%);
+  --btn-primary-bg: #1c2028;
+  --btn-primary-hover: #000000;
+  --btn-primary-ink: #ffffff;
+  --btn-sec-bg: #ffffff;
+  --purple-ink: #1c2028;
+  --purple-surface: #f4f5f7;
+  --purple-border: #d5d9e2;
+  --purple-soft: #e6e8ee;
+  --purple-highlight: #6c7382;
+  --mark-stop-1: #1c2028;
+  --mark-stop-2: #59606e;
+  --page-background:
+    radial-gradient(circle at 8% 4%, rgb(17 19 24 / 5%), transparent 25rem),
+    radial-gradient(circle at 96% 0, rgb(90 98 112 / 5%), transparent 22rem),
+    var(--bg);
+  --shadow: 0 18px 48px rgb(17 19 24 / 8%);
+}
+
+/* 4. PORCELAIN (极简墨白) — DARK */
+html[data-palette="porcelain"][data-theme="dark"] {
+  --bg: #0c0d10;
+  --bg-deep: #07080a;
+  --card: #15171c;
+  --subtle: #111317;
+  --surface-secondary: #13151a;
+  --surface-hover: #1e2129;
+  --surface-route: #16181e;
+  --surface-toolbar: #111317;
+  --ink: #f2f4f7;
+  --muted: #98a0ad;
+  --soft: #6c7482;
+  --dim: #6c7482;
+  --primary: #e4e7ec;
+  --primary2: #ffffff;
+  --primary-bg: color-mix(in srgb, #e4e7ec 14%, transparent);
+  --violet: #d0d5dd;
+  --blue: #e4e7ec;
+  --blue-2: #ffffff;
+  --blue-deep: #cfd4dc;
+  --blue-3: #ffffff;
+  --blue-soft: #ffffff;
+  --btn-primary-bg: #e4e7ec;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-ink: #111318;
+  --mark-stop-1: #f2f4f7;
+  --mark-stop-2: #98a0ad;
+  --page-background:
+    radial-gradient(circle at 8% 4%, rgb(255 255 255 / 6%), transparent 25rem),
+    radial-gradient(circle at 96% 0, rgb(180 186 198 / 5%), transparent 22rem),
+    var(--bg);
+}
+
+/* Every palette selector uses the same light-theme accent swatches. */
+[data-palette-swatch="legacy"] { --palette-swatch: var(--palette-legacy-accent); }
+[data-palette-swatch="silicon"] { --palette-swatch: var(--palette-silicon-accent); }
+[data-palette-swatch="edagreen"] { --palette-swatch: var(--palette-edagreen-accent); }
+[data-palette-swatch="porcelain"] { --palette-swatch: var(--palette-porcelain-accent); }
+
+/* All credits cards show their accent border before hover. */
+.egg-member {
+  --credits-border: color-mix(in srgb, var(--accent, var(--blue)) 38%, var(--line));
+  --credits-border-hover: color-mix(in srgb, var(--accent, var(--blue)) 64%, var(--line));
+}
