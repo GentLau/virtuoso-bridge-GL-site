@@ -1,0 +1,45 @@
+Copyright (c) 2026 GentLau. All Rights Reserved.
+
+版权与许可声明 / Copyright & License
+================================================================================
+
+本仓库主代码与文档（virtuoso-bridge-GL 全部重构与新增内容）：
+© 2026 GentLau，保留所有权利（All Rights Reserved）。
+未经著作权人书面许可，不得以任何目的使用、复制、修改、合并、发布、分发、再许可或销售。
+商业授权与合作请联系：https://github.com/GentLau
+
+All original work, refactoring, and additions in this repository
+(virtuoso-bridge-GL) are Copyright (c) 2026 GentLau, All Rights Reserved.
+No use, copying, modification, merging, publishing, distribution, sublicensing,
+or sale is permitted without prior written permission from the copyright holder.
+Commercial licensing and inquiries: https://github.com/GentLau
+
+================================================================================
+Upstream Notice (virtuoso-bridge-lite, MIT License)
+================================================================================
+
+Portions of this repository originating from virtuoso-bridge-lite
+(https://github.com/Arcadia-1/virtuoso-bridge-lite) remain licensed under the
+MIT License below:
+
+MIT License
+
+Copyright (c) 2025-2026 Zhishuai Zhang, Xintian Li, Nan Sun, Lu Jie
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
