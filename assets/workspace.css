@@ -336,7 +336,7 @@ html[data-theme="dark"] .personal-page-bar {
 }
 
 /* Sidebar actions precede their information; the diff list scrolls below its controls. */
-#accountWorkspace > .rv-config-preview {
+#accountWorkspace > :is(.rv-config-preview,.key-install-panel) {
   grid-column: actions;
   min-width: 0;
 }
@@ -365,7 +365,7 @@ html[data-theme="dark"] .personal-page-bar {
 .rv-config-preview .diff-card-new::before { content:"修改后"; color:var(--muted); }
 .rv-config-preview .panel-actions { display:grid; gap:6px; padding:10px 14px 12px; border-bottom:1px solid var(--line); }
 @media (min-width:761px) {
-  #accountWorkspace > .rv-config-preview { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
+  #accountWorkspace > :is(.rv-config-preview,.key-install-panel) { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
 }
 @media (max-width:760px) {
   .rv-config-preview .panel-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
