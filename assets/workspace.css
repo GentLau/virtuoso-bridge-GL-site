@@ -45,6 +45,12 @@
 }
 
 /* Reading styles shared by the documentation site and Wiki. */
+/* An opaque themed header avoids recompositing the scrolling page through blur. */
+body[data-workspace] > .shell > .topbar {
+  background: var(--control-topbar-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .document-panel {
   min-width:0;padding:0 30px 30px;overflow:hidden;
   border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);

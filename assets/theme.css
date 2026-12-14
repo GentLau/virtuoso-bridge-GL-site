@@ -24,6 +24,7 @@ html[data-theme="light"] {
 
   --bg: var(--color-f3f5fa);
   --card: var(--color-ffffff);
+  --control-topbar-bg: color-mix(in srgb, var(--card) 86%, var(--bg));
   --subtle: var(--color-f8f9fc);
   --ink: var(--color-172033);
   --muted: var(--color-667085);
@@ -322,6 +323,7 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0d1117;
   --card: #141a23;
+  --control-topbar-bg: color-mix(in srgb, var(--bg) 88%, var(--card));
   --subtle: #121820;
   --ink: #e6edf3;
   --muted: #9aa7b5;

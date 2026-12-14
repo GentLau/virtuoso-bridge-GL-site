@@ -837,10 +837,13 @@
       headers['Content-Type'] = 'application/json';
       body = JSON.stringify(body);
     }
-    const controller = opts.signal ? null : new AbortController();
-    const signal = opts.signal || controller.signal;
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const abort = () => controller.abort(opts.signal.reason);
+    if (opts.signal?.aborted) abort();
+    else opts.signal?.addEventListener('abort', abort, { once:true });
     const timeoutMs = opts.timeoutMs || 120000;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const resp = await fetch(url, {
         method: opts.method || 'GET',
@@ -864,6 +867,7 @@
       return { status: resp.status, data, headers: resp.headers };
     } finally {
       if (timer) clearTimeout(timer);
+      opts.signal?.removeEventListener('abort', abort);
     }
   }
 
@@ -960,6 +964,24 @@
     return (Number.isInteger(amount)?amount:amount.toFixed(2))+' '+units[index];
   }
 
+  function bindListSearch(input, apply) {
+    let timer, composing = false;
+    const cancel = () => { clearTimeout(timer); timer = null; };
+    const flush = () => {
+      cancel();
+      if (!composing && input.isConnected) apply(input.value);
+    };
+    const schedule = event => {
+      cancel();
+      if (!composing && !event.isComposing) timer = setTimeout(flush, 120);
+    };
+    input.addEventListener('compositionstart', () => { composing = true; cancel(); });
+    input.addEventListener('compositionend', () => { composing = false; flush(); });
+    input.addEventListener('input', schedule);
+    input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) flush(); });
+    return { cancel };
+  }
+
   function userPath(user, resource) {
     if(typeof user!=='string' || !user)throw Error('无法确定目标用户');
     if(typeof resource!=='string' || !resource.startsWith('/') || resource.startsWith('//'))throw Error('无效的用户资源路径');
@@ -973,6 +995,7 @@
   }
 
   window.VBGLCommon = {
+    bindListSearch,
     userPath,
     userClient,
     COMMAND_LIMITS,
