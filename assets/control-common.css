@@ -1111,55 +1111,6 @@ html[data-theme="dark"] .acct-trigger { background: var(--surface-hover); }
   background: var(--subtle);
 }
 
-.token-issuer-warning {
-  padding: 9px 11px;
-  border: 1px solid var(--warning-border);
-  border-radius: 9px;
-  color: var(--warning-ink);
-  background: var(--warn-bg);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.token-secret {
-  padding: 11px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--subtle);
-}
-
-.token-secret-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.token-secret-head span {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 750;
-}
-
-.token-secret code {
-  display: block;
-  padding: 12px;
-  overflow-wrap: anywhere;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  background: var(--card);
-  font: 700 13px/1.6 var(--font-mono);
-  letter-spacing: .02em;
-}
-
-.token-secret-help {
-  margin: -4px 0 0;
-  color: var(--muted);
-  font-size: 10px;
-}
-
 .token-secret-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

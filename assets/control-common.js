@@ -605,15 +605,6 @@
     return '';
   }
 
-  // 3-前端.md §2.2: a custom token is allowed, but only behind the leak-risk warning.
-  function validateCustomToken(value) {
-    const raw = String(value === undefined || value === null ? '' : value);
-    if (!raw) return '请输入自定义 Token';
-    if (raw.length < 8 || raw.length > 128) return '自定义 Token 需为 8–128 个字符';
-    if (!/^[!-~]+$/.test(raw)) return '自定义 Token 仅允许可见 ASCII 字符（不含空格）';
-    return '';
-  }
-
   /* ------------------------------------------------------------------------
      Modal & Normative Security Dialogs (3-前端.md §2 & §3)
      ------------------------------------------------------------------------ */
@@ -688,142 +679,6 @@
       closeModal();
       if (onConfirm) onConfirm();
     });
-  }
-
-  async function openTokenIssuerModal({
-    kind,
-    user,
-    daemonId,
-    rotating = false,
-    endsSession = false,
-    source = 'auto',
-    onSubmitHash,
-  }) {
-    const isManage = kind === 'manage';
-    const title = isManage
-      ? (rotating ? '轮换用户管理 Token' : '生成用户管理 Token')
-      : `${rotating ? '轮换' : '生成'}业务 Token · ${daemonId}`;
-    const filename = isManage
-      ? `VBGL-managetoken-${user || 'user'}.txt`
-      : `VBGL-token-${user || 'user'}-${daemonId}.txt`;
-    let sourceMode = source === 'custom' ? 'custom' : 'auto';
-    let raw = sourceMode === 'custom'
-      ? ''
-      : await generateVbglToken((user || '') + ':' + (daemonId || 'manage'));
-
-    openModal(`
-      <div class="modal-head">
-        <div>
-          <p class="eyebrow" lang="en">${isManage ? 'Account Token' : 'Instance Token'}</p>
-          <h3>${escapeHtml(title)}</h3>
-        </div>
-        <button class="btn btn-sm btn-ghost" type="button" id="tokDlgClose">✕</button>
-      </div>
-      <div class="modal-body">
-        ${rotating ? `<div class="token-issuer-warning">保存后旧 Token 立即失效。${endsSession ? '当前会话使用这个 Token，保存后需要重新登录。' : ''}</div>` : ''}
-        <div class="mode-switch" style="margin-bottom:0" role="group" aria-label="Token 来源">
-          <button class="${sourceMode === 'auto' ? 'is-active' : ''}" type="button" id="tokSrcAutoBtn" aria-pressed="${sourceMode === 'auto'}">自动生成（推荐）</button>
-          <button class="${sourceMode === 'custom' ? 'is-active' : ''}" type="button" id="tokSrcCustomBtn" aria-pressed="${sourceMode === 'custom'}">自定义</button>
-        </div>
-        <div class="token-secret" id="tokAutoBlock"${sourceMode === 'custom' ? ' hidden' : ''}>
-          <div class="token-secret-head">
-            <span>新 Token</span>
-            <button class="btn btn-sm btn-ghost" type="button" id="tokRegenBtn">重新生成</button>
-          </div>
-          <code id="tokVal">${escapeHtml(raw)}</code>
-        </div>
-        <div class="token-issuer-warning" id="tokCustomWarn" role="alert"${sourceMode === 'custom' ? '' : ' hidden'}>自定义 token 有泄露风险，推荐自动生成</div>
-        <div class="field" id="tokCustomField"${sourceMode === 'custom' ? '' : ' hidden'}>
-          <label for="tokCustomInput">自定义 Token</label>
-          <input id="tokCustomInput" class="mono" type="text" maxlength="128" autocomplete="off" spellcheck="false" placeholder="输入自定义 Token">
-          <p class="field-help">8–128 位可见 ASCII 字符（不含空格），仅在本地计算哈希。</p>
-        </div>
-        <p class="token-secret-help">仅显示这一次，请复制或下载后保存。</p>
-        <div class="token-secret-actions">
-          <button class="btn btn-secondary" type="button" id="tokCopyBtn">复制</button>
-          <button class="btn btn-secondary" type="button" id="tokDownloadBtn">下载</button>
-        </div>
-        <div id="tokErr" class="notice is-danger" hidden></div>
-      </div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" id="tokCancelBtn">取消</button>
-        <button class="btn btn-primary" type="button" id="tokSubmitBtn">${rotating ? '轮换并保存' : '生成并保存'}</button>
-      </div>
-    `);
-
-    const errBox = byId('tokErr');
-    const customInput = byId('tokCustomInput');
-    const customWarn = byId('tokCustomWarn');
-    const customField = byId('tokCustomField');
-
-    function setSource(next) {
-      sourceMode = next === 'custom' ? 'custom' : 'auto';
-      const custom = sourceMode === 'custom';
-      byId('tokAutoBlock').hidden = custom;
-      customWarn.hidden = !custom;
-      customField.hidden = !custom;
-      byId('tokSrcAutoBtn').classList.toggle('is-active', !custom);
-      byId('tokSrcAutoBtn').setAttribute('aria-pressed', String(!custom));
-      byId('tokSrcCustomBtn').classList.toggle('is-active', custom);
-      byId('tokSrcCustomBtn').setAttribute('aria-pressed', String(custom));
-      errBox.hidden = true;
-      if (custom) customInput.focus();
-    }
-
-    function candidateRaw() {
-      if (sourceMode === 'custom') {
-        const error = validateCustomToken(customInput.value);
-        if (error) {
-          errBox.textContent = error;
-          errBox.hidden = false;
-          return '';
-        }
-        return customInput.value;
-      }
-      return raw;
-    }
-
-    byId('tokDlgClose').addEventListener('click', closeModal);
-    byId('tokCancelBtn').addEventListener('click', closeModal);
-    byId('tokSrcAutoBtn').addEventListener('click', async () => {
-      if (!raw) {
-        raw = await generateVbglToken((user || '') + ':' + (daemonId || 'manage'));
-        byId('tokVal').textContent = raw;
-      }
-      setSource('auto');
-    });
-    byId('tokSrcCustomBtn').addEventListener('click', () => setSource('custom'));
-    customInput.addEventListener('input', () => { errBox.hidden = true; });
-    byId('tokRegenBtn').addEventListener('click', async () => {
-      raw = await generateVbglToken((user || '') + ':' + (daemonId || 'manage'));
-      byId('tokVal').textContent = raw;
-    });
-    byId('tokCopyBtn').addEventListener('click', () => {
-      const value = candidateRaw();
-      if (value) copyText(value, 'Token');
-    });
-    byId('tokDownloadBtn').addEventListener('click', () => {
-      const value = candidateRaw();
-      if (!value) return;
-      downloadBlob(filename, value + '\n');
-      toast('已下载 ' + filename, 'success');
-    });
-    byId('tokSubmitBtn').addEventListener('click', async () => {
-      const value = candidateRaw();
-      if (!value) return;
-      const btn = byId('tokSubmitBtn');
-      btn.disabled = true;
-      errBox.hidden = true;
-      try {
-        await onSubmitHash('sha256:' + await sha256Hex(value), value);
-        closeModal();
-      } catch (err) {
-        errBox.textContent = err.message || '保存失败';
-        errBox.hidden = false;
-        btn.disabled = false;
-      }
-    });
-    setSource(sourceMode);
   }
 
   /* ------------------------------------------------------------------------
@@ -1036,13 +891,11 @@
     computeStoredPasswordHash,
     makeBasicAuth,
     generateVbglToken,
-    validateCustomToken,
     validateUserName,
     validateIdentifier,
     openModal,
     closeModal,
     openSafetyDownloadModal,
-    openTokenIssuerModal,
     requestJSON,
     requestBlob,
     formatTime,
