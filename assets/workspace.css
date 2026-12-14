@@ -118,6 +118,13 @@ body[data-workspace] > .shell > .topbar {
 }
 
 .command-settings {min-width:0}
+.host-environment {margin-top:18px;min-width:0}
+.host-environment>h3 {margin:0 0 8px;font-size:15px}
+.host-environment-role>summary {display:flex;align-items:center;gap:12px}
+.host-environment-role>summary>span {font-size:12px;color:var(--muted)}
+.host-environment-role .details-body {padding:12px 0}
+.host-environment textarea {width:100%;min-width:0}
+.probe-warning {white-space:pre-wrap;overflow-wrap:anywhere}
 .command-settings h4 {margin:0 0 12px;font-size:14px}
 .command-settings .field-help {margin:9px 0 0}
 .command-settings>fieldset {border:0;padding:0;margin:0;min-width:0}
