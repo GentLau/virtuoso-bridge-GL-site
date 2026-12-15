@@ -819,6 +819,36 @@
     return (Number.isInteger(amount)?amount:amount.toFixed(2))+' '+units[index];
   }
 
+  function ciwFacts(row) {
+    if (!row) return [];
+    return [
+      ['CIW 标题', row.ciw_title], ['Virtuoso 版本', row.virtuoso_version, true],
+      ['CIW 工作目录', row.ciw_cwd, true], ['CDS 日志', row.cds_log, true],
+    ].filter(([, value]) => typeof value === 'string' && value.trim());
+  }
+
+  function ciwSummary(row) {
+    const facts = ciwFacts(row);
+    if (!facts.length) return '';
+    const title = facts.map(([, value]) => value).join('\n');
+    const label = row.ciw_title || [row.virtuoso_version, row.cds_log || row.ciw_cwd].filter(Boolean).join(' · ');
+    return `<span class="ciw-summary" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`;
+  }
+
+  function ciwDetails(row, extra = []) {
+    const facts = [...extra.filter(([,value]) => value), ...ciwFacts(row)];
+    if (!facts.length) return '';
+    return `<dl class="rv-detail-facts rv-ciw-facts">${facts.map(([label,value,mono]) =>
+      `<div><dt>${escapeHtml(label)}</dt><dd${mono ? ' class="mono"' : ''}>${escapeHtml(value)}</dd></div>`).join('')}</dl>`;
+  }
+
+  function daemonSearchText(row) {
+    return [row.daemon_id || row.id, row.user, row.daemon_host || row.host, row.work_dir,
+      ...ciwFacts(row).map(([, value]) => value),
+      ...Object.values(row.role_readiness || {}).flatMap(role => [role.host_ref, role.host]),
+    ].filter(Boolean).join(' ').toLocaleLowerCase();
+  }
+
   function bindListSearch(input, apply) {
     let timer, composing = false;
     const cancel = () => { clearTimeout(timer); timer = null; };
@@ -851,6 +881,10 @@
 
   window.VBGLCommon = {
     bindListSearch,
+    ciwFacts,
+    ciwSummary,
+    ciwDetails,
+    daemonSearchText,
     userPath,
     userClient,
     COMMAND_LIMITS,
