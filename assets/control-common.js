@@ -597,6 +597,16 @@
     return '';
   }
 
+  function validDirectory(path) {
+    return typeof path === 'string' && (path === '~' || path.startsWith('~/') || path.startsWith('/'))
+      && !path.split('/').includes('..') && !path.includes('\0');
+  }
+
+  function probeMessage(item) {
+    if (item?.error === 'step_budget_exhausted') return '探测超时，本次未执行';
+    return item?.error || (item?.status === 'error' ? '探测失败' : '探测未完成');
+  }
+
   function validateIdentifier(raw) {
     const val = String(raw || '');
     if (!IDENT_RE.test(val)) {
@@ -927,6 +937,8 @@
     generateVbglToken,
     validateUserName,
     validateIdentifier,
+    validDirectory,
+    probeMessage,
     openModal,
     closeModal,
     openSafetyDownloadModal,
