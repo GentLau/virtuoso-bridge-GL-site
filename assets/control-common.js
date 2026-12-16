@@ -463,6 +463,15 @@
     toastTimer = setTimeout(() => el.classList.remove('is-show'), 3200);
   }
 
+  function notifyRegistrySave(reload, success, admin=false) {
+    if (reload?.error || reload?.reloaded === false) {
+      const next = admin ? '请在「进程与准入」重载配置。' : '请联系管理员重载配置。';
+      toast('配置已保存，尚未生效。'+next, 'warn');
+    } else {
+      toast(success, 'success');
+    }
+  }
+
   function copyText(text, label) {
     const done = () => toast('已复制 ' + (label || '内容'), 'success');
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -794,7 +803,7 @@
 
   const COMMAND_LIMITS = [
     {key:'late_result_hard_timeout_seconds',label:'超时后回收窗口（秒）',min:1,max:86400,readonly:false},
-    {key:'late_result_max_slots',label:'迟到回收槽上限',min:1,max:64,readonly:true},
+    {key:'late_result_max_slots',label:'超时结果保留数量上限',min:1,max:64,readonly:true},
     {key:'late_result_max_output_bytes',label:'命令输出上限（字节）',min:4096,max:67108864,readonly:true},
   ];
   function commandLimitFields(values, {admin=false, inherited=null, idPrefix='command',pending=false}={}) {
@@ -928,6 +937,7 @@
     setAccountMenuState,
     triggerAccountLogout,
     toast,
+    notifyRegistrySave,
     copyText,
     downloadBlob,
     sha256Hex,
