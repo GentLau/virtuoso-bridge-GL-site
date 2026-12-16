@@ -1145,21 +1145,3 @@ html[data-theme="dark"] .acct-trigger { background: var(--surface-hover); }
 .toast.is-warn { border-color: var(--warning-border); color: var(--warning-ink); background: var(--warn-bg); }
 .toast.is-danger { border-color: var(--danger-border); color: var(--danger-ink); background: var(--danger-bg); }
 
-/* Enhanced Token Dashed Card (Matching HEAD left-rail card width) */
-.rail-enhanced {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 11px 14px;
-  border: 1px dashed var(--line2);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.rail-enhanced:hover { border-color: var(--primary); color: var(--ink); }
-.rail-enhanced.is-active { border-style: solid; border-color: var(--warning-border); background: var(--warn-bg); color: var(--warning-ink); }
