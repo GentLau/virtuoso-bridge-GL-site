@@ -414,7 +414,8 @@ html[data-theme="dark"] .personal-page-bar {
 .rv-deploy-key-notice dd { margin:0; }
 .rv-deploy-key-notice code { font:12px/1.5 var(--font-mono); overflow-wrap:anywhere; }
 .rv-deploy-controls, .rv-deploy-form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.rv-deploy-offline .rv-deploy-controls { padding:12px 16px; border-top:1px solid var(--line); }
+.rv-deploy-offline .rv-deploy-controls { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; }
+.rv-deploy-offline [role="status"] { grid-column:1/-1; overflow-wrap:anywhere; }
 .rv-deploy-send { display:inline-flex; border-radius:9px; box-shadow:var(--primary-shadow); }
 .rv-deploy-send > button { border-start-end-radius:0; border-end-end-radius:0; box-shadow:none; }
 .rv-deploy-options { position:relative; }
