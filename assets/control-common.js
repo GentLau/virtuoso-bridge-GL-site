@@ -32,7 +32,10 @@
   ];
   const PALETTE_KEY = 'vbgl.control.palette';
   const THEME_KEY = 'vbgl.control.theme';
+  const TOKEN_PREFIX = 'VBGL-';
   const TOKEN_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const TOKEN_BODY_LENGTH = 30;
+  const TOKEN_HINT_EDGE = 2;
   const RESERVED_USERS = new Set([
     'shared', 'admin', 'con', 'prn', 'aux', 'nul',
     'com1', 'com2', 'com3', 'com4', 'com5', 'com6', 'com7', 'com8', 'com9',
@@ -579,17 +582,21 @@
     return 'Basic ' + btoa(binary);
   }
 
-  // 3-前端.md §2: VBGL- + 26 uppercase chars (A-Z minus I/O + 2-9), 130 bit CSPRNG entropy
+  // 30 base-32 symbols. The hint leaves 26 symbols (130 bits) undisclosed.
   async function generateVbglToken(userContext) {
-    const rand = new Uint8Array(26);
+    const rand = new Uint8Array(TOKEN_BODY_LENGTH);
     window.crypto.getRandomValues(rand);
     const ctxHash = await sha256Hex('vbgl-gen2|' + String(userContext || '') + '|' + Date.now() + '|' + rand.join(','));
-    let token = 'VBGL-';
-    for (let i = 0; i < 26; i += 1) {
-      const mix = rand[i] ^ parseInt(ctxHash.slice((i * 2) % 62, ((i * 2) % 62) + 2), 16);
+    let token = TOKEN_PREFIX;
+    for (let i = 0; i < rand.length; i += 1) {
+      const mix = rand[i] ^ parseInt(ctxHash.slice(i * 2, i * 2 + 2), 16);
       token += TOKEN_ALPHABET[mix & 31];
     }
     return token;
+  }
+
+  function vbglTokenHint(raw) {
+    return raw.slice(0, TOKEN_PREFIX.length + TOKEN_HINT_EDGE) + '…' + raw.slice(-TOKEN_HINT_EDGE);
   }
 
   function validateUserName(raw) {
@@ -946,6 +953,7 @@
     computeStoredPasswordHash,
     makeBasicAuth,
     generateVbglToken,
+    vbglTokenHint,
     validateUserName,
     validateIdentifier,
     validDirectory,
