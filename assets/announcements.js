@@ -6,7 +6,6 @@
     make,
     clear,
     requestJSON,
-    toast,
   } = window.VBGLCommon;
 
   const CATEGORY_LABELS = {
@@ -63,9 +62,9 @@
     const wrapper = make('div', 'announcement-state');
     wrapper.append(
       make('span', 'announcement-empty-icon', code),
-      make('strong', '', title),
-      make('p', '', detail)
+      make('strong', '', title)
     );
+    if (detail) wrapper.appendChild(make('p', '', detail));
     if (retry) {
       const button = make('button', 'btn btn-secondary', '重新读取');
       button.type = 'button';
@@ -115,7 +114,7 @@
     const target = byId('announcementFeed');
     clear(target);
     if (state.loading) {
-      target.appendChild(renderState('…', '正在读取公告', '请稍候。'));
+      target.appendChild(renderState('…', '正在读取公告'));
       return;
     }
     if (state.error) {
@@ -124,11 +123,7 @@
     }
     const items = state.items;
     if (!items.length) {
-      target.appendChild(renderState(
-        '—',
-        state.items.length ? '当前分类暂无公告' : '暂无公告',
-        state.items.length ? '切换分类查看其他公告。' : '新的公告会显示在这里。'
-      ));
+      target.appendChild(renderState('—', '暂无公告'));
       return;
     }
     items.forEach(function (item) {
@@ -152,7 +147,6 @@
       state.loading = false;
       state.error = error.message || '无法读取公告。';
       renderFeed();
-      toast(state.error, 'error');
     }
   }
 

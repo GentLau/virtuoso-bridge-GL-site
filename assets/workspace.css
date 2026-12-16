@@ -561,7 +561,7 @@ html[data-theme="dark"] .personal-page-bar {
 }
 .rv-detail-heading { margin-bottom: 8px; }
 .rv-detail-heading h4, .rv-detail-heading p { margin: 0; font-size: 13px; }
-.rv-detail-heading > span, .rv-detail-facts small, .rv-detail-caption, .rv-detail-empty {
+.rv-detail-heading > span, .rv-detail-facts small, .rv-detail-empty {
   color: var(--muted); font-size: 12px;
 }
 .rv-detail-notice { border-inline-start: 2px solid var(--warning-ink); padding: 4px 10px; margin-bottom: 12px; }

@@ -810,11 +810,12 @@
     return COMMAND_LIMITS.map(field=>{
       const own=values?.[field.key],base=inherited?.[field.key],locked=field.readonly && !admin;
       const effective=own ?? base;
+      const hint=inherited && base!=null ? '继承：'+base : '—';
       const id=idPrefix+'-'+field.key;
       return '<label class="field" for="'+id+'"><span>'+field.label+(locked?' <span class="perm-tag">只读</span>':'')+'</span>'+
         '<input id="'+id+'" class="mono" type="number" step="1" min="'+field.min+'" max="'+field.max+'" data-command-limit="'+field.key+'"'+
         (locked?' disabled':'')+(pending && !locked?' data-edit="roles.command.'+field.key+'" data-type="strict-int"':'')+
-        ' value="'+escapeHtml((locked?effective:own) ?? '')+'" placeholder="'+escapeHtml(inherited?'继承：'+(base ?? '未返回'):'未返回')+'">'+
+        ' value="'+escapeHtml((locked?effective:own) ?? '')+'" placeholder="'+escapeHtml(hint)+'">'+
         (inherited && locked?'<small class="field-help">'+(own==null?'继承用户默认':'实例覆盖')+'</small>':'')+'</label>';
     }).join('');
   }

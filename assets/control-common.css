@@ -1144,4 +1144,3 @@ html[data-theme="dark"] .acct-trigger { background: var(--surface-hover); }
 .toast.is-success { border-color: var(--success-border); color: var(--success-ink); background: var(--success-bg); }
 .toast.is-warn { border-color: var(--warning-border); color: var(--warning-ink); background: var(--warn-bg); }
 .toast.is-danger { border-color: var(--danger-border); color: var(--danger-ink); background: var(--danger-bg); }
-
