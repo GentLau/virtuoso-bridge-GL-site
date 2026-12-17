@@ -613,6 +613,25 @@
     return '';
   }
 
+  function words(value) {
+    return [...new Set(String(value || '').split(/[\s,，]+/).filter(Boolean))];
+  }
+
+  function attachAgentShortcut(input, user, {multiple = false} = {}) {
+    const owner = user.split('@').at(-1);
+    if (validateUserName(owner)) return;
+    const pattern = '*@' + owner;
+    const button = make('button', 'btn btn-sm btn-ghost', '+ 我的全部 Agent');
+    button.type = 'button';
+    button.dataset.action = 'add-own-agents';
+    button.addEventListener('click', () => {
+      input.value = multiple ? words(input.value + ' ' + pattern).join(' ') : pattern;
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+      input.focus();
+    });
+    (input.closest('label') || input).after(button);
+  }
+
   function validDirectory(path) {
     return typeof path === 'string' && (path === '~' || path.startsWith('~/') || path.startsWith('/'))
       && !path.split('/').includes('..') && !path.includes('\0');
@@ -958,6 +977,8 @@
     generateVbglToken,
     vbglTokenHint,
     validateUserName,
+    attachAgentShortcut,
+    words,
     validateIdentifier,
     validDirectory,
     probeMessage,
