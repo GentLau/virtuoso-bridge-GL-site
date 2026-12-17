@@ -620,6 +620,8 @@
 
   function probeMessage(item) {
     if (item?.error === 'step_budget_exhausted') return '探测超时，本次未执行';
+    const python = /roles\.(daemon|gui)\.python\b/.exec(item?.error || '');
+    if (python) return ROLE_LABELS[python[1]] + ' Python 不可用，请核对路径和版本（≥ 3.6.8）';
     return item?.error || (item?.status === 'error' ? '探测失败' : '探测未完成');
   }
 
@@ -673,7 +675,7 @@
     if (card) card.innerHTML = '';
   }
 
-  function openSafetyDownloadModal({ title, filename, warningHtml, checkText, onConfirm, onCancel }) {
+  function openSafetyDownloadModal({ title, filename, warningHtml, riskHtml = '', checkText, onConfirm, onCancel }) {
     openModal(`
       <div class="modal-head">
         <div>
@@ -684,6 +686,7 @@
       </div>
       <div class="modal-body">
         <div class="notice is-warn"><div>${warningHtml}</div></div>
+        ${riskHtml}
         <div class="code-line"><span>下载文件</span><code>${escapeHtml(filename)}</code></div>
         <label class="check-row">
           <input type="checkbox" id="secDlgChk">
