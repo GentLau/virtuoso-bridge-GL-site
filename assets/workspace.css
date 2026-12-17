@@ -208,6 +208,7 @@ html[data-theme="dark"] .personal-page-bar {
   }
   #accountWorkspace .personal-left-rail :is(.workspace-page-card, .personal-nav-panel) { display: none; }
   #accountWorkspace .section-picker.field { display: flex; flex-direction: row; align-items: center; gap: 12px; margin: 0; }
+  #accountWorkspace .section-picker select { flex:1; min-width:0; }
 
 }
 @media screen and (min-width: 781px) and (max-width: 1023px) {
@@ -351,7 +352,7 @@ html[data-theme="dark"] .personal-page-bar {
 }
 
 /* Sidebar actions precede their information; the diff list scrolls below its controls. */
-#accountWorkspace > :is(.rv-config-preview,.key-install-panel,.check-actions) {
+#accountWorkspace > :is(.rv-config-preview,.key-install-panel,.check-actions,.instance-rail) {
   grid-column: actions;
   min-width: 0;
 }
@@ -380,7 +381,7 @@ html[data-theme="dark"] .personal-page-bar {
 .rv-config-preview .diff-card-new::before { content:"修改后"; color:var(--muted); }
 .rv-config-preview .panel-actions { display:grid; gap:6px; padding:10px 14px 12px; border-bottom:1px solid var(--line); }
 @media (min-width:761px) {
-  #accountWorkspace > :is(.rv-config-preview,.key-install-panel,.check-actions) { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
+  #accountWorkspace > :is(.rv-config-preview,.key-install-panel,.check-actions,.instance-rail) { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
 }
 @media (max-width:760px) {
   .rv-config-preview .panel-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -520,6 +521,25 @@ html[data-theme="dark"] .personal-page-bar {
 .instance-ciw.ciw-summary:hover { color:var(--primary2); }
 .instance-ciw > span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 .instance-ciw > bdi { flex:none; white-space:pre; }
+.instance-rail { display:grid; gap:var(--rv-workspace-gap); }
+.instance-rail .instance-actions { overflow:visible; }
+.instance-actions .personal-rail-head { border-radius:16px 16px 0 0; }
+.instance-actions .personal-connect-body { display:grid; gap:8px; }
+.instance-actions .btn { width:100%; min-height:34px; }
+.instance-object { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; }
+.instance-object strong { font-size:14px; overflow-wrap:anywhere; }
+.instance-object .row-more { flex:none; }
+.instance-facts { display:grid; gap:10px; margin:0; font-size:12px; }
+.instance-facts > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 8px; min-width:0; }
+.instance-facts dt { color:var(--muted); }
+.instance-facts dd { margin:0; min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.rv-instance-log { border:0; background:transparent; cursor:pointer; padding:0; color:var(--primary2); overflow-wrap:anywhere; font-size:12px; }
+.rv-instance-log:hover { text-decoration:underline; }
+.instance-issue { display:grid; gap:4px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:12px; overflow-wrap:anywhere; }
+.instance-issue strong { color:var(--warning-ink); }
+@media (max-width:760px) {
+  .instance-rail { display:none; }
+}
 @container instance-list (max-width: 610px) {
   .rv-instance-list .instance-columns { display: none; }
   .rv-instance-list .instance-line {
@@ -617,6 +637,56 @@ html[data-theme="dark"] .personal-page-bar {
     grid-template-areas:"name name more" "title title title" "state token token";
   }
   .rv-instance-list .instance-toggle { justify-self: start; }
+}
+
+/* A pending online instance uses the status slot for its binding action. */
+#page-personal .instance-line.is-unbound > .instance-token { grid-area:state; }
+@media (max-width:760px) {
+  @container instance-list (max-width:610px) {
+    #page-personal .instance-line.is-unbound > .instance-token {
+      grid-area:state-start / state-start / token-end / token-end;
+    }
+  }
+  @container instance-list (268px < width <= 610px) {
+    #page-personal [data-daemon-group="online"] .instance-line {
+      grid-template-rows:minmax(20px,auto) minmax(32px,auto);
+    }
+  }
+}
+
+/* In the personal desktop view the selected token and menu live in the rail. */
+@media (min-width:761px) {
+  #page-personal .rv-instance-list :is(.instance-columns,.instance-line) {
+    grid-template-columns:clamp(124px,22%,180px) min(40%,240px) 90px;
+    grid-template-areas:"name title state";
+    justify-content:space-between;
+  }
+  #page-personal .instance-line { cursor:pointer; column-gap:12px; }
+  #page-personal .instance-line > .row-more,
+  #page-personal .instance-columns > span:last-child,
+  #page-personal .instance-line > .instance-token:not(:has([data-bind-tok])) { display:none; }
+  #page-personal .instance-offline .instance-line:has(.instance-token [data-bind-tok]) {
+    grid-template-columns:minmax(124px,1fr) auto auto 90px;
+    grid-template-areas:"name title token state";
+  }
+  #page-personal .instance-line.is-unbound > .instance-token { justify-items:start; }
+  #page-personal .instance-line .instance-toggle { justify-self:start; }
+  @container instance-list (max-width:490px) {
+    #page-personal .rv-instance-list .instance-line {
+      grid-template-columns:minmax(0,1fr) 90px;
+      grid-template-areas:"name state" "title title";
+    }
+    #page-personal .instance-offline .instance-line:has(.instance-token [data-bind-tok]) {
+      grid-template-areas:"name state" "title token";
+    }
+  }
+  #page-personal .instance-entry:not(.is-current) .instance-line.is-unbound { background:transparent; box-shadow:none; }
+  #page-personal .instance-entry:not(.is-current) .instance-line:hover { background:var(--subtle); }
+  #page-personal .instance-entry.is-current .instance-line {
+    background:color-mix(in srgb,var(--primary-bg) 52%,var(--card));
+    box-shadow:inset 3px 0 var(--primary);
+  }
+  #page-personal .instance-entry:last-child .instance-line:has(+ [hidden]) { border-radius:0 0 11px 11px; }
 }
 
 #admBody .review-stack,.review-stack{display:grid;gap:14px;min-width:0}
