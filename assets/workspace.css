@@ -331,7 +331,6 @@ html[data-theme="dark"] .personal-page-bar {
 
 /* Account preferences and the sensitive actions at the end of the form. */
 .rv-account-settings .settings-group-head { flex-direction:row; align-items:center; }
-.rv-account-settings .settings-group-actions { width:auto; }
 .rv-account-settings .settings-row { grid-template-columns:minmax(0, 1fr) auto auto; }
 .rv-account-settings .settings-row > .btn { grid-column:auto; width:auto; }
 .rv-account-settings .status-dot:not(.is-ok):not(.is-warn) { color:var(--muted); }
