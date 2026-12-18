@@ -642,10 +642,10 @@
       card.setAttribute('aria-modal', 'true');
       root.appendChild(card);
       root.addEventListener('click', (e) => {
-        if (e.target === root) closeModal();
+        if (e.target === root) requestModalClose();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !root.hidden) closeModal();
+        if (e.key === 'Escape' && !root.hidden) requestModalClose();
       });
       document.body.appendChild(root);
     }
@@ -653,6 +653,8 @@
   }
 
   let pendingConfirm = null;
+  let modalRequestClose = null;
+  let modalOnClose = null;
 
   function settlePendingConfirm(result, restoreFocus = true) {
     const pending = pendingConfirm;
@@ -664,16 +666,32 @@
     pending.resolve(result);
   }
 
+  function finishOpenModal() {
+    const onClose = modalOnClose;
+    modalOnClose = null;
+    modalRequestClose = null;
+    if (onClose) onClose();
+  }
+
+  function requestModalClose() {
+    if (modalRequestClose) modalRequestClose();
+    else closeModal();
+  }
+
   function openModal(html, opts) {
     // A new modal replaces any open confirmation; settle it as cancelled so no caller hangs.
     settlePendingConfirm(false, false);
     const root = ensureModalRoot();
     const card = byId('vbglModalCard');
     const options = opts || {};
-    card.className = 'modal-card' + (options.wide ? ' is-wide' : '');
+    if (!root.hidden) finishOpenModal();
+    card.className = 'modal-card' + (options.wide ? ' is-wide' : '') + (options.className ? ' ' + options.className : '');
     if (options.label) card.setAttribute('aria-label', String(options.label));
     else card.removeAttribute('aria-label');
     card.removeAttribute('aria-labelledby');
+    card.removeAttribute('aria-describedby');
+    modalRequestClose = typeof options.onRequestClose === 'function' ? options.onRequestClose : null;
+    modalOnClose = typeof options.onClose === 'function' ? options.onClose : null;
     card.innerHTML = html;
     root.hidden = false;
     return card;
@@ -685,6 +703,7 @@
     if (root) root.hidden = true;
     if (card) card.innerHTML = '';
     settlePendingConfirm(false);
+    finishOpenModal();
   }
 
   function confirmAction(options) {
