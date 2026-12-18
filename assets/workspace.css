@@ -519,6 +519,9 @@ html[data-theme="dark"] .personal-page-bar {
 .instance-ciw > bdi { flex:none; white-space:pre; }
 .instance-rail { display:grid; gap:var(--rv-workspace-gap); }
 .instance-rail .instance-actions { overflow:visible; }
+.instance-global-actions, .instance-local-actions { display:grid; gap:8px; min-width:0; }
+.instance-global-actions:empty, .instance-local-actions:empty { display:none; }
+.instance-rail-divider { height:1px; background:var(--line); }
 .instance-actions .personal-rail-head { border-radius:16px 16px 0 0; }
 .instance-actions .personal-connect-body { display:grid; gap:8px; }
 .instance-actions .btn { width:100%; min-height:34px; }
@@ -533,9 +536,6 @@ html[data-theme="dark"] .personal-page-bar {
 .rv-instance-log:hover { text-decoration:underline; }
 .instance-issue { display:grid; gap:4px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:12px; overflow-wrap:anywhere; }
 .instance-issue strong { color:var(--warning-ink); }
-@media (max-width:760px) {
-  .instance-rail { display:none; }
-}
 @container instance-list (max-width: 610px) {
   .rv-instance-list .instance-columns { display: none; }
   .rv-instance-list .instance-line {
