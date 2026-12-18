@@ -872,7 +872,7 @@
     if (!row) return [];
     return [
       ['CIW 标题', row.ciw_title], ['Virtuoso 版本', row.virtuoso_version, true],
-      ['CIW 标题', row.ciw_cwd, true], ['CDS 日志', row.cds_log, true],
+      ['主机', row.daemon_host || row.host], ['工作目录', row.ciw_cwd, true],
     ].filter(([, value]) => typeof value === 'string' && value.trim());
   }
 
@@ -880,7 +880,7 @@
     const facts = ciwFacts(row);
     if (!facts.length) return '';
     const title = facts.map(([, value]) => value).join('\n');
-    const label = row.ciw_title || [row.virtuoso_version, row.cds_log || row.ciw_cwd].filter(Boolean).join(' · ');
+    const label = row.ciw_title || [row.virtuoso_version, row.ciw_cwd].filter(Boolean).join(' · ');
     return `<span class="ciw-summary" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`;
   }
 

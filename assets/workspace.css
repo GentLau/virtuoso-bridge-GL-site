@@ -351,7 +351,7 @@ html[data-theme="dark"] .personal-page-bar {
 }
 
 /* Sidebar actions precede their information; the diff list scrolls below its controls. */
-#accountWorkspace > :is(.rv-config-preview,.key-install-panel,.check-actions,.instance-rail) {
+#accountWorkspace > :is(.rv-config-preview,.section-actions,.key-install-panel,.check-actions,.instance-rail) {
   grid-column: actions;
   min-width: 0;
 }
@@ -380,7 +380,7 @@ html[data-theme="dark"] .personal-page-bar {
 .rv-config-preview .diff-card-new::before { content:"修改后"; color:var(--muted); }
 .rv-config-preview .panel-actions { display:grid; gap:6px; padding:10px 14px 12px; border-bottom:1px solid var(--line); }
 @media (min-width:761px) {
-  #accountWorkspace > :is(.rv-config-preview,.key-install-panel,.check-actions,.instance-rail) { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
+  #accountWorkspace > :is(.rv-config-preview,.section-actions,.key-install-panel,.check-actions,.instance-rail) { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
 }
 @media (max-width:760px) {
   .rv-config-preview .panel-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -475,7 +475,7 @@ html[data-theme="dark"] .personal-page-bar {
   justify-self: start; padding: 0; border: 0; background: transparent; color: var(--ink);
   text-align: start; cursor: pointer; font: 650 14px/1.45 var(--font-mono);
 }
-.rv-instance-name:hover { color: var(--primary2); text-decoration: underline; }
+.rv-instance-name:hover { color: var(--ink); text-decoration: none; }
 .ciw-summary, .token-hint, .rv-instance-name, .rv-instance-host {
   display: block; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -487,11 +487,8 @@ html[data-theme="dark"] .personal-page-bar {
   color: var(--primary2); font: 12px/1.45 var(--font-ui);
 }
 .rv-session-history:hover { text-decoration: underline; }
-#acctPanelActions:has(.instance-search) { display:flex; flex:0 1 25rem; min-width:0; }
-#acctPanelActions:has(.instance-search) .panel-actions { display:flex; flex-direction:row; }
-#acctPanelActions:has(.instance-search) .btn { width:auto; }
-.user-workbench .personal-page-bar:has(.instance-search) { background:transparent; }
-.panel-actions .instance-search { flex: 1 1 170px; min-width: 0; margin: 0; }
+.instance-list-tools { display:flex; align-items:center; min-width:0; margin:0 0 12px; }
+.instance-list-tools .instance-search { flex:1 1 20rem; max-width:28rem; min-width:0; margin:0; }
 #instanceSearch { min-height: 32px; min-width: 0; padding-block: 6px; }
 .rv-instance-list .settings-group-head { flex-direction: row; align-items: center; }
 .rv-instance-list { container: instance-list / inline-size; }
