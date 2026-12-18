@@ -905,7 +905,6 @@
     applyTheme,
     applyPalette,
     setupThemeAndPalette,
-    setupTheme: setupThemeAndPalette,
     loadUserSession,
     saveUserSession,
     clearUserSession,
