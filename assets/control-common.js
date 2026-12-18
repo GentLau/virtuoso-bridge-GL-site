@@ -6,24 +6,6 @@
 (function () {
   'use strict';
 
-  const ROLE_NAMES = ['gui', 'daemon', 'command', 'file', 'spectre', 'work'];
-  const SSH_ROLES = ['gui', 'command', 'file', 'spectre', 'work'];
-  const ROLE_LABELS = {
-    gui: 'GUI',
-    daemon: 'Daemon',
-    command: 'Command',
-    file: 'File',
-    spectre: 'Spectre',
-    work: 'Work',
-  };
-  const ROLE_META = {
-    gui: { label: 'GUI', detail: 'Virtuoso X11 图形界面' },
-    daemon: { label: 'Daemon', detail: 'SKILL 与 VBD 通道' },
-    command: { label: 'Command', detail: '通用命令与 Calibre' },
-    file: { label: 'File', detail: 'Virtuoso 侧文件端点' },
-    spectre: { label: 'Spectre', detail: 'Spectre 仿真与波形' },
-    work: { label: 'Work', detail: '用户工作目录' },
-  };
   const PALETTES = [
     { id: 'legacy', name: '经典蓝紫' },
     { id: 'silicon', name: '晶圆暖石' },
@@ -637,13 +619,6 @@
       && !path.split('/').includes('..') && !path.includes('\0');
   }
 
-  function probeMessage(item) {
-    if (item?.error === 'step_budget_exhausted') return '探测超时，本次未执行';
-    const python = /roles\.(daemon|gui)\.python\b/.exec(item?.error || '');
-    if (python) return ROLE_LABELS[python[1]] + ' Python 不可用，请核对路径和版本（≥ 3.6.8）';
-    return item?.error || (item?.status === 'error' ? '探测失败' : '探测未完成');
-  }
-
   function validateIdentifier(raw) {
     const val = String(raw || '');
     if (!IDENT_RE.test(val)) {
@@ -677,10 +652,28 @@
     return root;
   }
 
+  let pendingConfirm = null;
+
+  function settlePendingConfirm(result, restoreFocus = true) {
+    const pending = pendingConfirm;
+    if (!pending) return;
+    pendingConfirm = null;
+    if (restoreFocus && pending.opener && pending.opener.isConnected) {
+      pending.opener.focus({ preventScroll: true });
+    }
+    pending.resolve(result);
+  }
+
   function openModal(html, opts) {
+    // A new modal replaces any open confirmation; settle it as cancelled so no caller hangs.
+    settlePendingConfirm(false, false);
     const root = ensureModalRoot();
     const card = byId('vbglModalCard');
-    card.className = 'modal-card' + (opts && opts.wide ? ' is-wide' : '');
+    const options = opts || {};
+    card.className = 'modal-card' + (options.wide ? ' is-wide' : '');
+    if (options.label) card.setAttribute('aria-label', String(options.label));
+    else card.removeAttribute('aria-label');
+    card.removeAttribute('aria-labelledby');
     card.innerHTML = html;
     root.hidden = false;
     return card;
@@ -688,10 +681,43 @@
 
   function closeModal() {
     const root = byId('vbglModalRoot');
-    if (!root) return;
-    root.hidden = true;
-    const card = byId('vbglModalCard');
+    const card = root ? byId('vbglModalCard') : null;
+    if (root) root.hidden = true;
     if (card) card.innerHTML = '';
+    settlePendingConfirm(false);
+  }
+
+  function confirmAction(options) {
+    const opts = options || {};
+    const title = String(opts.title || '确认操作');
+    const message = opts.message ? String(opts.message) : '';
+    const confirmText = String(opts.confirmText || '确认');
+    const cancelText = String(opts.cancelText || '取消');
+    const danger = Boolean(opts.danger);
+    const html = opts.html || '';
+    const opener = document.activeElement && typeof document.activeElement.focus === 'function'
+      ? document.activeElement : null;
+    return new Promise(resolve => {
+      const card = openModal(`
+        <div class="modal-head"><h3>${escapeHtml(title)}</h3></div>
+        <div class="modal-body">${message ? `<p>${escapeHtml(message)}</p>` : ''}${html}</div>
+        <div class="modal-foot">
+          <button class="btn btn-secondary" type="button" data-confirm-cancel>${escapeHtml(cancelText)}</button>
+          <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" type="button" data-confirm-ok>${escapeHtml(confirmText)}</button>
+        </div>
+      `, { label: title });
+      pendingConfirm = { resolve, opener };
+      const finish = (confirmed) => {
+        if (!pendingConfirm || pendingConfirm.resolve !== resolve) return;
+        pendingConfirm = null;
+        closeModal();
+        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+        resolve(confirmed);
+      };
+      card.querySelector('[data-confirm-cancel]').addEventListener('click', () => finish(false));
+      card.querySelector('[data-confirm-ok]').addEventListener('click', () => finish(true));
+      card.querySelector('[data-confirm-cancel]').focus();
+    });
   }
 
   function openSafetyDownloadModal({ title, filename, warningHtml, riskHtml = '', checkText, onConfirm, onCancel }) {
@@ -830,74 +856,6 @@
     return (num / 1073741824).toFixed(2) + ' GB';
   }
 
-  const COMMAND_LIMITS = [
-    {key:'late_result_hard_timeout_seconds',label:'超时后回收窗口（秒）',min:1,max:86400,readonly:false},
-    {key:'late_result_max_slots',label:'超时结果保留数量上限',min:1,max:64,readonly:true},
-    {key:'late_result_max_output_bytes',label:'命令输出上限（字节）',min:4096,max:67108864,readonly:true},
-  ];
-  function commandLimitFields(values, {admin=false, inherited=null, idPrefix='command',pending=false}={}) {
-    return COMMAND_LIMITS.map(field=>{
-      const own=values?.[field.key],base=inherited?.[field.key],locked=field.readonly && !admin;
-      const effective=own ?? base;
-      const hint=inherited && base!=null ? '继承：'+base : '—';
-      const id=idPrefix+'-'+field.key;
-      return '<label class="field" for="'+id+'"><span>'+field.label+(locked?' <span class="perm-tag">只读</span>':'')+'</span>'+
-        '<input id="'+id+'" class="mono" type="number" step="1" min="'+field.min+'" max="'+field.max+'" data-command-limit="'+field.key+'"'+
-        (locked?' disabled':'')+(pending && !locked?' data-edit="roles.command.'+field.key+'" data-type="strict-int"':'')+
-        ' value="'+escapeHtml((locked?effective:own) ?? '')+'" placeholder="'+escapeHtml(hint)+'">'+
-        (inherited && locked?'<small class="field-help">'+(own==null?'继承用户默认':'实例覆盖')+'</small>':'')+'</label>';
-    }).join('');
-  }
-  function commandLimitError(key,value) {
-    const field=COMMAND_LIMITS.find(field=>field.key===key);
-    if(!field || value===null || value===undefined || value==='')return '';
-    const number=Number(value);
-    return Number.isInteger(number) && number>=field.min && number<=field.max?'':field.label+'须为 '+field.min+'–'+field.max+' 的整数';
-  }
-
-  function transferLimitError(value, inherit=false) {
-    if(inherit && (value===null || value===''))return '';
-    const number=Number(value);
-    if(!Number.isInteger(number) || number<=0)return '文件传输限额须为正整数（字节）';
-    return Number.isSafeInteger(number)?'':'文件传输限额超出页面可精确保存的范围';
-  }
-  function formatTransferBytes(value) {
-    if(value===null || value===undefined || value==='' || transferLimitError(value))return '未设置';
-    const number=Number(value),units=['B','KiB','MiB','GiB','TiB','PiB'];
-    const index=Math.min(Math.floor(Math.log2(number)/10),units.length-1),amount=number/1024**index;
-    return (Number.isInteger(amount)?amount:amount.toFixed(2))+' '+units[index];
-  }
-
-  function ciwFacts(row) {
-    if (!row) return [];
-    return [
-      ['CIW 标题', row.ciw_title], ['Virtuoso 版本', row.virtuoso_version, true],
-      ['主机', row.daemon_host || row.host], ['工作目录', row.ciw_cwd, true],
-    ].filter(([, value]) => typeof value === 'string' && value.trim());
-  }
-
-  function ciwSummary(row) {
-    const facts = ciwFacts(row);
-    if (!facts.length) return '';
-    const title = facts.map(([, value]) => value).join('\n');
-    const label = row.ciw_title || [row.virtuoso_version, row.ciw_cwd].filter(Boolean).join(' · ');
-    return `<span class="ciw-summary" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`;
-  }
-
-  function ciwDetails(row, extra = []) {
-    const facts = [...extra.filter(([,value]) => value), ...ciwFacts(row)];
-    if (!facts.length) return '';
-    return `<dl class="rv-detail-facts rv-ciw-facts">${facts.map(([label,value,mono]) =>
-      `<div><dt>${escapeHtml(label)}</dt><dd${mono ? ' class="mono"' : ''}>${escapeHtml(value)}</dd></div>`).join('')}</dl>`;
-  }
-
-  function daemonSearchText(row) {
-    return [row.daemon_id || row.id, row.user, row.daemon_host || row.host, row.work_dir,
-      ...ciwFacts(row).map(([, value]) => value),
-      ...Object.values(row.role_readiness || {}).flatMap(role => [role.host_ref, role.host]),
-    ].filter(Boolean).join(' ').toLocaleLowerCase();
-  }
-
   function bindListSearch(input, apply) {
     let timer, composing = false;
     const cancel = () => { clearTimeout(timer); timer = null; };
@@ -930,21 +888,8 @@
 
   window.VBGLCommon = {
     bindListSearch,
-    ciwFacts,
-    ciwSummary,
-    ciwDetails,
-    daemonSearchText,
     userPath,
     userClient,
-    COMMAND_LIMITS,
-    commandLimitFields,
-    commandLimitError,
-    transferLimitError,
-    formatTransferBytes,
-    ROLE_NAMES,
-    SSH_ROLES,
-    ROLE_LABELS,
-    ROLE_META,
     PALETTES,
     byId,
     make,
@@ -981,9 +926,9 @@
     words,
     validateIdentifier,
     validDirectory,
-    probeMessage,
     openModal,
     closeModal,
+    confirmAction,
     openSafetyDownloadModal,
     requestJSON,
     requestBlob,
