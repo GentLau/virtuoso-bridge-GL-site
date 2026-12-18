@@ -872,7 +872,7 @@
     if (!row) return [];
     return [
       ['CIW 标题', row.ciw_title], ['Virtuoso 版本', row.virtuoso_version, true],
-      ['CIW 工作目录', row.ciw_cwd, true], ['CDS 日志', row.cds_log, true],
+      ['CIW 标题', row.ciw_cwd, true], ['CDS 日志', row.cds_log, true],
     ].filter(([, value]) => typeof value === 'string' && value.trim());
   }
 
