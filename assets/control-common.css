@@ -991,7 +991,6 @@ html[data-theme="dark"] .acct-trigger { background: var(--surface-hover); }
   color: var(--soft);
   font: 700 9.5px/1.1 var(--font-mono);
 }
-.field .perm-tag.is-restricted { border-color: var(--warning-border); background: var(--warn-bg); color: var(--warning-ink); }
 
 .row-list { display: flex; flex-direction: column; }
 .row-item {
