@@ -2,11 +2,7 @@ html[data-site-mode="docs"] .control-only {
   display: none;
 }
 
-.admin-link {
-  width: 36px;
-  padding: 0;
-  font-size: 16px;
-}
+.admin-link { font-size: 16px; }
 
 .announcements-page {
   width: min(980px, 100%);

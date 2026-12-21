@@ -10,8 +10,10 @@ html[data-theme="light"] {
   --mask-hidden: #000;
   --danger-button-ink: var(--white);
   --tab-shadow: 0 1px 4px rgb(15 23 42 / 8%);
-  --modal-backdrop: rgb(13 17 23 / 56%);
-  --dialog-backdrop: rgb(14 18 35 / 40%);
+  --modal-backdrop-rgb: 13 17 23;
+  --modal-backdrop-alpha: 56%;
+  --modal-backdrop-filter: none;
+  --modal-backdrop: rgb(var(--modal-backdrop-rgb) / var(--modal-backdrop-alpha));
 
   /* Fixed artwork colors for generated mock attachments. */
   --mock-image-bg: #f7f8fc;
@@ -256,10 +258,6 @@ html[data-theme="light"] {
    * Legacy component palette. Each base color owns its alpha variants.
    * Keep colors centralized in this theme file; component CSS only references tokens.
    */
-  --rgb-0d1117: 13 17 23;
-  --color-0d1117-alpha-0880: rgb(var(--rgb-0d1117) / 88%);
-  --rgb-141822: 20 24 34;
-  --color-141822-alpha-0560: rgb(var(--rgb-141822) / 56%);
   --rgb-141c2d: 20 28 45;
   --color-141c2d-alpha-0240: rgb(var(--rgb-141c2d) / 24%);
   --color-151827: #151827;
@@ -747,6 +745,30 @@ html[data-palette="porcelain"][data-theme="dark"] {
     radial-gradient(circle at 8% 4%, rgb(255 255 255 / 6%), transparent 25rem),
     radial-gradient(circle at 96% 0, rgb(180 186 198 / 5%), transparent 22rem),
     var(--bg);
+}
+
+/* 5. CUSTOM — neutral surfaces with one user-chosen accent; every derived
+   accent role stays owned by this file. */
+html[data-palette="custom"] {
+  --custom-accent: var(--palette-legacy-accent);
+  --primary: var(--custom-accent);
+  --primary2: color-mix(in srgb, var(--primary) 78%, var(--ink));
+  --primary-bg: color-mix(in srgb, var(--primary) 13%, var(--card));
+  --primary-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 22%, transparent);
+  --violet: var(--primary);
+  --blue: var(--primary);
+  --blue-deep: var(--primary2);
+  --blue-2: var(--primary2);
+  --blue-soft: var(--primary2);
+  --btn-primary-bg: var(--primary);
+  --btn-primary-hover: var(--primary2);
+  --mark-stop-1: var(--primary);
+  --mark-stop-2: var(--primary2);
+  --purple-ink: color-mix(in srgb, var(--primary) 32%, var(--ink));
+  --purple-surface: color-mix(in srgb, var(--primary) 5%, var(--card));
+  --purple-border: color-mix(in srgb, var(--primary) 26%, var(--line));
+  --purple-soft: color-mix(in srgb, var(--primary) 11%, var(--card));
+  --purple-highlight: color-mix(in srgb, var(--primary) 48%, var(--card));
 }
 
 /* Every palette selector uses the same light-theme accent swatches. */

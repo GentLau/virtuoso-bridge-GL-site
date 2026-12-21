@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-palette="legacy" data-palette-default="legacy" data-theme="dark" data-theme-default="dark" data-site-mode="docs">
+<html lang="zh-CN" data-palette="legacy" data-theme="dark" data-site-mode="docs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="">
-<script>(function(){try{var p=localStorage.getItem('vbgl.control.palette');if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
 <title>virtuoso-bridge-GL — 让 Virtuoso 成为可调用的服务</title>
 <meta name="description" content="virtuoso-bridge-GL 是面向多 Agent 芯片研发的 Cadence Virtuoso HTTP 服务：多 CIW 上线、人机协作工作台、多主机混合部署与全程可审计。">
 <meta property="og:title" content="virtuoso-bridge-GL — 让 Virtuoso 成为可调用的服务">
 <meta property="og:description" content="通过统一的 HTTP 服务，让多个 AI Agent 与工程师安全协同完成设计、仿真与验证。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/theme.css?v=20261214a">
+<link rel="stylesheet" href="assets/theme.css?v=20261221a">
 <style>
 :root{
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
@@ -31,7 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .inline{font-family:var(--mono);font-size:.86em;color:var(--text-code);background:color-mix(in srgb,var(--surface-code) 16%,transparent);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
 
 /* 顶栏 */
-.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--control-topbar-bg);border-bottom:1px solid var(--line)}
 .topbar .inner{display:flex;align-items:center;gap:28px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:.98rem}
 .brand img{width:24px;height:20px;border-radius:0}
@@ -40,17 +39,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .nav a{color:var(--muted);transition:color .15s}
 .nav a:hover{color:var(--ink)}
 .topbar-right{margin-left:auto;display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
-.topbar-icon-btn{width:34px;height:34px;display:inline-grid;place-items:center;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--muted);cursor:pointer;font-size:14px;transition:border-color .15s,color .15s,background .15s}
-.topbar-icon-btn:hover{border-color:var(--primary-border);color:var(--ink);background:var(--surface-hover)}
-.home-palette-wrap,.home-acct-wrap{position:relative}
-.home-palette-menu,.home-acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:85;width:210px;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.home-acct-wrap{position:relative}
+.home-acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:85;width:210px;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
 .home-acct-menu{width:236px}
-.home-palette-menu[hidden],.home-acct-menu[hidden]{display:none}
-.home-palette-opt{width:100%;display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);font-size:12.5px;text-align:left;cursor:pointer}
-.home-palette-opt:hover{background:var(--surface-hover)}
-.home-palette-opt.is-active{background:var(--primary-bg);border-color:var(--primary-border);font-weight:650}
-.home-palette-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid var(--palette-swatch-border);background:var(--palette-swatch)}
-.home-palette-chk{margin-left:auto;font-size:11px;color:var(--primary)}
+.home-acct-menu[hidden]{display:none}
 .home-acct-btn{height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--ink);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
 .home-acct-btn:hover,.home-acct-btn[aria-expanded="true"]{border-color:var(--primary-border);background:var(--surface-hover)}
 .home-acct-btn.is-avatar{padding-left:6px}
@@ -360,12 +352,12 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:.9rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* Footer credits retain the homepage palette and open only on demand. */
+/* Footer credits retain the fixed homepage visual and open only on demand. */
 html.home-credits-open{overflow:hidden}
 .foot-egg{appearance:none;border:0;background:transparent;color:inherit;padding:4px 6px;margin:-4px -6px;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;letter-spacing:-.01em}
 .foot-egg img{transition:transform .2s,filter .2s}
 .foot-egg:hover img{transform:scale(1.08);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--violet) 55%,transparent))}
-.egg-backdrop{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;display:none;place-items:center;padding:20px;color:var(--ink);background:color-mix(in srgb,var(--bg-deep) 74%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.egg-backdrop{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;display:none;place-items:center;padding:20px;color:var(--ink);background:var(--modal-backdrop)}
 .egg-backdrop[open]{display:grid}
 .egg-backdrop::backdrop{background:transparent}
 .egg-card{position:relative;width:min(960px,100%);max-height:min(88vh,840px);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid color-mix(in srgb,var(--violet) 32%,var(--border));background:radial-gradient(500px 220px at 88% 0%,color-mix(in srgb,var(--violet) 10%,transparent),transparent 70%),radial-gradient(420px 200px at 8% 100%,color-mix(in srgb,var(--blue) 8%,transparent),transparent 72%),var(--card);box-shadow:0 32px 90px color-mix(in srgb,var(--shadow-color) 68%,transparent);transform:translateY(10px) scale(.985);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
@@ -413,7 +405,7 @@ html.home-credits-open{overflow:hidden}
 
 @media(max-width:480px){.egg-backdrop{padding:12px}.egg-card{max-height:calc(100dvh - 24px)}.egg-head h2{font-size:1.15rem}.egg-head,.egg-body,.egg-foot{padding-inline:14px}}
 </style>
-<link rel="stylesheet" href="assets/workspace.css?v=20261218n">
+<link rel="stylesheet" href="assets/workspace.css?v=20261221a">
 </head>
 <body>
 
@@ -431,12 +423,6 @@ html.home-credits-open{overflow:hidden}
       <a href="#docs">文档</a>
     </nav>
     <div class="topbar-right">
-      <div class="home-palette-wrap" id="homePaletteWrap">
-        <button id="homePaletteBtn" class="topbar-icon-btn" type="button" title="选择色彩风格" aria-label="切换色彩风格" aria-expanded="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z"/></svg>
-        </button>
-        <div id="homePaletteMenu" class="home-palette-menu" hidden></div>
-      </div>
       <div class="home-acct-wrap control-only" id="homeAcctWrap">
         <a id="homeGuestLink" class="home-acct-btn" href="/register">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
@@ -1474,43 +1460,8 @@ Content-Type: application/json
 </script>
 <script>
 (() => {
-  const PALETTES = [
-    { id: 'legacy', name: '经典蓝紫' },
-    { id: 'silicon', name: '晶圆暖石' },
-    { id: 'edagreen', name: '示波翠磷' },
-    { id: 'porcelain', name: '极简墨白' },
-  ];
-  const root = document.documentElement;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  const paletteBtn = document.getElementById('homePaletteBtn');
-  const paletteMenu = document.getElementById('homePaletteMenu');
-  const paletteWrap = document.getElementById('homePaletteWrap');
   const acctWrap = document.getElementById('homeAcctWrap');
 
-  function syncMeta() {
-    if (!meta) return;
-    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
-    if (bg) meta.setAttribute('content', bg);
-  }
-  function applyPalette(next, persist) {
-    const valid = PALETTES.some(p => p.id === next) ? next : 'legacy';
-    root.dataset.palette = valid;
-    if (persist) { try { localStorage.setItem('vbgl.control.palette', valid); } catch {} }
-    if (paletteMenu) {
-      paletteMenu.querySelectorAll('[data-hp]').forEach(b => {
-        const active = b.dataset.hp === valid;
-        b.classList.toggle('is-active', active);
-        const chk = b.querySelector('.home-palette-chk');
-        if (chk) chk.textContent = active ? '✓' : '';
-      });
-    }
-    syncMeta();
-  }
-  function instant(fn) {
-    root.classList.add('is-theme-switching');
-    fn();
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-theme-switching')));
-  }
   function escHtml(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
@@ -1567,10 +1518,6 @@ Content-Type: application/json
     const menu = document.getElementById('homeAcctMenu');
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (paletteMenu && !paletteMenu.hidden) {
-        paletteMenu.hidden = true;
-        if (paletteBtn) paletteBtn.setAttribute('aria-expanded', 'false');
-      }
       const open = menu.hidden;
       menu.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
@@ -1581,58 +1528,24 @@ Content-Type: application/json
     });
   }
 
-  if (paletteMenu) {
-    PALETTES.forEach(p => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'home-palette-opt';
-      btn.dataset.hp = p.id;
-      btn.innerHTML = `<span class="home-palette-dot" data-palette-swatch="${p.id}"></span><span>${p.name}</span><span class="home-palette-chk"></span>`;
-      btn.addEventListener('click', () => {
-        instant(() => applyPalette(p.id, true));
-        paletteMenu.hidden = true;
-        paletteBtn.setAttribute('aria-expanded', 'false');
-      });
-      paletteMenu.appendChild(btn);
-    });
-  }
-  if (paletteBtn && paletteMenu) {
-    paletteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const menu = document.getElementById('homeAcctMenu');
-      const btn = document.getElementById('homeAcctBtn');
-      if (menu && !menu.hidden) {
-        menu.hidden = true;
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      }
-      const open = paletteMenu.hidden;
-      paletteMenu.hidden = !open;
-      paletteBtn.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('click', (e) => {
-      if (paletteWrap && !paletteWrap.contains(e.target) && !paletteMenu.hidden) {
-        paletteMenu.hidden = true;
-        paletteBtn.setAttribute('aria-expanded', 'false');
-      }
-      const menu = document.getElementById('homeAcctMenu');
-      const btn = document.getElementById('homeAcctBtn');
-      if (acctWrap && menu && !acctWrap.contains(e.target) && !menu.hidden) {
-        menu.hidden = true;
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      const menu = document.getElementById('homeAcctMenu');
-      const btn = document.getElementById('homeAcctBtn');
-      if (e.key === 'Escape' && menu && !menu.hidden) {
-        menu.hidden = true;
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('homeAcctMenu');
+    const btn = document.getElementById('homeAcctBtn');
+    if (acctWrap && menu && !acctWrap.contains(e.target) && !menu.hidden) {
+      menu.hidden = true;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    const menu = document.getElementById('homeAcctMenu');
+    const btn = document.getElementById('homeAcctBtn');
+    if (e.key === 'Escape' && menu && !menu.hidden) {
+      menu.hidden = true;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  });
   window.addEventListener('pageshow', renderHomeAccount);
   renderHomeAccount();
-  applyPalette(root.dataset.palette || 'legacy', false);
 })();
 </script>
 

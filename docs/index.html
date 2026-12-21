@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-palette="legacy" data-palette-default="legacy" data-theme="light" data-theme-default="light">
+<html lang="zh-CN" data-palette="legacy" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="">
-<script>(function(){try{var p=localStorage.getItem('vbgl.control.palette'),t=localStorage.getItem('vbgl.control.theme');if(p)document.documentElement.dataset.palette=p;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script src="../assets/appearance.js?v=20261221a"></script>
 <title>文档 — virtuoso-bridge-GL</title>
 <meta name="description" content="virtuoso-bridge-GL 文档中心">
 <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
-<link rel="stylesheet" href="../assets/theme.css?v=20261214a">
+<link rel="stylesheet" href="../assets/theme.css?v=20261221a">
 <style>
 :root{
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 .skip-link{position:fixed;left:16px;top:-80px;z-index:100;padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--bg)}
 .skip-link:focus{top:12px}
-.guide-header{position:sticky;top:0;z-index:30;height:var(--header-h);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.guide-header{position:sticky;top:0;z-index:30;height:var(--header-h);border-bottom:1px solid var(--line);background:var(--control-topbar-bg)}
 .guide-header .inner{display:flex;align-items:center;gap:26px;width:min(1500px,calc(100% - 40px));height:100%;margin:0 auto}
 .guide-brand{display:flex;align-items:center;gap:10px;flex:none;font-size:.96rem;font-weight:750;letter-spacing:-.02em}
 .guide-brand img{width:25px;height:21px}
@@ -186,7 +186,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   .guide-shell{display:block;width:calc(100% - 32px);padding:18px 0 54px}
   .guide-sidebar{position:fixed;inset:0 auto 0 0;z-index:60;width:min(86vw,320px);max-height:none;padding:68px 10px 24px;background:var(--card);border:0;border-right:1px solid var(--line-strong);border-radius:0 16px 16px 0;transform:translateX(-102%);transition:transform .18s;box-shadow:20px 0 60px color-mix(in srgb,var(--shadow-color) 42%,transparent)}
   .nav-open .guide-sidebar{transform:none}
-  .guide-backdrop{position:fixed;inset:0;z-index:55;background:color-mix(in srgb,var(--shadow-color) 55%,transparent);border:0}
+  .guide-backdrop{position:fixed;inset:0;z-index:55;background:var(--modal-backdrop);backdrop-filter:var(--modal-backdrop-filter);-webkit-backdrop-filter:var(--modal-backdrop-filter);border:0}
   .nav-open .guide-backdrop{display:block}
   .guide-index-grid{grid-template-columns:1fr}
   .guide-index-hero{margin:0 -20px;padding:26px 20px 22px}
@@ -210,7 +210,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 }
 
 </style>
-<link rel="stylesheet" href="../assets/workspace.css?v=20261218n">
+<link rel="stylesheet" href="../assets/workspace.css?v=20261221a">
 </head>
 <body data-right-panel="toc">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -221,7 +221,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
       <span>virtuoso-bridge-<span class="gl">GL</span></span>
     </a>
     <div class="guide-actions">
-      <button id="themeToggle" class="guide-management theme-toggle" type="button" aria-label="切换到亮色" aria-pressed="true">☀</button>
+      <button id="appearanceTrigger" class="appearance-trigger" type="button" aria-label="外观配置">外观配置</button>
       <div class="right-pane-switch" role="tablist" aria-label="右侧面板">
         <span class="right-pane-switch-thumb" aria-hidden="true"></span>
         <button type="button" role="tab" data-right-pane="toc" aria-selected="true" aria-controls="guide-toc-panel">本页目录</button>
@@ -963,6 +963,6 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 })();
 
 </script>
-<script src="../assets/control-common.js?v=20261218n"></script>
+<script src="../assets/control-common.js?v=20261221a"></script>
 </body>
 </html>

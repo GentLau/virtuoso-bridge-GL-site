@@ -1,19 +1,11 @@
 /* ==========================================================================
    virtuoso-bridge-GL · Shared Control Plane Utilities (Gen 2)
-   Theme/Palette (8 schemes), Crypto (Dual SHA-256 & 130-bit VBGL Token),
-   Mandatory Security Modals, HTTP Client & Diff Helpers.
+   Account Menu, Crypto (Dual SHA-256 & 130-bit VBGL Token), Mandatory
+   Security Modals, HTTP Client & Diff Helpers.
    ========================================================================== */
 (function () {
   'use strict';
 
-  const PALETTES = [
-    { id: 'legacy', name: '经典蓝紫' },
-    { id: 'silicon', name: '晶圆暖石' },
-    { id: 'edagreen', name: '示波翠磷' },
-    { id: 'porcelain', name: '极简墨白' },
-  ];
-  const PALETTE_KEY = 'vbgl.control.palette';
-  const THEME_KEY = 'vbgl.control.theme';
   const TOKEN_PREFIX = 'VBGL-';
   const TOKEN_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const TOKEN_BODY_LENGTH = 30;
@@ -99,137 +91,6 @@
       cur = cur[k];
     }
     if (parts.length) cur[parts[parts.length - 1]] = value;
-  }
-
-  function storageGet(key) {
-    try { return window.localStorage.getItem(key); } catch { return null; }
-  }
-  function storageSet(key, value) {
-    try { window.localStorage.setItem(key, value); } catch {}
-  }
-
-  /* ------------------------------------------------------------------------
-     Theme & Palette (4 Palettes × Light/Dark = 8 Schemes)
-     ------------------------------------------------------------------------ */
-  function withInstantThemeSwitch(fn) {
-    const root = document.documentElement;
-    root.classList.add('is-theme-switching');
-    fn();
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => root.classList.remove('is-theme-switching'));
-    });
-  }
-
-  function syncThemeMeta() {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-      if (bg) meta.setAttribute('content', bg);
-    }
-  }
-
-  function applyTheme(theme, persist) {
-    const root = document.documentElement;
-    const next = theme === 'dark' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    if (persist) storageSet(THEME_KEY, next);
-    const btn = byId('themeToggle');
-    if (btn) {
-      btn.textContent = next === 'dark' ? '☀' : '☾';
-      btn.setAttribute('aria-label', next === 'dark' ? '切换到亮色' : '切换到暗色');
-      btn.title = next === 'dark' ? '切换到亮色' : '切换到暗色';
-    }
-    syncThemeMeta();
-  }
-
-  function applyPalette(palette, persist) {
-    const root = document.documentElement;
-    const valid = PALETTES.some(p => p.id === palette) ? palette : 'legacy';
-    root.dataset.palette = valid;
-    if (persist) storageSet(PALETTE_KEY, valid);
-    document.querySelectorAll('[data-palette-choice]').forEach(btn => {
-      const active = btn.dataset.paletteChoice === valid;
-      btn.classList.toggle('is-active', active);
-      const mark = btn.querySelector('.palette-check');
-      if (mark) mark.textContent = active ? '✓' : '';
-    });
-    syncThemeMeta();
-  }
-
-  function setupThemeAndPalette() {
-    const root = document.documentElement;
-    const fallbackTheme = root.dataset.themeDefault === 'dark' ? 'dark' : 'light';
-    const savedTheme = storageGet(THEME_KEY) || fallbackTheme;
-    const savedPalette = storageGet(PALETTE_KEY) || root.dataset.paletteDefault || 'legacy';
-    applyPalette(savedPalette, false);
-    applyTheme(savedTheme, false);
-
-    const themeBtn = byId('themeToggle');
-    if (themeBtn && !themeBtn.dataset.vbglBound) {
-      themeBtn.dataset.vbglBound = '1';
-      themeBtn.addEventListener('click', () => {
-        withInstantThemeSwitch(() => {
-          applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
-        });
-      });
-    }
-
-    // Auto-mount compact palette popover next to themeToggle if not already present
-    if (themeBtn && themeBtn.parentElement && !byId('paletteWrap')) {
-      const wrap = make('div', 'palette-wrap');
-      wrap.id = 'paletteWrap';
-      const trigger = make('button', 'palette-trigger');
-      trigger.type = 'button';
-      trigger.id = 'paletteTrigger';
-      trigger.title = '选择色彩风格';
-      trigger.setAttribute('aria-label', '切换色彩风格');
-      trigger.setAttribute('aria-expanded', 'false');
-      trigger.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z"/></svg>';
-
-      const menu = make('div', 'palette-menu');
-      menu.id = 'paletteMenu';
-      menu.hidden = true;
-      PALETTES.forEach(p => {
-        const opt = make('button', 'palette-option');
-        opt.type = 'button';
-        opt.dataset.paletteChoice = p.id;
-        const sw = make('span', 'palette-swatch');
-        sw.dataset.paletteSwatch = p.id;
-        const txt = make('span', '', p.name);
-        const chk = make('span', 'palette-check', p.id === (root.dataset.palette || 'legacy') ? '✓' : '');
-        if (p.id === (root.dataset.palette || 'legacy')) opt.classList.add('is-active');
-        opt.append(sw, txt, chk);
-        opt.addEventListener('click', () => {
-          withInstantThemeSwitch(() => applyPalette(p.id, true));
-          menu.hidden = true;
-          trigger.setAttribute('aria-expanded', 'false');
-        });
-        menu.appendChild(opt);
-      });
-
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const acctPop = byId('acctPopover');
-        const acctTrig = byId('acctTrigger');
-        if (acctPop && !acctPop.hidden) {
-          acctPop.hidden = true;
-          if (acctTrig) acctTrig.setAttribute('aria-expanded', 'false');
-        }
-        const nextOpen = menu.hidden;
-        menu.hidden = !nextOpen;
-        trigger.setAttribute('aria-expanded', String(nextOpen));
-      });
-      document.addEventListener('click', (e) => {
-        if (!wrap.contains(e.target) && !menu.hidden) {
-          menu.hidden = true;
-          trigger.setAttribute('aria-expanded', 'false');
-        }
-      });
-      wrap.append(trigger, menu);
-      themeBtn.parentElement.insertBefore(wrap, themeBtn);
-    }
-
-    mountTopbarAccountMenu();
   }
 
   /* ------------------------------------------------------------------------
@@ -349,12 +210,7 @@
     const pop = byId('acctPopover');
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      const palMenu = byId('paletteMenu');
-      const palTrig = byId('paletteTrigger');
-      if (palMenu && !palMenu.hidden) {
-        palMenu.hidden = true;
-        if (palTrig) palTrig.setAttribute('aria-expanded', 'false');
-      }
+      window.VBGLAppearance?.close();
       const nextOpen = pop.hidden;
       pop.hidden = !nextOpen;
       trigger.setAttribute('aria-expanded', String(nextOpen));
@@ -373,6 +229,14 @@
     });
   }
 
+  function closeAccountPopover() {
+    const pop = byId('acctPopover');
+    const trigger = byId('acctTrigger');
+    if (!pop) return;
+    pop.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
   function mountTopbarAccountMenu() {
     if (currentPageKey() === 'admin') return; // Admin console is separate from user account menu
     const actions = document.querySelector('.topbar-actions');
@@ -383,19 +247,13 @@
 
     document.addEventListener('click', (e) => {
       const pop = byId('acctPopover');
-      const trigger = byId('acctTrigger');
-      if (pop && !wrap.contains(e.target) && !pop.hidden) {
-        pop.hidden = true;
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      }
+      if (pop && !wrap.contains(e.target) && !pop.hidden) closeAccountPopover();
     });
 
     document.addEventListener('keydown', (e) => {
       const pop = byId('acctPopover');
-      const trigger = byId('acctTrigger');
       if (e.key === 'Escape' && pop && !pop.hidden) {
-        pop.hidden = true;
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        closeAccountPopover();
       }
     });
 
@@ -909,7 +767,6 @@
     bindListSearch,
     userPath,
     userClient,
-    PALETTES,
     byId,
     make,
     clear,
@@ -919,11 +776,7 @@
     deepEqual,
     deepGet,
     deepSet,
-    storageGet,
-    storageSet,
-    applyTheme,
-    applyPalette,
-    setupThemeAndPalette,
+    closeAccountPopover,
     loadUserSession,
     saveUserSession,
     clearUserSession,
@@ -954,9 +807,13 @@
     formatBytes,
   };
 
+  function setupControlCommon() {
+    mountTopbarAccountMenu();
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupThemeAndPalette);
+    document.addEventListener('DOMContentLoaded', setupControlCommon);
   } else {
-    setupThemeAndPalette();
+    setupControlCommon();
   }
 })();
