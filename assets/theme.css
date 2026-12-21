@@ -14,6 +14,7 @@ html[data-theme="light"] {
   --modal-backdrop-alpha: 56%;
   --modal-backdrop-filter: none;
   --modal-backdrop: rgb(var(--modal-backdrop-rgb) / var(--modal-backdrop-alpha));
+  --control-topbar-filter: none;
 
   /* Fixed artwork colors for generated mock attachments. */
   --mock-image-bg: #f7f8fc;
@@ -27,6 +28,8 @@ html[data-theme="light"] {
   --bg: var(--color-f3f5fa);
   --card: var(--color-ffffff);
   --control-topbar-bg: color-mix(in srgb, var(--card) 86%, var(--bg));
+  --control-topbar-bg-blurred: color-mix(in srgb, var(--card) 86%, transparent);
+  --guide-header-bg-blurred: color-mix(in srgb, var(--bg) 88%, transparent);
   --subtle: var(--color-f8f9fc);
   --ink: var(--color-172033);
   --muted: var(--color-667085);
@@ -322,6 +325,7 @@ html[data-theme="dark"] {
   --bg: #0d1117;
   --card: #141a23;
   --control-topbar-bg: color-mix(in srgb, var(--bg) 88%, var(--card));
+  --control-topbar-bg-blurred: color-mix(in srgb, var(--bg) 88%, transparent);
   --subtle: #121820;
   --ink: #e6edf3;
   --muted: #9aa7b5;

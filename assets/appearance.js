@@ -21,6 +21,7 @@
     accent: null,
     maskOpacity: 56,
     maskBlur: 0,
+    topbarBlur: 0,
   });
 
   const root = document.documentElement;
@@ -30,6 +31,12 @@
 
   function normalizeAppearance(raw) {
     const value = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const maskBlur = Number.isInteger(value.maskBlur)
+      && value.maskBlur >= 0 && value.maskBlur <= 16
+      ? value.maskBlur : DEFAULT_APPEARANCE.maskBlur;
+    const topbarBlur = Number.isInteger(value.topbarBlur)
+      && value.topbarBlur >= 0 && value.topbarBlur <= 16
+      ? value.topbarBlur : DEFAULT_APPEARANCE.topbarBlur;
     return {
       theme: value.theme === 'light' || value.theme === 'dark'
         ? value.theme : DEFAULT_APPEARANCE.theme,
@@ -40,9 +47,8 @@
       maskOpacity: Number.isInteger(value.maskOpacity)
         && value.maskOpacity >= 10 && value.maskOpacity <= 90
         ? value.maskOpacity : DEFAULT_APPEARANCE.maskOpacity,
-      maskBlur: Number.isInteger(value.maskBlur)
-        && value.maskBlur >= 0 && value.maskBlur <= 16
-        ? value.maskBlur : DEFAULT_APPEARANCE.maskBlur,
+      maskBlur,
+      topbarBlur,
     };
   }
 
@@ -79,6 +85,11 @@
       '--modal-backdrop-filter',
       state.maskBlur > 0 ? 'blur(' + state.maskBlur + 'px)' : 'none',
     );
+    root.dataset.topbarBlur = state.topbarBlur > 0 ? 'gaussian' : 'plain';
+    root.style.setProperty(
+      '--control-topbar-filter',
+      state.topbarBlur > 0 ? 'blur(' + state.topbarBlur + 'px)' : 'none',
+    );
     syncThemeMeta();
     if (persist) storageSet(APPEARANCE_KEY, JSON.stringify(state));
   }
@@ -106,6 +117,8 @@
   let opacityOutput = null;
   let blurInput = null;
   let blurOutput = null;
+  let topbarBlurInput = null;
+  let topbarBlurOutput = null;
 
   function computedAccent() {
     const accent = getComputedStyle(root).getPropertyValue('--custom-accent').trim();
@@ -138,6 +151,8 @@
     if (opacityOutput) opacityOutput.textContent = state.maskOpacity + '%';
     if (blurInput) blurInput.value = String(state.maskBlur);
     if (blurOutput) blurOutput.textContent = state.maskBlur > 0 ? state.maskBlur + ' px' : '关闭';
+    if (topbarBlurInput) topbarBlurInput.value = String(state.topbarBlur);
+    if (topbarBlurOutput) topbarBlurOutput.textContent = state.topbarBlur > 0 ? state.topbarBlur + ' px' : '关闭';
   }
 
   function setPanelOpen(open) {
@@ -279,6 +294,26 @@
     });
     blurSection.append(blurLabel, blurInput);
     panel.appendChild(blurSection);
+
+    const topbarBlurSection = make('div', 'appearance-section');
+    const topbarBlurLabel = make('label', 'appearance-range-label');
+    topbarBlurLabel.htmlFor = 'appearanceTopbarBlur';
+    topbarBlurLabel.appendChild(make('span', '', '顶栏模糊半径'));
+    topbarBlurOutput = make('output', '', '');
+    topbarBlurOutput.id = 'appearanceTopbarBlurValue';
+    topbarBlurOutput.htmlFor = 'appearanceTopbarBlur';
+    topbarBlurLabel.appendChild(topbarBlurOutput);
+    topbarBlurInput = make('input');
+    topbarBlurInput.type = 'range';
+    topbarBlurInput.id = 'appearanceTopbarBlur';
+    topbarBlurInput.min = '0';
+    topbarBlurInput.max = '16';
+    topbarBlurInput.step = '1';
+    topbarBlurInput.addEventListener('input', () => {
+      updateAppearance({ topbarBlur: Number(topbarBlurInput.value) }, false);
+    });
+    topbarBlurSection.append(topbarBlurLabel, topbarBlurInput);
+    panel.appendChild(topbarBlurSection);
 
     const reset = make('button', 'appearance-reset', '恢复默认');
     reset.type = 'button';

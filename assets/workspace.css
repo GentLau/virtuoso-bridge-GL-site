@@ -400,6 +400,17 @@ html[data-theme="dark"] .topbar-icon-link { background: var(--surface-hover); }
   cursor: pointer;
 }
 .appearance-reset:hover { border-color: var(--primary-border); color: var(--primary); }
+html[data-theme][data-topbar-blur="gaussian"] body .topbar,
+html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
+  -webkit-backdrop-filter: var(--control-topbar-filter);
+  backdrop-filter: var(--control-topbar-filter);
+}
+html[data-theme][data-topbar-blur="gaussian"] body .topbar {
+  background: var(--control-topbar-bg-blurred);
+}
+html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
+  background: var(--guide-header-bg-blurred);
+}
 @media (max-width: 480px) {
   .appearance-panel {
     position: fixed;
