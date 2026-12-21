@@ -128,6 +128,7 @@
 
       const bgLuminance = relativeLuminance(seeds.bg);
       const cardLuminance = relativeLuminance(seeds.card);
+      const inkLuminance = relativeLuminance(seeds.ink);
       if (mode === 'light') {
         if (bgLuminance < LIGHT_SURFACE_MIN_LUMINANCE) {
           errors.push(`${label}模式：页面底色需保持浅表面区间（相对亮度需 ≥ ${LIGHT_SURFACE_MIN_LUMINANCE.toFixed(2)}）。`);
@@ -135,12 +136,18 @@
         if (cardLuminance < LIGHT_SURFACE_MIN_LUMINANCE) {
           errors.push(`${label}模式：卡片面需保持浅表面区间（相对亮度需 ≥ ${LIGHT_SURFACE_MIN_LUMINANCE.toFixed(2)}）。`);
         }
+        if (inkLuminance >= Math.min(bgLuminance, cardLuminance)) {
+          errors.push(`${label}模式：主文字需明显暗于页面底色与卡片面（当前相对亮度 ${inkLuminance.toFixed(2)}）。`);
+        }
       } else {
         if (bgLuminance > DARK_SURFACE_MAX_LUMINANCE) {
           errors.push(`${label}模式：页面底色需保持深表面区间（相对亮度需 ≤ ${DARK_SURFACE_MAX_LUMINANCE.toFixed(2)}）。`);
         }
         if (cardLuminance > DARK_SURFACE_MAX_LUMINANCE) {
           errors.push(`${label}模式：卡片面需保持深表面区间（相对亮度需 ≤ ${DARK_SURFACE_MAX_LUMINANCE.toFixed(2)}）。`);
+        }
+        if (inkLuminance <= Math.max(bgLuminance, cardLuminance)) {
+          errors.push(`${label}模式：主文字需明显亮于页面底色与卡片面（当前相对亮度 ${inkLuminance.toFixed(2)}）。`);
         }
       }
 
