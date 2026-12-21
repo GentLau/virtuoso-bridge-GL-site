@@ -15,19 +15,154 @@
     { id: 'porcelain', name: '极简墨白' },
   ]);
   const PALETTE_IDS = new Set(PALETTES.map(palette => palette.id));
+  const MODES = Object.freeze(['light', 'dark']);
+  const SEED_FIELDS = Object.freeze(['bg', 'card', 'ink', 'primary']);
+  const SEED_LABELS = Object.freeze({
+    bg: '页面底色',
+    card: '卡片面',
+    ink: '主文字',
+    primary: '主强调色',
+  });
   const DEFAULT_APPEARANCE = Object.freeze({
     theme: 'light',
     palette: 'legacy',
-    accent: null,
+    custom: null,
     maskOpacity: 56,
     maskBlur: 0,
     topbarBlur: 0,
   });
+  const INK_MIN_CONTRAST = 4.5;
+  const PRIMARY_MIN_CONTRAST = 3;
+  const PRIMARY_WARN_CONTRAST = 4.5;
+  const LIGHT_SURFACE_MIN_LUMINANCE = 0.5;
+  const DARK_SURFACE_MAX_LUMINANCE = 0.2;
 
   const root = document.documentElement;
   const storageSet = (key, value) => {
     try { window.localStorage.setItem(key, value); } catch {}
   };
+
+  function normalizeHex(value) {
+    return typeof value === 'string' && HEX_COLOR.test(value) ? value.toLowerCase() : null;
+  }
+
+  function modeLabel(mode) {
+    return mode === 'light' ? '亮色' : '暗色';
+  }
+
+  function linearChannel(channel) {
+    return channel <= 0.04045
+      ? channel / 12.92
+      : Math.pow((channel + 0.055) / 1.055, 2.4);
+  }
+
+  function relativeLuminance(hex) {
+    const red = parseInt(hex.slice(1, 3), 16) / 255;
+    const green = parseInt(hex.slice(3, 5), 16) / 255;
+    const blue = parseInt(hex.slice(5, 7), 16) / 255;
+    return 0.2126 * linearChannel(red)
+      + 0.7152 * linearChannel(green)
+      + 0.0722 * linearChannel(blue);
+  }
+
+  function contrastRatio(first, second) {
+    const a = relativeLuminance(first);
+    const b = relativeLuminance(second);
+    const lighter = Math.max(a, b);
+    const darker = Math.min(a, b);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  function buttonColors(primary) {
+    const luminance = relativeLuminance(primary);
+    const whiteContrast = 1.05 / (luminance + 0.05);
+    const blackContrast = (luminance + 0.05) / 0.05;
+    return whiteContrast >= blackContrast
+      ? { ink: 'var(--white)', shift: 'var(--black)' }
+      : { ink: 'var(--black)', shift: 'var(--white)' };
+  }
+
+  function normalizeSeedSet(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const seeds = {};
+    for (const field of SEED_FIELDS) {
+      const value = normalizeHex(raw[field]);
+      if (!value) return null;
+      seeds[field] = value;
+    }
+    return seeds;
+  }
+
+  function normalizeCustom(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const custom = {};
+    for (const mode of MODES) {
+      const seeds = normalizeSeedSet(raw[mode]);
+      if (!seeds) return null;
+      custom[mode] = seeds;
+    }
+    return custom;
+  }
+
+  function validateCustom(custom) {
+    const errors = [];
+    const warnings = [];
+    if (!custom || typeof custom !== 'object' || Array.isArray(custom)) {
+      return { errors: ['自定义主题缺少亮/暗种子色。'], warnings };
+    }
+    for (const mode of MODES) {
+      const label = modeLabel(mode);
+      const seeds = custom[mode];
+      if (!seeds || typeof seeds !== 'object' || Array.isArray(seeds)) {
+        errors.push(`${label}模式缺少 4 个种子色。`);
+        continue;
+      }
+      let complete = true;
+      for (const field of SEED_FIELDS) {
+        if (!normalizeHex(seeds[field])) {
+          complete = false;
+          errors.push(`${label}模式的${SEED_LABELS[field]}格式必须为 #rrggbb。`);
+        }
+      }
+      if (!complete) continue;
+
+      const bgLuminance = relativeLuminance(seeds.bg);
+      const cardLuminance = relativeLuminance(seeds.card);
+      if (mode === 'light') {
+        if (bgLuminance < LIGHT_SURFACE_MIN_LUMINANCE) {
+          errors.push(`${label}模式：页面底色需保持浅表面区间（相对亮度需 ≥ ${LIGHT_SURFACE_MIN_LUMINANCE.toFixed(2)}）。`);
+        }
+        if (cardLuminance < LIGHT_SURFACE_MIN_LUMINANCE) {
+          errors.push(`${label}模式：卡片面需保持浅表面区间（相对亮度需 ≥ ${LIGHT_SURFACE_MIN_LUMINANCE.toFixed(2)}）。`);
+        }
+      } else {
+        if (bgLuminance > DARK_SURFACE_MAX_LUMINANCE) {
+          errors.push(`${label}模式：页面底色需保持深表面区间（相对亮度需 ≤ ${DARK_SURFACE_MAX_LUMINANCE.toFixed(2)}）。`);
+        }
+        if (cardLuminance > DARK_SURFACE_MAX_LUMINANCE) {
+          errors.push(`${label}模式：卡片面需保持深表面区间（相对亮度需 ≤ ${DARK_SURFACE_MAX_LUMINANCE.toFixed(2)}）。`);
+        }
+      }
+
+      const inkPairs = [['页面底色', seeds.bg], ['卡片面', seeds.card]];
+      for (const [surfaceLabel, surface] of inkPairs) {
+        const ratio = contrastRatio(seeds.ink, surface);
+        if (ratio < INK_MIN_CONTRAST) {
+          errors.push(`${label}模式：主文字与${surfaceLabel}对比度不足（${ratio.toFixed(2)}:1，需 ≥ ${INK_MIN_CONTRAST.toFixed(1)}:1）。`);
+        }
+      }
+
+      for (const [surfaceLabel, surface] of inkPairs) {
+        const ratio = contrastRatio(seeds.primary, surface);
+        if (ratio < PRIMARY_MIN_CONTRAST) {
+          errors.push(`${label}模式：主强调色与${surfaceLabel}对比度不足（${ratio.toFixed(2)}:1，需 ≥ ${PRIMARY_MIN_CONTRAST.toFixed(1)}:1）。`);
+        } else if (ratio < PRIMARY_WARN_CONTRAST) {
+          warnings.push(`${label}模式：主强调色与${surfaceLabel}对比度偏低（${ratio.toFixed(2)}:1，建议 ≥ ${PRIMARY_WARN_CONTRAST.toFixed(1)}:1）。`);
+        }
+      }
+    }
+    return { errors, warnings };
+  }
 
   function normalizeAppearance(raw) {
     const value = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
@@ -37,13 +172,19 @@
     const topbarBlur = Number.isInteger(value.topbarBlur)
       && value.topbarBlur >= 0 && value.topbarBlur <= 16
       ? value.topbarBlur : DEFAULT_APPEARANCE.topbarBlur;
+
+    const customShape = normalizeCustom(value.custom);
+    const validCustom = customShape && validateCustom(customShape).errors.length === 0
+      ? customShape : null;
+    let palette = PALETTE_IDS.has(value.palette) || value.palette === 'custom'
+      ? value.palette : DEFAULT_APPEARANCE.palette;
+    if (palette === 'custom' && !validCustom) palette = DEFAULT_APPEARANCE.palette;
+
     return {
       theme: value.theme === 'light' || value.theme === 'dark'
         ? value.theme : DEFAULT_APPEARANCE.theme,
-      palette: PALETTE_IDS.has(value.palette) || value.palette === 'custom'
-        ? value.palette : DEFAULT_APPEARANCE.palette,
-      accent: typeof value.accent === 'string' && HEX_COLOR.test(value.accent)
-        ? value.accent.toLowerCase() : DEFAULT_APPEARANCE.accent,
+      palette,
+      custom: validCustom,
       maskOpacity: Number.isInteger(value.maskOpacity)
         && value.maskOpacity >= 10 && value.maskOpacity <= 90
         ? value.maskOpacity : DEFAULT_APPEARANCE.maskOpacity,
@@ -78,8 +219,26 @@
   function applyAppearance(persist) {
     root.dataset.theme = state.theme;
     root.dataset.palette = state.palette;
-    if (state.accent) root.style.setProperty('--custom-accent', state.accent);
-    else root.style.removeProperty('--custom-accent');
+
+    const custom = state.palette === 'custom' ? state.custom : null;
+    for (const mode of MODES) {
+      for (const field of SEED_FIELDS) {
+        const property = '--custom-' + mode + '-' + field;
+        if (custom) root.style.setProperty(property, custom[mode][field]);
+        else root.style.removeProperty(property);
+      }
+      const inkProperty = '--custom-' + mode + '-btn-ink';
+      const shiftProperty = '--custom-' + mode + '-btn-shift';
+      if (custom) {
+        const colors = buttonColors(custom[mode].primary);
+        root.style.setProperty(inkProperty, colors.ink);
+        root.style.setProperty(shiftProperty, colors.shift);
+      } else {
+        root.style.removeProperty(inkProperty);
+        root.style.removeProperty(shiftProperty);
+      }
+    }
+
     root.style.setProperty('--modal-backdrop-alpha', state.maskOpacity + '%');
     root.style.setProperty(
       '--modal-backdrop-filter',
@@ -111,20 +270,13 @@
 
   let trigger = null;
   let panel = null;
-  let customOption = null;
-  let customAccent = null;
+  let customEntry = null;
   let opacityInput = null;
   let opacityOutput = null;
   let blurInput = null;
   let blurOutput = null;
   let topbarBlurInput = null;
   let topbarBlurOutput = null;
-
-  function computedAccent() {
-    const accent = getComputedStyle(root).getPropertyValue('--custom-accent').trim();
-    if (HEX_COLOR.test(accent)) return accent.toLowerCase();
-    return getComputedStyle(root).getPropertyValue('--palette-legacy-accent').trim().toLowerCase();
-  }
 
   function syncPanel() {
     if (!panel) return;
@@ -140,13 +292,13 @@
       const check = button.querySelector('.appearance-check');
       if (check) check.textContent = active ? '✓' : '';
     });
-    if (customOption) {
+    if (customEntry) {
       const active = state.palette === 'custom';
-      customOption.classList.toggle('is-active', active);
-      const check = customOption.querySelector('.appearance-check');
+      customEntry.classList.toggle('is-active', active);
+      customEntry.setAttribute('aria-pressed', String(active));
+      const check = customEntry.querySelector('.appearance-check');
       if (check) check.textContent = active ? '✓' : '';
     }
-    if (customAccent) customAccent.value = state.accent || computedAccent();
     if (opacityInput) opacityInput.value = String(state.maskOpacity);
     if (opacityOutput) opacityOutput.textContent = state.maskOpacity + '%';
     if (blurInput) blurInput.value = String(state.maskBlur);
@@ -237,21 +389,18 @@
       paletteOptions.appendChild(button);
     });
 
-    customOption = make('label', 'appearance-custom-option');
-    customOption.htmlFor = 'appearanceAccent';
-    customAccent = make('input');
-    customAccent.type = 'color';
-    customAccent.id = 'appearanceAccent';
-    customAccent.setAttribute('aria-label', '自定义主色');
-    customAccent.addEventListener('click', () => {
-      if (state.palette !== 'custom') updateAppearance({ palette: 'custom' }, true);
-    });
-    customAccent.addEventListener('input', () => {
-      if (!HEX_COLOR.test(customAccent.value)) return;
-      updateAppearance({ palette: 'custom', accent: customAccent.value }, true);
-    });
-    customOption.append(customAccent, make('span', '', '自定义主色'), make('span', 'appearance-check'));
-    paletteOptions.appendChild(customOption);
+    customEntry = make('button', 'appearance-palette appearance-custom-entry');
+    customEntry.type = 'button';
+    customEntry.id = 'appearanceCustomEntry';
+    customEntry.dataset.appearanceCustomEntry = '1';
+    customEntry.setAttribute('aria-haspopup', 'dialog');
+    customEntry.append(
+      make('span', 'appearance-swatch appearance-custom-swatch'),
+      make('span', '', '自定义主题…'),
+      make('span', 'appearance-check'),
+    );
+    customEntry.addEventListener('click', () => openCustomEditor());
+    paletteOptions.appendChild(customEntry);
     paletteSection.appendChild(paletteOptions);
     panel.appendChild(paletteSection);
 
@@ -324,6 +473,287 @@
     wrap.appendChild(panel);
     bindPanel();
     syncPanel();
+  }
+
+  function cloneCustom(custom) {
+    if (!custom) return null;
+    return {
+      light: { ...custom.light },
+      dark: { ...custom.dark },
+    };
+  }
+
+  function readPresetSeeds(palette) {
+    if (!PALETTE_IDS.has(palette)) return null;
+    const style = getComputedStyle(root);
+    const seeds = {};
+    for (const mode of MODES) {
+      const set = {};
+      for (const field of SEED_FIELDS) {
+        const value = normalizeHex(
+          style.getPropertyValue('--preset-' + palette + '-' + mode + '-' + field).trim(),
+        );
+        if (!value) return null;
+        set[field] = value;
+      }
+      seeds[mode] = set;
+    }
+    return seeds;
+  }
+
+  function initialCustomDraft() {
+    if (state.custom) return cloneCustom(state.custom);
+    const palette = PALETTE_IDS.has(state.palette) ? state.palette : DEFAULT_APPEARANCE.palette;
+    const seeds = readPresetSeeds(palette);
+    return seeds ? cloneCustom(seeds) : null;
+  }
+
+  function openCustomEditor() {
+    const common = window.VBGLCommon;
+    if (!common || typeof common.openModal !== 'function') return;
+    const initial = initialCustomDraft();
+    if (!initial) return;
+
+    setPanelOpen(false);
+    let draft = cloneCustom(initial);
+    let activeMode = state.theme === 'dark' ? 'dark' : 'light';
+    const modeId = mode => mode === 'light' ? 'Light' : 'Dark';
+    const fieldId = field => field.charAt(0).toUpperCase() + field.slice(1);
+
+    const card = common.openModal('', {
+      wide: true,
+      className: 'appearance-editor',
+      label: '自定义主题',
+      onClose: () => {
+        if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true });
+      },
+    });
+    if (!card) return;
+
+    const closeEditor = () => {
+      if (window.VBGLCommon && typeof window.VBGLCommon.closeModal === 'function') {
+        window.VBGLCommon.closeModal();
+      }
+    };
+
+    const tabs = {};
+    const tabPanels = {};
+    const fieldInputs = { light: {}, dark: {} };
+    const fieldOutputs = { light: {}, dark: {} };
+    const previews = {};
+
+    const header = make('div', 'modal-head appearance-editor-head');
+    const title = make('div');
+    title.append(make('p', 'appearance-editor-kicker', 'Appearance'), make('h3', '', '自定义主题'));
+    const close = make('button', 'appearance-editor-close', '✕');
+    close.type = 'button';
+    close.setAttribute('aria-label', '关闭自定义主题');
+    close.addEventListener('click', closeEditor);
+    header.append(title, close);
+
+    const body = make('div', 'modal-body appearance-editor-body');
+    body.append(make(
+      'p',
+      'appearance-editor-intro',
+      '亮/暗模式各用 4 个种子色；表面、文字、边框、光晕与主按钮状态由 theme.css 统一派生。',
+    ));
+
+    const copySection = make('section', 'appearance-editor-section');
+    copySection.append(make('span', 'appearance-section-title', '从预设复制起点'));
+    const copyRow = make('div', 'appearance-copy-row');
+    PALETTES.forEach(palette => {
+      const button = make('button', 'appearance-copy-preset', palette.name);
+      button.type = 'button';
+      button.dataset.appearanceCopyPreset = palette.id;
+      button.title = '复制' + palette.name + '的亮/暗 8 个种子色';
+      button.addEventListener('click', () => {
+        const seeds = readPresetSeeds(palette.id);
+        if (!seeds) return;
+        draft = seeds;
+        syncEditor();
+      });
+      copyRow.append(button);
+    });
+    copySection.append(copyRow);
+    body.append(copySection);
+
+    const tabList = make('div', 'appearance-custom-tabs');
+    tabList.setAttribute('role', 'tablist');
+    tabList.setAttribute('aria-label', '自定义主题模式');
+    body.append(tabList);
+
+    for (const mode of MODES) {
+      const suffix = modeId(mode);
+      const tab = make('button', 'appearance-custom-tab', modeLabel(mode));
+      tab.type = 'button';
+      tab.id = 'appearanceCustomTab' + suffix;
+      tab.dataset.appearanceCustomMode = mode;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', 'appearanceCustomFields' + suffix);
+      tab.setAttribute('aria-selected', String(mode === activeMode));
+      tab.tabIndex = mode === activeMode ? 0 : -1;
+      tab.addEventListener('click', () => {
+        activeMode = mode;
+        syncTabs();
+      });
+      tab.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const next = activeMode === 'light' ? 'dark' : 'light';
+        activeMode = next;
+        syncTabs();
+        tabs[next].focus();
+      });
+      tabs[mode] = tab;
+      tabList.append(tab);
+
+      const fieldsPanel = make('div', 'appearance-seed-grid');
+      fieldsPanel.id = 'appearanceCustomFields' + suffix;
+      fieldsPanel.setAttribute('role', 'tabpanel');
+      fieldsPanel.setAttribute('aria-labelledby', tab.id);
+      fieldsPanel.dataset.appearanceCustomPanel = mode;
+      fieldsPanel.hidden = mode !== activeMode;
+      tabPanels[mode] = fieldsPanel;
+
+      for (const field of SEED_FIELDS) {
+        const inputId = 'appearanceSeed' + suffix + fieldId(field);
+        const fieldRow = make('div', 'appearance-seed-field');
+        const fieldLabel = make('label', 'appearance-seed-name', SEED_LABELS[field]);
+        fieldLabel.htmlFor = inputId;
+        const control = make('div', 'appearance-seed-control');
+        const input = make('input', 'appearance-seed-color');
+        input.type = 'color';
+        input.id = inputId;
+        input.value = draft[mode][field];
+        input.setAttribute('aria-label', modeLabel(mode) + '模式 ' + SEED_LABELS[field]);
+        const output = make('output', 'appearance-seed-value', draft[mode][field]);
+        output.id = inputId + 'Value';
+        output.htmlFor = inputId;
+        input.addEventListener('input', () => {
+          const value = normalizeHex(input.value);
+          if (!value) return;
+          draft[mode][field] = value;
+          syncEditor();
+        });
+        fieldInputs[mode][field] = input;
+        fieldOutputs[mode][field] = output;
+        control.append(input, output);
+        fieldRow.append(fieldLabel, control);
+        fieldsPanel.append(fieldRow);
+      }
+      body.append(fieldsPanel);
+    }
+
+    const errorsBox = make('div', 'appearance-validation appearance-validation-error');
+    errorsBox.id = 'appearanceCustomErrors';
+    errorsBox.setAttribute('role', 'alert');
+    errorsBox.hidden = true;
+    const warningsBox = make('div', 'appearance-validation appearance-validation-warning');
+    warningsBox.id = 'appearanceCustomWarnings';
+    warningsBox.setAttribute('role', 'status');
+    warningsBox.hidden = true;
+    body.append(errorsBox, warningsBox);
+
+    const previewSection = make('section', 'appearance-editor-section');
+    previewSection.append(make('span', 'appearance-section-title', '隔离预览'));
+    const previewPair = make('div', 'appearance-preview-pair');
+    for (const mode of MODES) {
+      const previewBlock = make('div', 'appearance-preview-block');
+      previewBlock.append(make('span', 'appearance-preview-label', modeLabel(mode) + '预览'));
+      const preview = make('div', 'appearance-preview');
+      preview.dataset.appearancePreview = mode;
+      preview.setAttribute('aria-hidden', 'true');
+      const previewCard = make('div', 'appearance-preview-card');
+      previewCard.append(
+        make('strong', '', '卡片标题'),
+        make('p', '', '正文与次级表面'),
+        make('span', 'appearance-preview-button', '主按钮'),
+      );
+      preview.append(previewCard);
+      previewBlock.append(preview);
+      previewPair.append(previewBlock);
+      previews[mode] = preview;
+    }
+    previewSection.append(previewPair);
+    body.append(previewSection);
+
+    const footer = make('div', 'modal-foot appearance-editor-foot');
+    const cancel = make('button', 'appearance-button', '取消');
+    cancel.type = 'button';
+    cancel.id = 'appearanceCustomCancel';
+    cancel.addEventListener('click', closeEditor);
+    const save = make('button', 'appearance-button appearance-button-primary', '保存并应用');
+    save.type = 'button';
+    save.id = 'appearanceCustomSave';
+    save.addEventListener('click', () => {
+      const issues = validateCustom(draft);
+      if (issues.errors.length) {
+        syncEditor();
+        return;
+      }
+      updateAppearance({ palette: 'custom', custom: cloneCustom(draft) }, true);
+      closeEditor();
+    });
+    footer.append(cancel, save);
+
+    function renderIssues(box, items, heading) {
+      box.replaceChildren();
+      if (!items.length) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      box.append(make('strong', 'appearance-validation-title', heading));
+      const list = make('ul', 'appearance-validation-list');
+      for (const item of items) list.append(make('li', '', item));
+      box.append(list);
+    }
+
+    function syncTabs() {
+      for (const mode of MODES) {
+        const active = mode === activeMode;
+        tabs[mode].classList.toggle('is-active', active);
+        tabs[mode].setAttribute('aria-selected', String(active));
+        tabs[mode].tabIndex = active ? 0 : -1;
+        tabPanels[mode].hidden = !active;
+      }
+    }
+
+    function syncPreview() {
+      for (const mode of MODES) {
+        const seeds = draft[mode];
+        const preview = previews[mode];
+        preview.style.setProperty('--preview-bg', seeds.bg);
+        preview.style.setProperty('--preview-card', seeds.card);
+        preview.style.setProperty('--preview-ink', seeds.ink);
+        preview.style.setProperty('--preview-primary', seeds.primary);
+        const colors = buttonColors(seeds.primary);
+        preview.style.setProperty('--preview-btn-ink', colors.ink);
+        preview.style.setProperty('--preview-btn-shift', colors.shift);
+      }
+    }
+
+    function syncEditor() {
+      for (const mode of MODES) {
+        for (const field of SEED_FIELDS) {
+          const value = draft[mode][field];
+          const input = fieldInputs[mode][field];
+          if (input.value !== value) input.value = value;
+          fieldOutputs[mode][field].textContent = value;
+        }
+      }
+      const issues = validateCustom(draft);
+      renderIssues(errorsBox, issues.errors, '无法保存');
+      renderIssues(warningsBox, issues.warnings, '可读性提示');
+      save.disabled = issues.errors.length > 0;
+      syncPreview();
+    }
+
+    card.append(header, body, footer);
+    syncTabs();
+    syncEditor();
+    const firstInput = fieldInputs[activeMode][SEED_FIELDS[0]];
+    if (firstInput) firstInput.focus({ preventScroll: true });
   }
 
   function initialize() {
