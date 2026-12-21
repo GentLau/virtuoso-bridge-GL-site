@@ -477,6 +477,18 @@
       && !path.split('/').includes('..') && !path.includes('\0');
   }
 
+  function daemonReloadErrorMessage(error) {
+    const code = String(error?.data?.error || error?.message || '');
+    const messages = {
+      daemon_busy: '实例忙，本次重载被拒绝；请等待当前任务结束后重试。',
+      reload_rejected: '重载被外部钩子拦截；请在 CIW 中手动执行 VBReload()。',
+      self_path_unavailable: '无法定位实例的 vbgl.il 路径，本次重载被拒绝。',
+      daemon_offline: '实例当前离线，无法重载。',
+      control_failed: '重载失败：无法获取新的 vbgl.il。',
+    };
+    return messages[code] || '重载失败：' + (code || '未知错误');
+  }
+
   function validateIdentifier(raw) {
     const val = String(raw || '');
     if (!IDENT_RE.test(val)) {
@@ -789,6 +801,7 @@
     sha256Hex,
     computePwdHash,
     computeStoredPasswordHash,
+    daemonReloadErrorMessage,
     makeBasicAuth,
     generateVbglToken,
     vbglTokenHint,

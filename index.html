@@ -564,7 +564,7 @@ html.home-credits-open{overflow:hidden}
                 <rect x="360" y="624" width="446" height="150" rx="10" fill="var(--card)" stroke="var(--border)"/>
                 <rect x="374" y="634" width="112" height="21" rx="10.5" fill="color-mix(in srgb,var(--green) 7.8%,transparent)" stroke="color-mix(in srgb,var(--green) 40%,transparent)"/>
                 <text x="430" y="649" font-size="10.5" fill="var(--green)" text-anchor="middle">② 上层 · pyapi</text>
-                <text x="496" y="650" font-size="11.5" font-weight="600" fill="var(--ink)">业务包 · 当前 12 包 / 84 操作</text>
+                <text x="496" y="650" font-size="11.5" font-weight="600" fill="var(--ink)">业务包 · 当前 12 包 / 85 操作</text>
                 <g fill="var(--bg)" stroke="var(--border)">
                   <rect x="376" y="666" width="54" height="24" rx="6"/><rect x="436" y="666" width="54" height="24" rx="6"/><rect x="496" y="666" width="54" height="24" rx="6"/><rect x="556" y="666" width="54" height="24" rx="6"/><rect x="616" y="666" width="54" height="24" rx="6"/><rect x="676" y="666" width="54" height="24" rx="6"/><rect x="736" y="666" width="54" height="24" rx="6"/>
                   <rect x="376" y="696" width="54" height="24" rx="6"/><rect x="436" y="696" width="54" height="24" rx="6"/><rect x="496" y="696" width="54" height="24" rx="6"/><rect x="556" y="696" width="54" height="24" rx="6"/><rect x="616" y="696" width="54" height="24" rx="6"/>
@@ -984,7 +984,7 @@ uv run vbgl start --work-dir <span class="s">&lt;工作目录&gt;</span>
               <div class="agent-action">
                 <span class="agent-action-check">✓</span>
                 <code>GET /help → /help/operations</code>
-                <span class="agent-action-result">84 个操作已发现</span>
+                <span class="agent-action-result">85 个操作已发现</span>
                 <span class="agent-action-state">AUTO</span>
               </div>
               <div class="agent-action">
@@ -1078,7 +1078,7 @@ Content-Type: application/json
             <li><span class="n">2</span><div><h3>核验与交接</h3><p>Agent 返回仿真结果，通过流程卡提交复核，并在知识库或邮件中保留记录。</p></div></li>
           </ol>
           <ol class="steps mode-pane mode-command-pane">
-            <li><span class="n">1</span><div><h3>发现操作</h3><p>通过 <span class="inline">/help/operations</span> 获取全部 84 个操作的参数与示例。</p></div></li>
+            <li><span class="n">1</span><div><h3>发现操作</h3><p>通过 <span class="inline">/help/operations</span> 获取全部 85 个操作的参数与示例。</p></div></li>
             <li><span class="n">2</span><div><h3>发起调用</h3><p>携带 <span class="inline">Authorization: Bearer &lt;token&gt;</span> 调用业务面接口。</p></div></li>
             <li><span class="n">3</span><div><h3>协同与核验</h3><p>先看 <span class="inline">ok</span> 与 <span class="inline">result</span>；跨角色交接直接走 <span class="inline">/api/{mail,wiki,flow}</span>。</p></div></li>
           </ol>
@@ -1103,7 +1103,7 @@ Content-Type: application/json
             <tr><th scope="row">接入与多实例</th><td>SSH + 逐机手工配环境；共享账号，手工隔离</td><td>CLI + 单会话 profile；单用户单通道</td><td>用户免部署，CIW 随开随连，一账号多实例</td></tr>
             <tr><th scope="row">人机协作</th><td>无，靠人工复制粘贴</td><td>无</td><td>内置邮件 / 知识库 / 流程卡，打通跨角色交接与沉淀</td></tr>
             <tr><th scope="row">主机拓扑</th><td>主机与路径硬编码</td><td>单主机 / 隧道</td><td>6 role 自由组合，local / SSH 混合 + 反向隧道托管</td></tr>
-            <tr><th scope="row">业务扩展</th><td>新能力靠改脚本</td><td>复用同源基础能力</td><td>插件式 12 包 / 84 操作 + 统一 <code>operation</code> 契约</td></tr>
+            <tr><th scope="row">业务扩展</th><td>新能力靠改脚本</td><td>复用同源基础能力</td><td>插件式 12 包 / 85 操作 + 统一 <code>operation</code> 契约</td></tr>
             <tr><th scope="row">可靠与运维</th><td>stdout / rc，人工判断</td><td>CLI 同步返回</td><td>业务重启与会话恢复 + 超时结果追收 + 全链路日志</td></tr>
             <tr><th scope="row">安全边界</th><td>自行维护 SSH</td><td>单用户凭据</td><td>分域密钥 + 独立主机指纹 + 反向通道认证加密</td></tr>
           </tbody>
@@ -1329,7 +1329,7 @@ Content-Type: application/json
     {name: "Maestro / Spectre", desc: "驱动 Maestro 与独立 Spectre 仿真，支持大波形原地筛选信号与指标计算。", meta: "SIMULATION"},
     {name: "Calibre 验证", desc: "以 runset 统一驱动 DRC / LVS / PEX，跟踪进度并取回报告与 CalibreView。", meta: "VERIFY"},
     {name: "GUI 窗口控制", desc: "支持截图、按键发送与弹窗处理，提供 SKILL 之外的图形界面控制能力。", meta: "AUTOMATION"},
-    {name: "12 包 / 84 操作", desc: "新增能力按业务包插件式接入统一 operation 契约，不改变调用方式。", meta: "EXTEND"},
+    {name: "12 包 / 85 操作", desc: "新增能力按业务包插件式接入统一 operation 契约，不改变调用方式。", meta: "EXTEND"},
     {name: "Agent 自发现", desc: "Agent 通过 /help 与 /help/operations 自助获取全部操作、参数与案例。", meta: "DISCOVERY"},
     {name: "一账号多实例", desc: "同一账号下可同时在线多个 CIW，每个实例绑定独立业务 token、互不干扰。", meta: "IDENTITY"},
     {name: "主体与凭据解耦", desc: "轮换或重置业务 token 不影响邮箱归属、历史记录与运行隔离。", meta: "IDENTITY"},
