@@ -647,8 +647,21 @@
   /* ------------------------------------------------------------------------
      HTTP Client
      ------------------------------------------------------------------------ */
+  const SAFE_HTTP_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+  function writeResultUnknownError(error, timedOut) {
+    const reason = timedOut ? '请求超时' : '连接中断';
+    const failure = new Error(
+      `结果未知（${reason}）：操作可能已生效，请先回读或刷新确认当前状态，再决定是否重试。`
+    );
+    failure.name = error?.name || 'Error';
+    failure.cause = error;
+    return failure;
+  }
+
   async function requestJSON(url, options) {
     const opts = options || {};
+    const write = !SAFE_HTTP_METHODS.has(String(opts.method || 'GET').toUpperCase());
     const headers = Object.assign({ Accept: 'application/json' }, opts.headers || {});
     let body = opts.body;
     if (body !== undefined && typeof body !== 'string' && !(body instanceof Blob) && !(body instanceof ArrayBuffer)) {
@@ -657,11 +670,13 @@
     }
     const controller = new AbortController();
     const signal = controller.signal;
-    const abort = () => controller.abort(opts.signal.reason);
+    let canceled = false;
+    const abort = () => { canceled = true; controller.abort(opts.signal.reason); };
     if (opts.signal?.aborted) abort();
     else opts.signal?.addEventListener('abort', abort, { once:true });
     const timeoutMs = opts.timeoutMs || 120000;
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let timedOut = false;
+    const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
     try {
       const resp = await fetch(url, {
         method: opts.method || 'GET',
@@ -683,6 +698,13 @@
         throw error;
       }
       return { status: resp.status, data, headers: resp.headers };
+    } catch (error) {
+      // A non-safe method may already have reached the server when the
+      // transport fails; surface that uncertainty without retrying automatically.
+      if (write && !canceled && !error.status) {
+        throw writeResultUnknownError(error, timedOut);
+      }
+      throw error;
     } finally {
       if (timer) clearTimeout(timer);
       opts.signal?.removeEventListener('abort', abort);
