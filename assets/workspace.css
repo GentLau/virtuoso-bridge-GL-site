@@ -2,6 +2,8 @@
   --rv-page-inset: 16px;
   --rv-page-width: calc(100% - 2 * var(--rv-page-inset));
   --rv-workspace-gap: 16px;
+  --rv-rail-inline-room: var(--rv-workspace-gap);
+  --rv-rail-bottom-room: calc(var(--rv-workspace-gap) * 1.5);
   --rv-mail-page-inset: 20px;
   --rv-mail-page-width: calc(100% - 2 * var(--rv-mail-page-inset));
   --rv-mail-gap: 14px;
@@ -240,9 +242,23 @@ html[data-theme="dark"] .personal-page-bar {
   #adminWorkspace > :is(.admin-rail, .rv-context),
   #accountWorkspace > :is(.personal-left-rail, .key-install-panel, .instance-rail),
   #collabDesk > :is(.collab-nav, .collab-rail) {
-    padding: 0 var(--rv-workspace-gap) calc(var(--rv-workspace-gap) * 1.5);
-    margin-inline: calc(var(--rv-workspace-gap) * -1);
+    padding: 0 var(--rv-rail-inline-room) var(--rv-rail-bottom-room);
+    margin-inline: calc(var(--rv-rail-inline-room) * -1);
+    /* The outside edge has only one page inset, so fade the shadow out before the clip. */
+    --rv-rail-fade:
+      linear-gradient(to right, transparent 0, var(--ink) var(--rv-rail-inline-room), var(--ink) calc(100% - var(--rv-rail-inline-room)), transparent 100%),
+      linear-gradient(to bottom, var(--ink) calc(100% - var(--rv-rail-bottom-room)), transparent 100%);
+    -webkit-mask-image: var(--rv-rail-fade);
+    mask-image: var(--rv-rail-fade);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
+}
+@media screen and (min-width: 1500px) {
+  :root { --rv-rail-inline-room: calc(var(--rv-workspace-gap) * 3); }
+}
+@media screen and (min-width: 1024px) and (min-height: 800px) {
+  :root { --rv-rail-bottom-room: calc(var(--rv-workspace-gap) * 3); }
 }
 @media screen and (min-width: 761px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
