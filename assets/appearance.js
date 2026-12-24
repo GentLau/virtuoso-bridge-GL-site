@@ -322,11 +322,10 @@
   }
 
   function columnTracks(layout, widths) {
-    if (layout === 'mail') {
-      return COLUMN_SIDES.map(side => widths[side] + 'px').join(' ');
-    }
-    return '[nav] ' + widths.left + 'px [main] ' + widths.center
-      + 'px [actions] ' + widths.right + 'px';
+    const track = width => 'minmax(0, ' + width + 'px)';
+    if (layout === 'mail') return COLUMN_SIDES.map(side => track(widths[side])).join(' ');
+    return '[nav] ' + track(widths.left) + ' [main] ' + track(widths.center)
+      + ' [actions] ' + track(widths.right);
   }
 
   function columnAvailableWidth(container) {
@@ -386,7 +385,7 @@
   }
 
   function observeColumnLayouts() {
-    window.addEventListener('resize', queueColumnLayouts, { passive: true });
+    window.addEventListener('resize', syncColumnLayouts, { passive: true });
     if (typeof ResizeObserver !== 'function') return;
     columnResizeObserver = new ResizeObserver(queueColumnLayouts);
     const parents = new Set();

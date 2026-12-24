@@ -54,7 +54,6 @@
 .rv-column-resizer:hover::after,
 .rv-column-resizer:focus-visible::after,
 .rv-column-resizer.is-dragging::after { background: var(--primary); }
-.rv-column-resizer:focus-visible::after { width: 3px; }
 html.rv-column-resizing,
 html.rv-column-resizing * { cursor: col-resize; user-select: none; }
 @media (max-width: 1023px) {
@@ -217,12 +216,12 @@ html[data-theme="dark"] .personal-page-bar {
 }
 @media screen and (min-width: 1024px) {
   #adminWorkspace, #accountWorkspace {
-    grid-template-columns: var(--rv-column-tracks, [nav]222px [main]908px [actions]230px);
+    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,222px) [main]minmax(0,908px) [actions]minmax(0,230px));
     width: min(100%, var(--rv-column-total, 1392px));
     margin-inline: auto;
   }
   .guide-shell {
-    grid-template-columns: var(--rv-column-tracks, [nav]280px [main]850px [actions]230px);
+    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,280px) [main]minmax(0,850px) [actions]minmax(0,230px));
     width: min(calc(100% - 2 * var(--rv-page-inset)), var(--rv-column-total, 1392px));
     margin-inline: auto;
   }

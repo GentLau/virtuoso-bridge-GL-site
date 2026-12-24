@@ -1063,7 +1063,7 @@
       ];
       entry.handles.forEach((handle, index) => {
         handle.hidden = false;
-        handle.style.left = points[index] + 'px';
+        handle.style.left = 'min(' + points[index] + 'px, 100%)';
         const width = tracks[sideOrder.indexOf(handlesSpecs[index].side)];
         handle.setAttribute('aria-valuenow', String(Math.round(width)));
       });
