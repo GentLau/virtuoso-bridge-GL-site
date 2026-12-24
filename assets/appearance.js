@@ -25,6 +25,12 @@
     secondary: '副强调色',
     button: '主按钮底色',
   });
+  const COLUMN_WIDTHS = Object.freeze({
+    nav: Object.freeze({ css: '--rv-user-nav', min: 160, max: 640 }),
+    actions: Object.freeze({ css: '--rv-user-actions', min: 180, max: 480 }),
+    mailSidebar: Object.freeze({ css: '--rv-user-mail-sidebar', min: 220, max: 600 }),
+    mailList: Object.freeze({ css: '--rv-user-mail-list', min: 260, max: 720 }),
+  });
   const DEFAULT_APPEARANCE = Object.freeze({
     theme: 'light',
     palette: 'legacy',
@@ -32,6 +38,7 @@
     maskOpacity: 56,
     maskBlur: 0,
     topbarBlur: 0,
+    columns: null,
   });
   const INK_MIN_CONTRAST = 4.5;
   const PRIMARY_MIN_CONTRAST = 3;
@@ -190,7 +197,7 @@
       ? value.palette : DEFAULT_APPEARANCE.palette;
     if (palette === 'custom' && !validCustom) palette = DEFAULT_APPEARANCE.palette;
 
-    return {
+    const appearance = {
       theme: value.theme === 'light' || value.theme === 'dark'
         ? value.theme : DEFAULT_APPEARANCE.theme,
       palette,
@@ -201,6 +208,19 @@
       maskBlur,
       topbarBlur,
     };
+    const columns = normalizeColumns(value.columns);
+    if (columns) appearance.columns = columns;
+    return appearance;
+  }
+
+  function normalizeColumns(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const columns = {};
+    for (const [key, spec] of Object.entries(COLUMN_WIDTHS)) {
+      const width = raw[key];
+      if (Number.isInteger(width) && width >= spec.min && width <= spec.max) columns[key] = width;
+    }
+    return Object.keys(columns).length ? columns : null;
   }
 
   function readStoredAppearance() {
@@ -210,6 +230,7 @@
   }
 
   let state = readStoredAppearance();
+  let appliedColumns = null;
 
   function syncThemeMeta() {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -255,8 +276,18 @@
       '--control-topbar-filter',
       state.topbarBlur > 0 ? 'blur(' + state.topbarBlur + 'px)' : 'none',
     );
+    const columns = state.columns || {};
+    for (const [key, spec] of Object.entries(COLUMN_WIDTHS)) {
+      if (Number.isInteger(columns[key])) root.style.setProperty(spec.css, columns[key] + 'px');
+      else root.style.removeProperty(spec.css);
+    }
     syncThemeMeta();
     if (persist) storageSet(APPEARANCE_KEY, JSON.stringify(state));
+    const columnsKey = JSON.stringify(columns);
+    if (columnsKey !== appliedColumns) {
+      appliedColumns = columnsKey;
+      window.dispatchEvent(new Event('vbgl:column-widths'));
+    }
   }
 
   function updateAppearance(patch, instant) {
@@ -776,6 +807,21 @@
 
   window.VBGLAppearance = Object.freeze({
     close() { setPanelOpen(false); },
+    columnLimits(key) {
+      const spec = COLUMN_WIDTHS[key];
+      return spec ? Object.freeze({ min: spec.min, max: spec.max }) : null;
+    },
+    setColumnWidth(key, width) {
+      if (!Object.hasOwn(COLUMN_WIDTHS, key) || !Number.isFinite(width)) return null;
+      updateAppearance({ columns: { ...(state.columns || {}), [key]: Math.round(width) } }, false);
+      return state.columns?.[key] ?? null;
+    },
+    resetColumnWidth(key) {
+      if (!state.columns || !Object.hasOwn(state.columns, key)) return;
+      const columns = { ...state.columns };
+      delete columns[key];
+      updateAppearance({ columns: Object.keys(columns).length ? columns : null }, false);
+    },
   });
 
   initialize();

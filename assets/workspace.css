@@ -1,12 +1,13 @@
 :root {
-  --rv-workspace-max: 1392px;
   --rv-page-inset: 16px;
-  --rv-page-width: min(var(--rv-workspace-max), calc(100% - 2 * var(--rv-page-inset)));
+  --rv-page-width: calc(100% - 2 * var(--rv-page-inset));
   --rv-workspace-gap: 16px;
-  --rv-workspace-columns: [nav] 222px [main] minmax(0, 1fr) [actions] 230px;
-  --rv-mail-page-max: 1480px;
-  --rv-mail-page-width: min(var(--rv-mail-page-max), calc(100% - 40px));
-  --rv-mail-columns: 310px minmax(300px, 350px) minmax(0, 1fr);
+  --rv-columns-main-min: 480px;
+  --rv-workspace-columns: [nav] minmax(160px, var(--rv-user-nav, 222px)) [main] minmax(var(--rv-columns-main-min), 1fr) [actions] minmax(180px, var(--rv-user-actions, 230px));
+  --rv-mail-page-inset: 20px;
+  --rv-mail-page-width: calc(100% - 2 * var(--rv-mail-page-inset));
+  --rv-mail-columns-main-min: 360px;
+  --rv-mail-columns: minmax(220px, var(--rv-user-mail-sidebar, 310px)) minmax(260px, var(--rv-user-mail-list, 350px)) minmax(var(--rv-mail-columns-main-min), 1fr);
   --rv-mail-gap: 14px;
   --rv-mail-height: calc(100vh - 208px);
   --rv-mail-min-height: 620px;
@@ -24,7 +25,7 @@
 @media (max-width: 1200px) {
   :root {
     --rv-compact-actions: 182px;
-    --rv-workspace-columns: [nav] 188px [main] minmax(0, 1fr) [actions] var(--rv-compact-actions);
+    --rv-workspace-columns: [nav] minmax(160px, var(--rv-user-nav, 188px)) [main] minmax(var(--rv-columns-main-min), 1fr) [actions] minmax(180px, var(--rv-user-actions, var(--rv-compact-actions)));
     --rv-workspace-gap: 12px;
   }
 }
@@ -34,11 +35,49 @@
     --rv-nav-track: 1 / -1;
   }
 }
+
+/* Invisible pointer targets in each desktop gap; JS owns visibility and placement. */
+.rv-column-resizable { position: relative; }
+.rv-column-resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  transform: translateX(-50%);
+  z-index: 30;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.rv-column-resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: transparent;
+  transition: background-color .12s ease;
+}
+.rv-column-resizer:hover::after,
+.rv-column-resizer:focus-visible::after,
+.rv-column-resizer.is-dragging::after { background: var(--primary); }
+.rv-column-resizer:focus-visible::after { width: 3px; }
+html.rv-column-resizing,
+html.rv-column-resizing * { cursor: col-resize; user-select: none; }
+@media (max-width: 1023px) {
+  .rv-column-resizable[data-column-layout="classic"] > .rv-column-resizer { display: none; }
+}
+@media (max-width: 1120px) {
+  .rv-column-resizable[data-column-layout="mail"] > .rv-column-resizer { display: none; }
+}
 @media (max-width: 760px) {
   :root {
     --rv-workspace-columns: [main actions] minmax(0, 1fr);
     --rv-workspace-gap: 10px;
-    --rv-mail-page-width: calc(100% - 24px);
+    --rv-mail-page-inset: 12px;
+    --rv-mail-page-width: calc(100% - 2 * var(--rv-mail-page-inset));
     --rv-mail-reader-padding: 20px;
     --rv-mail-title-size: 20px;
   }
@@ -64,6 +103,8 @@
   margin:0 0 5px;color:var(--primary);font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;
 }
 .markdown-body {padding-top:18px;color:var(--text-code);font-size:.96rem;line-height:1.82;overflow-wrap:anywhere}
+.markdown-body > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote),
+.collab-prose > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote) {max-width:74ch}
 .markdown-body :where(h1,h2,h3,h4,h5,h6,p,ul,ol,li,blockquote,pre,table,hr) {margin:0;padding:0}
 .markdown-body>:first-child {margin-top:0;padding-top:0;border-top:0}
 .markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4 {color:var(--ink);letter-spacing:-.02em;scroll-margin-top:92px}
@@ -181,7 +222,8 @@ html[data-theme="dark"] .personal-page-bar {
 }
 @media screen and (min-width: 761px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
-    padding-inline: max(var(--rv-page-inset), calc((100vw - var(--rv-workspace-max)) / 2));
+    margin-inline: calc(var(--rv-page-inset) * -1);
+    padding-inline: var(--rv-page-inset);
   }
   .guide-shell > .guide-right {
     display: grid;

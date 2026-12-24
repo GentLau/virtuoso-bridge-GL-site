@@ -1017,6 +1017,206 @@
       blob:(resource,opts)=>requestBlob(userPath(user,resource),options(opts))};
   }
 
+  function setupColumnResizers() {
+    const appearance = window.VBGLAppearance;
+    if (!appearance || typeof appearance.setColumnWidth !== 'function') return;
+    const root = document.documentElement;
+    const layouts = [
+      {
+        kind: 'classic',
+        selector: '#adminWorkspace, #accountWorkspace, #collabDesk, .guide-shell',
+        handles: [
+          { key: 'nav', track: 0, label: '左栏宽度' },
+          { key: 'actions', track: 2, label: '右栏宽度' },
+        ],
+      },
+      {
+        kind: 'mail',
+        selector: '#mailWorkspace',
+        handles: [
+          { key: 'mailSidebar', track: 0, label: '邮件侧栏宽度' },
+          { key: 'mailList', track: 1, label: '邮件列表宽度' },
+        ],
+      },
+    ];
+    const seen = new WeakSet();
+    const entries = [];
+
+    function geometry(entry) {
+      const container = entry.container;
+      const style = getComputedStyle(container);
+      if (style.display !== 'grid' || !container.getClientRects().length) return null;
+      const tracks = style.gridTemplateColumns.split(/\s+/)
+        .filter(token => token.endsWith('px')).map(parseFloat);
+      if (tracks.length !== 3 || !tracks.every(width => width > 0)) return null;
+      const paddingLeft = parseFloat(style.paddingLeft) || 0;
+      const paddingRight = parseFloat(style.paddingRight) || 0;
+      const mainMin = parseFloat(getComputedStyle(root).getPropertyValue(
+        entry.kind === 'mail' ? '--rv-mail-columns-main-min' : '--rv-columns-main-min',
+      )) || 0;
+      return {
+        tracks,
+        gap: parseFloat(style.columnGap) || 0,
+        paddingLeft,
+        contentWidth: container.clientWidth - paddingLeft - paddingRight,
+        mainMin,
+      };
+    }
+
+    function refresh(entry) {
+      const measured = geometry(entry);
+      const { handles, kind, specs } = entry;
+      if (!measured) {
+        handles.forEach(handle => { handle.hidden = true; });
+        return;
+      }
+      const { tracks, gap, paddingLeft, contentWidth } = measured;
+      const centers = [
+        paddingLeft + tracks[0] + gap / 2,
+        paddingLeft + contentWidth - tracks[2] - gap / 2,
+      ];
+      handles.forEach((handle, index) => {
+        handle.hidden = false;
+        handle.style.left = 'min(' + centers[index] + 'px, 100%)';
+        handle.setAttribute('aria-valuenow', String(Math.round(tracks[specs[index].track])));
+      });
+    }
+
+    function schedule() {
+      entries.forEach(entry => {
+        if (entry.container.isConnected) refresh(entry);
+        else {
+          entry.observer.disconnect();
+          entry.contentObserver.disconnect();
+        }
+      });
+    }
+
+    function update(entry, spec, width) {
+      const applied = appearance.setColumnWidth(spec.key, width);
+      if (applied !== null) schedule();
+    }
+
+    function limitsFor(entry, spec, measured) {
+      const limits = appearance.columnLimits(spec.key);
+      if (!limits) return null;
+      const otherTrack = entry.kind === 'mail' && spec.track === 0 ? 1
+        : spec.track === 0 ? 2 : 0;
+      const viewportMax = Math.floor(
+        measured.contentWidth - measured.gap * 2 - measured.mainMin - measured.tracks[otherTrack],
+      );
+      return { min: limits.min, max: Math.max(limits.min, Math.min(limits.max, viewportMax)) };
+    }
+
+    function bind(entry, handle, spec) {
+      handle.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        const measured = geometry(entry);
+        const limits = measured && limitsFor(entry, spec, measured);
+        if (!limits) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const direction = spec.track === 2 ? -1 : 1;
+        const startWidth = measured.tracks[spec.track];
+        let last = Math.round(startWidth);
+        const signal = new AbortController();
+        handle.classList.add('is-dragging');
+        root.classList.add('rv-column-resizing');
+        try { handle.setPointerCapture(event.pointerId); } catch {}
+        const finish = () => {
+          signal.abort();
+          handle.classList.remove('is-dragging');
+          root.classList.remove('rv-column-resizing');
+          schedule();
+        };
+        window.addEventListener('pointermove', move => {
+          const width = Math.max(limits.min, Math.min(limits.max,
+            Math.round(startWidth + direction * (move.clientX - event.clientX))));
+          if (width === last) return;
+          last = width;
+          update(entry, spec, width);
+        }, { signal: signal.signal });
+        window.addEventListener('pointerup', finish, { signal: signal.signal });
+        window.addEventListener('pointercancel', finish, { signal: signal.signal });
+      });
+      handle.addEventListener('dblclick', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        appearance.resetColumnWidth(spec.key);
+        schedule();
+      });
+      handle.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home'].includes(event.key)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.key === 'Home') {
+          appearance.resetColumnWidth(spec.key);
+          schedule();
+          return;
+        }
+        const measured = geometry(entry);
+        const limits = measured && limitsFor(entry, spec, measured);
+        if (!limits) return;
+        const step = event.shiftKey ? 40 : 16;
+        const width = measured.tracks[spec.track] + (event.key === 'ArrowRight' ? step : -step);
+        update(entry, spec, Math.round(Math.max(limits.min, Math.min(limits.max, width))));
+      });
+    }
+
+    function mount(container, layout) {
+      if (seen.has(container)) return;
+      seen.add(container);
+      container.classList.add('rv-column-resizable');
+      container.dataset.columnLayout = layout.kind;
+      const specs = layout.handles;
+      const handles = specs.map(spec => {
+        const handle = document.createElement('div');
+        handle.className = 'rv-column-resizer';
+        handle.hidden = true;
+        handle.tabIndex = 0;
+        handle.setAttribute('role', 'separator');
+        handle.setAttribute('aria-orientation', 'vertical');
+        handle.setAttribute('aria-label', '调整' + spec.label);
+        handle.dataset.columnKey = spec.key;
+        handle.title = '拖动调整宽度，双击恢复默认';
+        const limits = appearance.columnLimits(spec.key);
+        if (limits) {
+          handle.setAttribute('aria-valuemin', String(limits.min));
+          handle.setAttribute('aria-valuemax', String(limits.max));
+        }
+        container.append(handle);
+        return handle;
+      });
+      const entry = { container, kind: layout.kind, specs, handles, observer: new ResizeObserver(schedule) };
+      entry.contentObserver = new MutationObserver(() => {
+        if (handles.every(handle => handle.parentNode === container)) return;
+        handles.forEach(handle => container.append(handle));
+        schedule();
+      });
+      handles.forEach((handle, index) => bind(entry, handle, specs[index]));
+      entries.push(entry);
+      entry.observer.observe(container);
+      entry.contentObserver.observe(container, { childList: true });
+      refresh(entry);
+    }
+
+    layouts.forEach(layout => {
+      document.querySelectorAll(layout.selector).forEach(container => mount(container, layout));
+    });
+    const discovery = new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          const layout = layouts.find(item => node.matches(item.selector));
+          if (layout) mount(node, layout);
+        }
+      }
+    });
+    discovery.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('vbgl:column-widths', schedule);
+  }
+
   window.VBGLCommon = {
     bindListSearch,
     userPath,
@@ -1068,6 +1268,7 @@
   function setupControlCommon() {
     mountTopbarAccountMenu();
     initializeSessionSync();
+    setupColumnResizers();
   }
 
   if (document.readyState === 'loading') {

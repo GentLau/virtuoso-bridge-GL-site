@@ -705,7 +705,8 @@ html[data-theme="dark"] .icon-btn {
 .brand svg { width: 25px; height: 21px; flex: none; }
 
 .mail-shell .topbar {
-  padding: 0 max(20px, calc((100vw - 1480px) / 2));
+  margin-inline: calc(var(--rv-mail-page-inset, 20px) * -1);
+  padding-inline: var(--rv-mail-page-inset, 20px);
 }
 
 /* Top-Right Unified User Account Control (36px height matching HEAD topbar pills) */
