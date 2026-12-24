@@ -232,6 +232,14 @@ html[data-theme="dark"] .personal-page-bar {
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
+  /* Wrapper rails scroll cards, so reclaim the column gap as shadow room.
+     The card panels scroll and own their shadow; padding them would widen the panel itself. */
+  #adminWorkspace > :is(.admin-rail, .rv-context),
+  #accountWorkspace > :is(.personal-left-rail, .key-install-panel, .instance-rail),
+  #collabDesk > :is(.collab-nav, .collab-rail) {
+    padding: 0 var(--rv-workspace-gap) calc(var(--rv-workspace-gap) * 1.5);
+    margin-inline: calc(var(--rv-workspace-gap) * -1);
+  }
 }
 @media screen and (min-width: 761px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
