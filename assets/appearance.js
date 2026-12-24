@@ -25,11 +25,44 @@
     secondary: '副强调色',
     button: '主按钮底色',
   });
-  const COLUMN_WIDTHS = Object.freeze({
-    nav: Object.freeze({ css: '--rv-user-nav', min: 160, max: 640 }),
-    actions: Object.freeze({ css: '--rv-user-actions', min: 180, max: 480 }),
-    mailSidebar: Object.freeze({ css: '--rv-user-mail-sidebar', min: 220, max: 600 }),
-    mailList: Object.freeze({ css: '--rv-user-mail-list', min: 260, max: 720 }),
+  const COLUMN_SIDES = Object.freeze(['left', 'center', 'right']);
+  const COLUMN_LAYOUTS = Object.freeze({
+    workspace: Object.freeze({
+      selector: '#adminWorkspace, #accountWorkspace',
+      gap: 16,
+      flex: 'center',
+      defaults: Object.freeze({ left: 222, center: 908, right: 230 }),
+      limits: Object.freeze({
+        left: Object.freeze({ min: 160, max: 520 }),
+        center: Object.freeze({ min: 480, max: 2200 }),
+        right: Object.freeze({ min: 180, max: 480 }),
+      }),
+      labels: Object.freeze({ left: '左栏宽度', center: '中栏宽度', right: '右栏宽度' }),
+    }),
+    collab: Object.freeze({
+      selector: '#collabDesk, .guide-shell',
+      gap: 16,
+      flex: 'center',
+      defaults: Object.freeze({ left: 280, center: 850, right: 230 }),
+      limits: Object.freeze({
+        left: Object.freeze({ min: 180, max: 560 }),
+        center: Object.freeze({ min: 480, max: 2200 }),
+        right: Object.freeze({ min: 180, max: 480 }),
+      }),
+      labels: Object.freeze({ left: '左栏宽度', center: '中栏宽度', right: '右栏宽度' }),
+    }),
+    mail: Object.freeze({
+      selector: '#mailWorkspace',
+      gap: 14,
+      flex: 'right',
+      defaults: Object.freeze({ left: 310, center: 350, right: 792 }),
+      limits: Object.freeze({
+        left: Object.freeze({ min: 220, max: 480 }),
+        center: Object.freeze({ min: 260, max: 640 }),
+        right: Object.freeze({ min: 360, max: 2200 }),
+      }),
+      labels: Object.freeze({ left: '左栏宽度', center: '列表栏宽度', right: '阅读栏宽度' }),
+    }),
   });
   const DEFAULT_APPEARANCE = Object.freeze({
     theme: 'light',
@@ -216,11 +249,153 @@
   function normalizeColumns(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
     const columns = {};
-    for (const [key, spec] of Object.entries(COLUMN_WIDTHS)) {
-      const width = raw[key];
-      if (Number.isInteger(width) && width >= spec.min && width <= spec.max) columns[key] = width;
+    for (const [layout, spec] of Object.entries(COLUMN_LAYOUTS)) {
+      const value = raw[layout];
+      if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+      const widths = {};
+      for (const side of COLUMN_SIDES) {
+        const width = value[side];
+        const limits = spec.limits[side];
+        if (Number.isInteger(width) && width >= limits.min && width <= limits.max) {
+          widths[side] = width;
+        }
+      }
+      if (Object.keys(widths).length) columns[layout] = widths;
     }
     return Object.keys(columns).length ? columns : null;
+  }
+
+  function resolveColumnWidths(layout) {
+    const spec = COLUMN_LAYOUTS[layout];
+    const overrides = state.columns?.[layout] || {};
+    return Object.fromEntries(COLUMN_SIDES.map(side => [
+      side,
+      Number.isInteger(overrides[side]) ? overrides[side] : spec.defaults[side],
+    ]));
+  }
+
+  function fitColumnWidths(layout, desired, available) {
+    const spec = COLUMN_LAYOUTS[layout];
+    const viewport = Math.max(0, Math.floor(available));
+    const budget = Math.max(0, viewport - spec.gap * 2);
+    const widths = { ...desired };
+    let sum = COLUMN_SIDES.reduce((total, side) => total + widths[side], 0);
+    if (sum <= budget) return { widths, total: sum + spec.gap * 2, available: viewport };
+
+    let remaining = sum - budget;
+    const flex = spec.flex;
+    const flexCut = Math.min(remaining, widths[flex] - spec.limits[flex].min);
+    widths[flex] -= flexCut;
+    remaining -= flexCut;
+
+    if (remaining > 0) {
+      const secondary = COLUMN_SIDES.filter(side => side !== flex);
+      const slack = {};
+      let slackTotal = 0;
+      for (const side of secondary) {
+        slack[side] = Math.max(0, widths[side] - spec.limits[side].min);
+        slackTotal += slack[side];
+      }
+      const toCut = Math.min(remaining, slackTotal);
+      let cut = 0;
+      for (const side of secondary) {
+        const share = Math.min(slack[side], Math.floor(toCut * slack[side] / slackTotal));
+        widths[side] -= share;
+        cut += share;
+      }
+      let left = toCut - cut;
+      while (left > 0) {
+        let progressed = false;
+        for (const side of secondary) {
+          if (left > 0 && widths[side] > spec.limits[side].min) {
+            widths[side] -= 1;
+            left -= 1;
+            progressed = true;
+          }
+        }
+        if (!progressed) break;
+      }
+      remaining -= toCut;
+    }
+    sum = COLUMN_SIDES.reduce((total, side) => total + widths[side], 0);
+    return { widths, total: sum + spec.gap * 2, available: viewport };
+  }
+
+  function columnTracks(layout, widths) {
+    if (layout === 'mail') {
+      return COLUMN_SIDES.map(side => widths[side] + 'px').join(' ');
+    }
+    return '[nav] ' + widths.left + 'px [main] ' + widths.center
+      + 'px [actions] ' + widths.right + 'px';
+  }
+
+  function columnAvailableWidth(container) {
+    const parent = container.parentElement;
+    if (!parent) return null;
+    const style = getComputedStyle(parent);
+    let width = parent.clientWidth - (parseFloat(style.paddingLeft) || 0)
+      - (parseFloat(style.paddingRight) || 0);
+    if (container.matches('.guide-shell')) {
+      const inset = parseFloat(getComputedStyle(root).getPropertyValue('--rv-page-inset')) || 0;
+      width -= inset * 2;
+    }
+    return Math.max(0, Math.floor(width));
+  }
+
+  let columnGeometryReady = false;
+  let columnViews = {};
+  let lastColumnSignature = '';
+  let columnResizeObserver = null;
+  let columnResizeFrame = 0;
+
+  function syncColumnLayouts() {
+    if (!columnGeometryReady) return;
+    const next = {};
+    for (const [layout, spec] of Object.entries(COLUMN_LAYOUTS)) {
+      for (const container of document.querySelectorAll(spec.selector)) {
+        const available = columnAvailableWidth(container);
+        if (available === null) continue;
+        const desired = resolveColumnWidths(layout);
+        const fitted = fitColumnWidths(layout, desired, available);
+        const tracks = columnTracks(layout, fitted.widths);
+        if (container.style.getPropertyValue('--rv-column-tracks') !== tracks) {
+          container.style.setProperty('--rv-column-tracks', tracks);
+        }
+        const total = fitted.total + 'px';
+        if (container.style.getPropertyValue('--rv-column-total') !== total) {
+          container.style.setProperty('--rv-column-total', total);
+        }
+        if (!next[layout]) next[layout] = { ...fitted, gap: spec.gap, desired };
+      }
+    }
+    columnViews = next;
+    const signature = JSON.stringify(next);
+    if (signature !== lastColumnSignature) {
+      lastColumnSignature = signature;
+      window.dispatchEvent(new Event('vbgl:column-widths'));
+    }
+    syncPanel();
+  }
+
+  function queueColumnLayouts() {
+    if (columnResizeFrame) return;
+    columnResizeFrame = requestAnimationFrame(() => {
+      columnResizeFrame = 0;
+      syncColumnLayouts();
+    });
+  }
+
+  function observeColumnLayouts() {
+    window.addEventListener('resize', queueColumnLayouts, { passive: true });
+    if (typeof ResizeObserver !== 'function') return;
+    columnResizeObserver = new ResizeObserver(queueColumnLayouts);
+    const parents = new Set();
+    for (const spec of Object.values(COLUMN_LAYOUTS)) {
+      for (const container of document.querySelectorAll(spec.selector)) {
+        if (container.parentElement) parents.add(container.parentElement);
+      }
+    }
+    parents.forEach(parent => columnResizeObserver.observe(parent));
   }
 
   function readStoredAppearance() {
@@ -230,7 +405,6 @@
   }
 
   let state = readStoredAppearance();
-  let appliedColumns = null;
 
   function syncThemeMeta() {
     const meta = document.querySelector('meta[name="theme-color"]');
