@@ -589,11 +589,6 @@
     header.append(title, close);
 
     const body = make('div', 'modal-body appearance-editor-body');
-    body.append(make(
-      'p',
-      'appearance-editor-intro',
-      '亮/暗模式各用 6 个基础色；表面、文字、边框、光晕与主按钮状态由 theme.css 统一派生。',
-    ));
 
     const copySection = make('section', 'appearance-editor-section');
     copySection.append(make('span', 'appearance-section-title', '从预设复制起点'));

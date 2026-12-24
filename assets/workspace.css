@@ -502,12 +502,6 @@ html[data-theme="dark"] .topbar-icon-link { background: var(--surface-hover); }
   outline-offset: 2px;
 }
 .appearance-editor-body { gap: 14px; }
-.appearance-editor-intro {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
 .appearance-editor-section { display: grid; gap: 7px; min-width: 0; }
 .appearance-copy-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .appearance-copy-preset {
