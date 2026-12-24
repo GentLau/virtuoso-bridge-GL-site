@@ -450,18 +450,9 @@
       '--control-topbar-filter',
       state.topbarBlur > 0 ? 'blur(' + state.topbarBlur + 'px)' : 'none',
     );
-    const columns = state.columns || {};
-    for (const [key, spec] of Object.entries(COLUMN_WIDTHS)) {
-      if (Number.isInteger(columns[key])) root.style.setProperty(spec.css, columns[key] + 'px');
-      else root.style.removeProperty(spec.css);
-    }
     syncThemeMeta();
     if (persist) storageSet(APPEARANCE_KEY, JSON.stringify(state));
-    const columnsKey = JSON.stringify(columns);
-    if (columnsKey !== appliedColumns) {
-      appliedColumns = columnsKey;
-      window.dispatchEvent(new Event('vbgl:column-widths'));
-    }
+    syncColumnLayouts();
   }
 
   function updateAppearance(patch, instant) {
@@ -488,6 +479,9 @@
   let blurOutput = null;
   let topbarBlurInput = null;
   let topbarBlurOutput = null;
+  let activeColumnLayout = null;
+  let columnInputs = {};
+  let columnOutputs = {};
 
   function syncPanel() {
     if (!panel) return;
@@ -516,6 +510,14 @@
     if (blurOutput) blurOutput.textContent = state.maskBlur > 0 ? state.maskBlur + ' px' : '关闭';
     if (topbarBlurInput) topbarBlurInput.value = String(state.topbarBlur);
     if (topbarBlurOutput) topbarBlurOutput.textContent = state.topbarBlur > 0 ? state.topbarBlur + ' px' : '关闭';
+    if (activeColumnLayout) {
+      const widths = columnViews[activeColumnLayout]?.widths || resolveColumnWidths(activeColumnLayout);
+      for (const side of COLUMN_SIDES) {
+        const value = Math.round(widths[side]);
+        if (columnInputs[side]) columnInputs[side].value = String(value);
+        if (columnOutputs[side]) columnOutputs[side].textContent = value + ' px';
+      }
+    }
   }
 
   function setPanelOpen(open) {
@@ -674,6 +676,41 @@
     });
     topbarBlurSection.append(topbarBlurLabel, topbarBlurInput);
     panel.appendChild(topbarBlurSection);
+
+    activeColumnLayout = Object.keys(COLUMN_LAYOUTS).find(layout =>
+      document.querySelector(COLUMN_LAYOUTS[layout].selector)) || null;
+    if (activeColumnLayout) {
+      const spec = COLUMN_LAYOUTS[activeColumnLayout];
+      const columnSection = make('div', 'appearance-section');
+      columnSection.dataset.columnControls = activeColumnLayout;
+      columnSection.appendChild(make('span', 'appearance-section-title', '三栏宽度'));
+      for (const side of COLUMN_SIDES) {
+        const limits = spec.limits[side];
+        const field = make('div', 'appearance-column-range');
+        const label = make('label', 'appearance-range-label');
+        const inputId = 'appearanceColumn' + side.charAt(0).toUpperCase() + side.slice(1);
+        label.htmlFor = inputId;
+        label.appendChild(make('span', '', spec.labels[side]));
+        const output = make('output', '', '');
+        output.htmlFor = inputId;
+        output.id = inputId + 'Value';
+        label.appendChild(output);
+        const input = make('input');
+        input.type = 'range';
+        input.id = inputId;
+        input.dataset.appearanceColumn = side;
+        input.dataset.columnLayout = activeColumnLayout;
+        input.min = String(limits.min);
+        input.max = String(limits.max);
+        input.step = '1';
+        input.addEventListener('input', () => setColumnWidth(activeColumnLayout, side, Number(input.value)));
+        columnInputs[side] = input;
+        columnOutputs[side] = output;
+        field.append(label, input);
+        columnSection.appendChild(field);
+      }
+      panel.appendChild(columnSection);
+    }
 
     const reset = make('button', 'appearance-reset', '恢复默认');
     reset.type = 'button';
@@ -964,10 +1001,62 @@
     if (firstInput) firstInput.focus({ preventScroll: true });
   }
 
+  function cloneColumns() {
+    if (!state.columns) return {};
+    return Object.fromEntries(Object.entries(state.columns)
+      .map(([layout, widths]) => [layout, { ...widths }]));
+  }
+
+  function storeColumnGroup(columns, layout, widths) {
+    const spec = COLUMN_LAYOUTS[layout];
+    const group = { ...(columns[layout] || {}) };
+    for (const side of COLUMN_SIDES) {
+      if (!Number.isFinite(widths[side])) continue;
+      const value = Math.max(spec.limits[side].min,
+        Math.min(spec.limits[side].max, Math.round(widths[side])));
+      if (value === spec.defaults[side]) delete group[side];
+      else group[side] = value;
+    }
+    if (Object.keys(group).length) columns[layout] = group;
+    else delete columns[layout];
+  }
+
+  function setColumnWidths(layout, widths) {
+    const spec = COLUMN_LAYOUTS[layout];
+    if (!spec || !widths || typeof widths !== 'object' || Array.isArray(widths)) return null;
+    const columns = cloneColumns();
+    storeColumnGroup(columns, layout, widths);
+    updateAppearance({ columns: Object.keys(columns).length ? columns : null }, false);
+    return { ...resolveColumnWidths(layout) };
+  }
+
+  function setColumnWidth(layout, side, width) {
+    if (!Object.hasOwn(COLUMN_LAYOUTS, layout) || !COLUMN_SIDES.includes(side)
+      || !Number.isFinite(width)) return null;
+    const value = Math.max(COLUMN_LAYOUTS[layout].limits[side].min,
+      Math.min(COLUMN_LAYOUTS[layout].limits[side].max, Math.round(width)));
+    setColumnWidths(layout, { [side]: value });
+    return value;
+  }
+
+  function resetColumnWidth(layout, side) {
+    if (!Object.hasOwn(COLUMN_LAYOUTS, layout) || !COLUMN_SIDES.includes(side)) return;
+    if (!state.columns?.[layout] || !Object.hasOwn(state.columns[layout], side)) return;
+    const columns = cloneColumns();
+    const group = { ...columns[layout] };
+    delete group[side];
+    if (Object.keys(group).length) columns[layout] = group;
+    else delete columns[layout];
+    updateAppearance({ columns: Object.keys(columns).length ? columns : null }, false);
+  }
+
   function initialize() {
     applyAppearance(false);
     const ready = () => {
       mountPanel();
+      columnGeometryReady = true;
+      observeColumnLayouts();
+      syncColumnLayouts();
       syncThemeMeta();
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
@@ -976,21 +1065,34 @@
 
   window.VBGLAppearance = Object.freeze({
     close() { setPanelOpen(false); },
-    columnLimits(key) {
-      const spec = COLUMN_WIDTHS[key];
-      return spec ? Object.freeze({ min: spec.min, max: spec.max }) : null;
+    columnDefinition(layout) {
+      const spec = COLUMN_LAYOUTS[layout];
+      return spec ? Object.freeze({ gap: spec.gap, labels: spec.labels }) : null;
     },
-    setColumnWidth(key, width) {
-      if (!Object.hasOwn(COLUMN_WIDTHS, key) || !Number.isFinite(width)) return null;
-      updateAppearance({ columns: { ...(state.columns || {}), [key]: Math.round(width) } }, false);
-      return state.columns?.[key] ?? null;
+    columnLimits(layout, side) {
+      const limits = COLUMN_LAYOUTS[layout]?.limits[side];
+      return limits ? Object.freeze({ min: limits.min, max: limits.max }) : null;
     },
-    resetColumnWidth(key) {
-      if (!state.columns || !Object.hasOwn(state.columns, key)) return;
-      const columns = { ...state.columns };
-      delete columns[key];
-      updateAppearance({ columns: Object.keys(columns).length ? columns : null }, false);
+    columnWidths(layout) {
+      return Object.hasOwn(COLUMN_LAYOUTS, layout) ? { ...resolveColumnWidths(layout) } : null;
     },
+    effectiveColumnWidths(layout) {
+      const view = columnViews[layout];
+      return view ? { ...view.widths } : null;
+    },
+    columnView(layout) {
+      const view = columnViews[layout];
+      return view ? {
+        widths: { ...view.widths },
+        desired: { ...view.desired },
+        available: view.available,
+        total: view.total,
+        gap: view.gap,
+      } : null;
+    },
+    setColumnWidth,
+    setColumnWidths,
+    resetColumnWidth,
   });
 
   initialize();
