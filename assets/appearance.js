@@ -231,18 +231,18 @@
     root.dataset.palette = state.palette;
 
     const seeds = state.palette === 'custom' ? state.custom : readPresetSeeds(state.palette);
-    const current = seeds ? seeds[state.theme] : null;
-    for (const field of SEED_FIELDS) {
-      if (current) root.style.setProperty('--seed-' + field, current[field]);
-      else root.style.removeProperty('--seed-' + field);
-    }
-    if (current) {
-      const colors = buttonColors(current.button);
-      root.style.setProperty('--seed-button-ink', colors.ink);
-      root.style.setProperty('--seed-button-shift', colors.shift);
-    } else {
-      root.style.removeProperty('--seed-button-ink');
-      root.style.removeProperty('--seed-button-shift');
+    for (const mode of MODES) {
+      for (const field of SEED_FIELDS) {
+        const property = '--seed-' + mode + '-' + field;
+        if (seeds) root.style.setProperty(property, seeds[mode][field]);
+        else root.style.removeProperty(property);
+      }
+      const colors = seeds ? buttonColors(seeds[mode].button) : null;
+      for (const field of ['ink', 'shift']) {
+        const property = '--seed-' + mode + '-button-' + field;
+        if (colors) root.style.setProperty(property, colors[field]);
+        else root.style.removeProperty(property);
+      }
     }
 
     root.style.setProperty('--modal-backdrop-alpha', state.maskOpacity + '%');

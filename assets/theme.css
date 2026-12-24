@@ -293,6 +293,14 @@ html[data-page="home"] {
 
 /* Appearance palette domain: six seeds per mode drive all 24 ordinary slots and three composite effects. */
 html[data-palette] {
+  --seed-bg: var(--seed-light-bg);
+  --seed-card: var(--seed-light-card);
+  --seed-ink: var(--seed-light-ink);
+  --seed-primary: var(--seed-light-primary);
+  --seed-secondary: var(--seed-light-secondary);
+  --seed-button: var(--seed-light-button);
+  --seed-button-ink: var(--seed-light-button-ink);
+  --seed-button-shift: var(--seed-light-button-shift);
   --bg: var(--seed-bg);
   --bg-deep: color-mix(in srgb, var(--bg) 85%, var(--black));
   --card: var(--seed-card);
@@ -323,6 +331,16 @@ html[data-palette] {
     var(--bg);
   --shadow: 0 18px 48px color-mix(in srgb, var(--bg-deep) 72%, transparent);
   --primary-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+html[data-palette][data-theme="dark"] {
+  --seed-bg: var(--seed-dark-bg);
+  --seed-card: var(--seed-dark-card);
+  --seed-ink: var(--seed-dark-ink);
+  --seed-primary: var(--seed-dark-primary);
+  --seed-secondary: var(--seed-dark-secondary);
+  --seed-button: var(--seed-dark-button);
+  --seed-button-ink: var(--seed-dark-button-ink);
+  --seed-button-shift: var(--seed-dark-button-shift);
 }
 html[data-palette][data-theme="light"] {
   --bg-deep: color-mix(in srgb, var(--bg) 95%, var(--black));
