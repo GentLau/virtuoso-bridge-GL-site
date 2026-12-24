@@ -96,7 +96,7 @@ html[data-theme="dark"] .btn-secondary:hover,
 html[data-theme="dark"] .icon-btn:hover {
   border-color: var(--primary);
   color: var(--primary2);
-  background: var(--purple-soft);
+  background: var(--primary-bg);
 }
 
 html[data-theme="dark"] .notice.success {
@@ -201,8 +201,8 @@ html[data-theme="dark"] .step-copy span {
 }
 
 html[data-theme="dark"] .flow-guide {
-  border-color: var(--purple-border);
-  background: var(--purple-soft);
+  border-color: var(--primary-border);
+  background: var(--primary-bg);
 }
 
 html[data-theme="dark"] .flow-guide-label span {
@@ -264,7 +264,7 @@ html[data-theme="dark"] .config-preview {
 }
 
 html[data-theme="dark"] .token-save-reminder {
-  background: linear-gradient(135deg, var(--purple-surface-tint), var(--purple-surface-fade));
+  background: linear-gradient(135deg, var(--primary-bg), var(--subtle));
 }
 
 html[data-theme="dark"] .token-save-reminder>strong,

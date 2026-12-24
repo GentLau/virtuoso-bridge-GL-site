@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-palette="legacy" data-theme="dark" data-site-mode="docs">
+<html lang="zh-CN" data-page="home" data-site-mode="docs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,8 +24,8 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 html[data-site-mode="docs"] .control-only,
 html[data-site-mode="control"] .docs-only{display:none!important}
-::selection{background:color-mix(in srgb,var(--blue) 35%,transparent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+::selection{background:color-mix(in srgb,var(--primary) 35%,transparent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
 .inline{font-family:var(--mono);font-size:.86em;color:var(--text-code);background:color-mix(in srgb,var(--surface-code) 16%,transparent);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
 
@@ -40,15 +40,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .nav a:hover{color:var(--ink)}
 .topbar-right{margin-left:auto;display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
 .home-acct-wrap{position:relative}
-.home-acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:85;width:210px;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.home-acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:85;width:210px;padding:6px;border:1px solid var(--line2);border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
 .home-acct-menu{width:236px}
 .home-acct-menu[hidden]{display:none}
-.home-acct-btn{height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--ink);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.home-acct-btn{height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
 .home-acct-btn:hover,.home-acct-btn[aria-expanded="true"]{border-color:var(--primary-border);background:var(--surface-hover)}
 .home-acct-btn.is-avatar{padding-left:6px}
 .home-acct-av{position:relative;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--primary-bg);border:1px solid var(--primary-border);color:var(--primary);font:700 11px/1 var(--mono);text-transform:uppercase;flex:none}
 .home-acct-av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:7px;height:7px;border-radius:50%;background:var(--green);border:1.5px solid var(--card)}
-.home-acct-caret{width:12px;height:12px;color:var(--dim);transition:transform .14s}
+.home-acct-caret{width:12px;height:12px;color:var(--muted);transition:transform .14s}
 .home-acct-btn[aria-expanded="true"] .home-acct-caret{transform:rotate(180deg)}
 .home-acct-head{display:flex;align-items:center;gap:10px;padding:7px 9px 9px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .home-acct-head-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--primary-bg);border:1px solid var(--primary-border);color:var(--primary);font:700 13px/1 var(--mono);text-transform:uppercase;flex:none}
@@ -61,12 +61,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .home-acct-item.is-danger,.home-acct-item.is-danger svg{color:var(--danger)}
 .home-acct-item.is-danger:hover{background:var(--danger-bg)}
 .home-acct-sep{height:1px;margin:4px 6px;background:var(--line)}
-.topbar-link{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:.85rem;font-weight:600;transition:border-color .15s,background .15s}
+.topbar-link{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid var(--line2);border-radius:999px;background:var(--card);font-size:.85rem;font-weight:600;transition:border-color .15s,background .15s}
 .topbar-link:hover{border-color:var(--text-mid);background:var(--surface-hover)}
 
 /* 首屏 */
 .hero{position:relative;padding:56px 0 76px;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-140px 0 auto 0;height:680px;pointer-events:none;background:radial-gradient(620px 300px at 50% 0%,color-mix(in srgb,var(--violet) 17%,transparent),transparent 70%),radial-gradient(760px 340px at 80% 12%,color-mix(in srgb,var(--blue) 11%,transparent),transparent 72%),radial-gradient(520px 280px at 16% 8%,color-mix(in srgb,var(--orange) 8%,transparent),transparent 72%)}
+.hero::before{content:"";position:absolute;inset:-140px 0 auto 0;height:680px;pointer-events:none;background:radial-gradient(620px 300px at 50% 0%,color-mix(in srgb,var(--violet) 17%,transparent),transparent 70%),radial-gradient(760px 340px at 80% 12%,color-mix(in srgb,var(--primary) 11%,transparent),transparent 72%),radial-gradient(520px 280px at 16% 8%,color-mix(in srgb,var(--orange) 8%,transparent),transparent 72%)}
 .hero>.wrap{position:relative;z-index:1}
 .plate{position:relative;max-width:900px;margin:0 auto 44px;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
 .plate img{width:100%;height:auto}
@@ -77,9 +77,9 @@ h1{margin:0 auto;max-width:860px;font-size:clamp(1.85rem,4.4vw,2.95rem);font-wei
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:.95rem;font-weight:600;border:1px solid transparent;transition:transform .16s,box-shadow .16s,background .16s,border-color .16s}
 .btn .arrow{font-size:.9em;opacity:.8;transition:transform .16s}
 .btn:hover .arrow{transform:translate(2px,-2px)}
-.btn-primary{background:var(--blue-deep);color:var(--white);box-shadow:0 8px 24px color-mix(in srgb,var(--blue-deep) 32%,transparent)}
-.btn-primary:hover{box-shadow:0 10px 30px color-mix(in srgb,var(--blue-deep) 45%,transparent);transform:translateY(-1px)}
-.btn-ghost{background:var(--card);border-color:var(--border);color:var(--ink)}
+.btn-primary{background:var(--btn-primary-bg);color:var(--white);box-shadow:0 8px 24px color-mix(in srgb,var(--btn-primary-bg) 32%,transparent)}
+.btn-primary:hover{box-shadow:0 10px 30px color-mix(in srgb,var(--btn-primary-bg) 45%,transparent);transform:translateY(-1px)}
+.btn-ghost{background:var(--card);border-color:var(--line2);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--text-mid);background:var(--surface-hover);transform:translateY(-1px)}
 .chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:30px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--white) 2%,transparent);color:var(--muted);font-size:.83rem}
@@ -89,7 +89,7 @@ h1{margin:0 auto;max-width:860px;font-size:clamp(1.85rem,4.4vw,2.95rem);font-wei
 .sec{padding:86px 0;border-top:1px solid var(--line)}
 .head{max-width:720px;margin:0 auto 46px;text-align:center}
 .head.sub{margin-top:56px}
-.label{display:inline-block;margin-bottom:14px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.22em;color:var(--blue)}
+.label{display:inline-block;margin-bottom:14px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.22em;color:var(--primary)}
 .head h2{font-size:clamp(1.45rem,3vw,1.88rem);font-weight:800;letter-spacing:-.02em}
 .head p{margin-top:14px;color:var(--muted);font-size:.95rem}
 
@@ -101,10 +101,10 @@ h1{margin:0 auto;max-width:860px;font-size:clamp(1.85rem,4.4vw,2.95rem);font-wei
 .cap-card p,.cap-card .tags{grid-column:1/-1}
 .cap-card p{margin-top:15px}
 .cap-cloud-panel{position:relative;padding:0;overflow:visible}
-.cap-detail-kicker{display:block;color:var(--cap-color,var(--blue));font:700 .6rem/1.4 var(--mono);letter-spacing:.08em}
+.cap-detail-kicker{display:block;color:var(--cap-color,var(--primary));font:700 .6rem/1.4 var(--mono);letter-spacing:.08em}
 .cap-tooltip strong{display:block;margin-top:3px;font-size:.87rem}
 .cap-tooltip p{margin-top:7px;color:var(--muted);font-size:.78rem;line-height:1.6}
-.cap-tooltip{position:fixed;left:0;top:0;z-index:100;width:min(300px,calc(100vw - 24px));padding:11px 13px 12px;border:1px solid color-mix(in srgb,var(--cap-color,var(--blue)) 30%,var(--line));border-radius:11px;background:var(--surface-secondary);box-shadow:0 18px 46px color-mix(in srgb,var(--shadow-color) 62%,transparent);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);transition:opacity .12s,transform .12s,visibility .12s}
+.cap-tooltip{position:fixed;left:0;top:0;z-index:100;width:min(300px,calc(100vw - 24px));padding:11px 13px 12px;border:1px solid color-mix(in srgb,var(--cap-color,var(--primary)) 30%,var(--line));border-radius:11px;background:var(--surface-secondary);box-shadow:0 18px 46px color-mix(in srgb,var(--shadow-color) 62%,transparent);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);transition:opacity .12s,transform .12s,visibility .12s}
 .cap-tooltip.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
 .cap-cloud-field{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:10px 11px;padding:10px 0 22px}
 .cap-cloud-field .cap-point{min-height:34px;padding:7px 15px;border-radius:999px;font:400 .78rem/1.4 var(--sans);white-space:nowrap}
@@ -114,75 +114,75 @@ h1{margin:0 auto;max-width:860px;font-size:clamp(1.85rem,4.4vw,2.95rem);font-wei
 
 /* 多实例与人机协作 */
 .multi-map{width:min(1040px,100%);margin:8px auto 0}
-.multi-scroll{overflow-x:auto;scrollbar-color:var(--border) transparent}
+.multi-scroll{overflow-x:auto;scrollbar-color:var(--line2) transparent}
 .multi-svg{display:block;width:100%;min-width:880px;height:auto}
 .multi-lane{transition:opacity .2s}
 .multi-lane:focus{outline:none}
 .multi-svg:has(.multi-lane:hover) .multi-lane:not(:hover),
 .multi-svg:has(.multi-lane:focus-visible) .multi-lane:not(:focus-visible){opacity:.26}
-.multi-card{fill:var(--surface-secondary);stroke:var(--border);stroke-width:1;transition:stroke .2s,fill .2s}
+.multi-card{fill:var(--surface-secondary);stroke:var(--line2);stroke-width:1;transition:stroke .2s,fill .2s}
 .multi-lane:hover .multi-card,.multi-lane:focus-visible .multi-card{stroke:var(--lane);fill:var(--surface-route)}
 .multi-hit{fill:none;stroke:transparent;stroke-width:22;pointer-events:stroke}
-.multi-mail-wave{fill:none;stroke:var(--blue);stroke-width:1.35;stroke-linecap:round;stroke-dasharray:4 5;animation:multi-wave-flow 2.8s linear infinite}
-.multi-mail-packet{fill:var(--blue);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--blue) 85%,transparent))}
+.multi-mail-wave{fill:none;stroke:var(--primary);stroke-width:1.35;stroke-linecap:round;stroke-dasharray:4 5;animation:multi-wave-flow 2.8s linear infinite}
+.multi-mail-packet{fill:var(--primary);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--primary) 85%,transparent))}
 @keyframes multi-wave-flow{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:reduce){.multi-mail-wave{animation:none}.multi-mail-packet{display:none}}
 
 /* 安全与审计轨迹 */
 .audit-trail{position:relative;max-width:900px;margin:8px auto 0}
-.audit-trail::before{content:"";position:absolute;top:34px;bottom:34px;left:31px;width:1px;background:linear-gradient(var(--blue),var(--violet),var(--yellow),var(--green))}
-.audit-row{--audit:var(--blue);position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:18px;padding:22px 14px;border-bottom:1px solid var(--line);transition:background .2s}
+.audit-trail::before{content:"";position:absolute;top:34px;bottom:34px;left:31px;width:1px;background:linear-gradient(var(--primary),var(--violet),var(--yellow),var(--green))}
+.audit-row{--audit:var(--primary);position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:18px;padding:22px 14px;border-bottom:1px solid var(--line);transition:background .2s}
 .audit-row.audit-2{--audit:var(--violet)}
 .audit-row.audit-3{--audit:var(--yellow)}
 .audit-row.audit-4{--audit:var(--green)}
-.audit-row:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 3.5%,transparent),transparent 72%)}
+.audit-row:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 3.5%,transparent),transparent 72%)}
 .audit-index{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--audit) 34%,transparent);border-radius:50%;background:var(--bg);color:var(--audit);font:700 .7rem/1 var(--mono)}
 .audit-copy h3{font-size:1rem}
 .audit-copy p{max-width:620px;margin-top:5px;color:var(--muted);font-size:.86rem}
 .audit-key{padding:1px 5px;border:1px solid color-mix(in srgb,var(--audit) 28%,transparent);border-radius:4px;background:color-mix(in srgb,var(--audit) 7%,transparent);color:var(--audit);font-family:var(--mono);font-size:.9em}
-.audit-meta{min-width:92px;text-align:right;color:var(--dim);font:600 .65rem/1.4 var(--mono);letter-spacing:.11em}
+.audit-meta{min-width:92px;text-align:right;color:var(--muted);font:600 .65rem/1.4 var(--mono);letter-spacing:.11em}
 .audit-row:last-child{border-bottom:0}
 .audit-row:hover .audit-index{border-color:var(--audit);box-shadow:0 0 0 5px color-mix(in srgb,var(--audit) 8%,transparent)}
 .audit-row:hover .audit-meta{color:var(--audit)}
 .layer-head{display:flex;align-items:baseline;gap:12px;max-width:900px;margin:0 auto 14px}
-.layer-head span{font:700 .66rem/1.4 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.layer-head span{font:700 .66rem/1.4 var(--mono);letter-spacing:.12em;color:var(--primary)}
 .layer-head h3{font-size:1.05rem}
 .security-band{display:grid;grid-template-columns:repeat(4,1fr);max-width:900px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .security-item{padding:18px 17px 20px;border-left:1px solid var(--line);transition:background .2s}
 .security-item:first-child{border-left:0;padding-left:0}
-.security-item .meta{font:700 .64rem/1.4 var(--mono);letter-spacing:.1em;color:var(--dim)}
+.security-item .meta{font:700 .64rem/1.4 var(--mono);letter-spacing:.1em;color:var(--muted)}
 .security-item h4{margin-top:9px;font-size:.95rem}
 .security-item p{margin-top:6px;color:var(--muted);font-size:.8rem;line-height:1.6}
-.security-item:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 3.5%,transparent),transparent)}
+.security-item:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 3.5%,transparent),transparent)}
 .audit-block{margin-top:48px}
 .card{background:linear-gradient(180deg,color-mix(in srgb,var(--white) 2.2%,transparent),transparent 55%),var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .18s,border-color .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 16px 40px color-mix(in srgb,var(--shadow-color) 50%,transparent)}
+.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 16px 40px color-mix(in srgb,var(--shadow-color) 50%,transparent)}
 .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:15px;font-family:var(--mono);font-size:.76rem;font-weight:750}
 .c-orange{color:var(--orange);background:color-mix(in srgb,var(--orange) 13%,transparent)}
-.c-blue{color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,transparent)}
+.c-blue{color:var(--primary);background:color-mix(in srgb,var(--primary) 13%,transparent)}
 .c-green{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
 .c-violet{color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent)}
 .c-yellow{color:var(--yellow);background:color-mix(in srgb,var(--yellow) 13%,transparent)}
 .c-teal{color:var(--teal);background:color-mix(in srgb,var(--teal) 13%,transparent)}
 .card h3{font-size:1rem;letter-spacing:-.01em}
 .card p{margin-top:8px;color:var(--muted);font-size:.9rem}
-.tags{margin-top:15px;font-family:var(--mono);font-size:.76rem;color:var(--dim)}
+.tags{margin-top:15px;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
 
 /* 易用性 */
 .ease-proof{max-width:980px;margin:0 auto}
 .ease-metrics{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:30px;padding:8px 0 24px}
 .ease-metric{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;min-width:0}
 .ease-metric strong{font:800 4.4rem/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.06em;color:var(--ink)}
-.ease-metric.one strong{color:var(--blue)}
+.ease-metric.one strong{color:var(--primary)}
 .ease-metric.two strong{color:var(--violet)}
 .ease-metric h3{font-size:1.03rem}
 .ease-metric p{margin-top:4px;color:var(--muted);font-size:.84rem}
-.ease-metric small{display:block;margin-top:6px;color:var(--dim);font:400 .7rem/1.5 var(--mono)}
+.ease-metric small{display:block;margin-top:6px;color:var(--muted);font:400 .7rem/1.5 var(--mono)}
 .ease-route{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:.8rem}
 .ease-route span{display:inline-flex;align-items:center;gap:6px}
-.ease-route b{font:700 .63rem/1.4 var(--mono);color:var(--blue)}
-.ease-route i{color:var(--dim);font-style:normal}
-.ease-benefits{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin-top:14px;color:var(--dim);font-size:.76rem}
+.ease-route b{font:700 .63rem/1.4 var(--mono);color:var(--primary)}
+.ease-route i{color:var(--muted);font-style:normal}
+.ease-benefits{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.76rem}
 .ease-benefits span::before{content:"✓";margin-right:6px;color:var(--green)}
 
 /* 快速开始 */
@@ -190,84 +190,84 @@ h1{margin:0 auto;max-width:860px;font-size:clamp(1.85rem,4.4vw,2.95rem);font-wei
 .qs.use-flow{grid-template-columns:1.15fr .85fr;margin-top:48px}
 .steps{list-style:none;display:grid;gap:24px}
 .steps li{display:grid;grid-template-columns:36px 1fr;gap:15px}
-.steps .n{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--blue) 8%,transparent);display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--blue);font-size:.95rem}
+.steps .n{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:color-mix(in srgb,var(--primary) 8%,transparent);display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--primary);font-size:.95rem}
 .steps h3{font-size:.98rem;margin:5px 0}
 .steps p{color:var(--muted);font-size:.88rem}
-.term{background:var(--bg-deep);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:0 26px 70px color-mix(in srgb,var(--shadow-color) 55%,transparent)}
-.term-bar{display:flex;align-items:center;gap:9px;padding:11px 15px;background:var(--surface-toolbar);border-bottom:1px solid var(--line)}
+.term{background:var(--bg-deep);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 26px 70px color-mix(in srgb,var(--shadow-color) 55%,transparent)}
+.term-bar{display:flex;align-items:center;gap:9px;padding:11px 15px;background:var(--subtle);border-bottom:1px solid var(--line)}
 .dots{display:flex;gap:6px}
 .dots i{width:10px;height:10px;border-radius:50%;display:block}
 .dots i:nth-child(1){background:color-mix(in srgb,var(--orange) 80%,transparent)}
 .dots i:nth-child(2){background:color-mix(in srgb,var(--yellow) 80%,transparent)}
 .dots i:nth-child(3){background:color-mix(in srgb,var(--green) 80%,transparent)}
-.term-bar .t{font-family:var(--mono);font-size:.78rem;color:var(--dim);margin-left:6px}
-.copy{margin-left:auto;background:transparent;border:1px solid var(--line-2);color:var(--muted);font-size:.78rem;padding:4px 12px;border-radius:8px;cursor:pointer;transition:color .15s,border-color .15s;font-family:var(--sans)}
+.term-bar .t{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-left:6px}
+.copy{margin-left:auto;background:transparent;border:1px solid var(--line2);color:var(--muted);font-size:.78rem;padding:4px 12px;border-radius:8px;cursor:pointer;transition:color .15s,border-color .15s;font-family:var(--sans)}
 .copy:hover{color:var(--ink);border-color:var(--text-mid)}
 pre.code{margin:0;padding:19px 20px 22px;overflow:auto;font-family:var(--mono);font-size:.83rem;line-height:1.8;color:var(--text-code)}
-.c{color:var(--dim)}
+.c{color:var(--muted)}
 .s{color:var(--blue-3)}
 .n{color:var(--orange-number)}
 
 /* 架构 / 文档 */
 .arch-wide{width:min(1720px,calc(100vw - 32px));margin:8px auto 0;margin-left:50%;transform:translateX(-50%)}
-.arch-scroll{overflow-x:auto;background:transparent;scrollbar-color:var(--border) transparent}
+.arch-scroll{overflow-x:auto;background:transparent;scrollbar-color:var(--line2) transparent}
 .arch-svg{display:block;width:100%;min-width:1180px;height:auto;fill:none}
-.arch-scroll-hint{display:none;margin-top:9px;text-align:center;color:var(--dim);font-size:.76rem}
+.arch-scroll-hint{display:none;margin-top:9px;text-align:center;color:var(--muted);font-size:.76rem}
 .docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .doc{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 20px}
 .doc-copy{min-width:0}
 .doc-title{display:flex;align-items:center;gap:9px}
-.doc-index{color:var(--blue);font:700 .66rem/1.4 var(--mono);letter-spacing:.06em}
+.doc-index{color:var(--primary);font:700 .66rem/1.4 var(--mono);letter-spacing:.06em}
 .doc h3{font-size:.95rem}
 .doc .sub{display:block;margin-top:5px;color:var(--muted);font-size:.83rem}
-.go{color:var(--dim);font-size:1rem;transition:transform .18s,color .18s;flex:none;margin-top:2px}
-.doc:hover .go{color:var(--blue);transform:translate(2px,-2px)}
+.go{color:var(--muted);font-size:1rem;transition:transform .18s,color .18s;flex:none;margin-top:2px}
+.doc:hover .go{color:var(--primary);transform:translate(2px,-2px)}
 
 /* 对比 */
 .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 table.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:.9rem}
 .cmp th,.cmp td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .cmp tbody tr:last-child>*{border-bottom:0}
-.cmp thead th{font-size:.8rem;font-weight:700;color:var(--dim);letter-spacing:.05em}
+.cmp thead th{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.05em}
 .cmp.cmp-three{min-width:820px}
-.cmp.cmp-three thead th:nth-child(4){color:var(--blue)}
+.cmp.cmp-three thead th:nth-child(4){color:var(--primary)}
 .cmp tbody th{width:155px;color:var(--ink);font-size:.88rem;font-weight:600;white-space:nowrap}
 .cmp td{color:var(--muted)}
-.cmp.cmp-three td:nth-child(4){color:var(--ink);background:color-mix(in srgb,var(--blue) 4.5%,transparent)}
-.cmp a{color:var(--blue)}
+.cmp.cmp-three td:nth-child(4){color:var(--ink);background:color-mix(in srgb,var(--primary) 4.5%,transparent)}
+.cmp a{color:var(--primary)}
 .cmp code{font-family:var(--mono);font-size:.85em;color:var(--text-code);background:color-mix(in srgb,var(--surface-code) 16%,transparent);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 
 /* 快速开始两段式 */
 .mode-shell{margin-top:48px}
 .mode-shell>input{position:absolute;opacity:0;pointer-events:none}
-.mode-switch{display:flex;width:max-content;padding:4px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-toolbar);box-shadow:0 12px 30px color-mix(in srgb,var(--shadow-color) 28%,transparent)}
-.mode-switch label{min-width:92px;padding:7px 15px;border-radius:999px;color:var(--dim);font-size:.78rem;text-align:center;cursor:pointer;transition:color .15s,background .15s}
+.mode-switch{display:flex;width:max-content;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--subtle);box-shadow:0 12px 30px color-mix(in srgb,var(--shadow-color) 28%,transparent)}
+.mode-switch label{min-width:92px;padding:7px 15px;border-radius:999px;color:var(--muted);font-size:.78rem;text-align:center;cursor:pointer;transition:color .15s,background .15s}
 .mode-switch label:hover{color:var(--ink)}
 .mode-switch-inline{margin-left:auto;padding:3px;box-shadow:none}
 .mode-switch-inline label{min-width:72px;padding:5px 10px;font-size:.71rem}
 .mode-shell:has(#example-mode-agent:checked) .mode-switch label[for="example-mode-agent"],
-.mode-shell:has(#example-mode-command:checked) .mode-switch label[for="example-mode-command"]{background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blue-2)}
+.mode-shell:has(#example-mode-command:checked) .mode-switch label[for="example-mode-command"]{background:color-mix(in srgb,var(--primary) 11%,transparent);color:var(--blue-2)}
 .mode-shell:has(#example-mode-agent:focus-visible) label[for="example-mode-agent"],
-.mode-shell:has(#example-mode-command:focus-visible) label[for="example-mode-command"]{outline:2px solid var(--blue);outline-offset:2px}
+.mode-shell:has(#example-mode-command:focus-visible) label[for="example-mode-command"]{outline:2px solid var(--primary);outline-offset:2px}
 .mode-pane{display:none}
 #example-mode-agent:checked~.example-stage .mode-agent-pane,
 #example-mode-command:checked~.example-stage .mode-command-pane{display:block}
 #example-mode-agent:checked~.example-stage .steps.mode-agent-pane,
 #example-mode-command:checked~.example-stage .steps.mode-command-pane{display:grid}
 .mode-shell .example-stage{margin-top:0}
-.agent-example{position:relative;border:1px solid var(--line-2);border-radius:14px;background:var(--bg-deep);overflow:hidden;box-shadow:0 26px 70px color-mix(in srgb,var(--shadow-color) 55%,transparent)}
-.agent-window-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface-toolbar)}
+.agent-example{position:relative;border:1px solid var(--line2);border-radius:14px;background:var(--bg-deep);overflow:hidden;box-shadow:0 26px 70px color-mix(in srgb,var(--shadow-color) 55%,transparent)}
+.agent-window-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--subtle)}
 .agent-identity{display:flex;align-items:center;gap:9px;min-width:0}
 .agent-identity strong{display:block;font-size:.82rem}
-.agent-identity small{display:block;color:var(--dim);font:400 .62rem/1.45 var(--mono)}
-.agent-chat{display:grid;gap:11px;padding:16px 18px 18px;background:radial-gradient(320px 170px at 12% 12%,color-mix(in srgb,var(--blue) 5.5%,transparent),transparent 72%)}
+.agent-identity small{display:block;color:var(--muted);font:400 .62rem/1.45 var(--mono)}
+.agent-chat{display:grid;gap:11px;padding:16px 18px 18px;background:radial-gradient(320px 170px at 12% 12%,color-mix(in srgb,var(--primary) 5.5%,transparent),transparent 72%)}
 .agent-turn{display:flex;align-items:flex-start;gap:8px}
 .agent-turn-user{justify-content:flex-end}
 .agent-avatar,.agent-you{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font:700 .6rem/1 var(--mono);flex:none}
-.agent-avatar{border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blue)}
-.agent-you{border:1px solid var(--line-2);background:var(--card);color:var(--dim)}
+.agent-avatar{border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);background:color-mix(in srgb,var(--primary) 8%,transparent);color:var(--primary)}
+.agent-you{border:1px solid var(--line2);background:var(--card);color:var(--muted)}
 .agent-message{max-width:82%;padding:10px 12px;font-size:.8rem;line-height:1.7}
-.agent-user-message{border:1px solid color-mix(in srgb,var(--blue) 16%,transparent);border-radius:12px 4px 12px 12px;background:color-mix(in srgb,var(--blue) 7.5%,transparent);color:var(--site-accent-ink)}
+.agent-user-message{border:1px solid color-mix(in srgb,var(--primary) 16%,transparent);border-radius:12px 4px 12px 12px;background:color-mix(in srgb,var(--primary) 7.5%,transparent);color:var(--site-accent-ink)}
 .agent-agent-message{border:1px solid var(--line);border-radius:4px 12px 12px;background:var(--surface-secondary);color:var(--muted)}
 .agent-message code{padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:color-mix(in srgb,var(--surface-code) 16%,transparent);color:var(--blue-2);font:400 .86em/1.5 var(--mono)}
 .agent-action{display:flex;align-items:center;gap:8px;margin-left:36px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--green) 16%,transparent);border-radius:9px;background:color-mix(in srgb,var(--green) 4.5%,transparent);color:var(--muted);font-size:.72rem}
@@ -278,32 +278,32 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:.9rem}
 .agent-action-collab{border-color:color-mix(in srgb,var(--violet) 24%,transparent);background:color-mix(in srgb,var(--violet) 5%,transparent)}
 .agent-action-collab .agent-action-check{background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet)}
 .agent-action-collab .agent-action-state{color:var(--violet)}
-.example-switcher{position:relative;border:1px solid var(--line-2);border-radius:14px;background:var(--bg-deep);overflow:hidden;box-shadow:0 26px 70px color-mix(in srgb,var(--shadow-color) 55%,transparent)}
+.example-switcher{position:relative;border:1px solid var(--line2);border-radius:14px;background:var(--bg-deep);overflow:hidden;box-shadow:0 26px 70px color-mix(in srgb,var(--shadow-color) 55%,transparent)}
 .example-switcher>input{position:absolute;opacity:0;pointer-events:none}
-.example-tabs{display:flex;align-items:center;gap:4px;padding:9px 11px;border-bottom:1px solid var(--line);background:var(--surface-toolbar)}
-.example-tabs label{padding:6px 10px;border:1px solid transparent;border-radius:7px;color:var(--dim);font-family:var(--mono);font-size:.68rem;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.example-tabs{display:flex;align-items:center;gap:4px;padding:9px 11px;border-bottom:1px solid var(--line);background:var(--subtle)}
+.example-tabs label{padding:6px 10px;border:1px solid transparent;border-radius:7px;color:var(--muted);font-family:var(--mono);font-size:.68rem;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .example-tabs label:hover{color:var(--ink);background:color-mix(in srgb,var(--white) 2.5%,transparent)}
 .example-tabs .mode-switch{margin-left:auto;padding:3px}
 .example-tabs .mode-switch label{min-width:72px;padding:5px 10px;font-family:var(--sans);font-size:.71rem}
 #example-tab-basic:checked~.example-tabs label[for="example-tab-basic"],
 #example-tab-maestro:checked~.example-tabs label[for="example-tab-maestro"],
 #example-tab-calibre:checked~.example-tabs label[for="example-tab-calibre"],
-#example-tab-flow:checked~.example-tabs label[for="example-tab-flow"]{color:var(--blue-2);border-color:color-mix(in srgb,var(--blue) 22%,transparent);background:color-mix(in srgb,var(--blue) 7%,transparent)}
+#example-tab-flow:checked~.example-tabs label[for="example-tab-flow"]{color:var(--blue-2);border-color:color-mix(in srgb,var(--primary) 22%,transparent);background:color-mix(in srgb,var(--primary) 7%,transparent)}
 .example-switcher:has(#example-tab-basic:focus-visible) label[for="example-tab-basic"],
 .example-switcher:has(#example-tab-maestro:focus-visible) label[for="example-tab-maestro"],
 .example-switcher:has(#example-tab-calibre:focus-visible) label[for="example-tab-calibre"],
-.example-switcher:has(#example-tab-flow:focus-visible) label[for="example-tab-flow"]{outline:2px solid var(--blue);outline-offset:2px}
+.example-switcher:has(#example-tab-flow:focus-visible) label[for="example-tab-flow"]{outline:2px solid var(--primary);outline-offset:2px}
 .example-body .example-panel{display:none}
 #example-tab-basic:checked~.example-body #example-basic,
 #example-tab-maestro:checked~.example-body #example-maestro,
 #example-tab-calibre:checked~.example-body #example-calibre,
 #example-tab-flow:checked~.example-body #example-flow{display:block}
-.example-panel-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:.7rem}
+.example-panel-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:.7rem}
 .example-panel-head .copy{margin-left:auto}
 .example-panel pre{margin:0;padding:17px 18px 20px;overflow:auto;font-family:var(--mono);font-size:.74rem;line-height:1.72;color:var(--text-code);white-space:pre-wrap;word-break:break-word}
 
 /* 页脚 */
-.foot{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:.85rem}
+.foot{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.85rem}
 .foot .row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .foot .brand{font-size:.92rem}
 .foot .brand img{width:20px;height:17px;border-radius:0}
@@ -360,11 +360,11 @@ html.home-credits-open{overflow:hidden}
 .egg-backdrop{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;display:none;place-items:center;padding:20px;color:var(--ink);background:var(--modal-backdrop)}
 .egg-backdrop[open]{display:grid}
 .egg-backdrop::backdrop{background:transparent}
-.egg-card{position:relative;width:min(960px,100%);max-height:min(88vh,840px);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid color-mix(in srgb,var(--violet) 32%,var(--border));background:radial-gradient(500px 220px at 88% 0%,color-mix(in srgb,var(--violet) 10%,transparent),transparent 70%),radial-gradient(420px 200px at 8% 100%,color-mix(in srgb,var(--blue) 8%,transparent),transparent 72%),var(--card);box-shadow:0 32px 90px color-mix(in srgb,var(--shadow-color) 68%,transparent);transform:translateY(10px) scale(.985);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.egg-card{position:relative;width:min(960px,100%);max-height:min(88vh,840px);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid color-mix(in srgb,var(--violet) 32%,var(--line2));background:radial-gradient(500px 220px at 88% 0%,color-mix(in srgb,var(--violet) 10%,transparent),transparent 70%),radial-gradient(420px 200px at 8% 100%,color-mix(in srgb,var(--primary) 8%,transparent),transparent 72%),var(--card);box-shadow:0 32px 90px color-mix(in srgb,var(--shadow-color) 68%,transparent);transform:translateY(10px) scale(.985);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
 .egg-backdrop[open] .egg-card{transform:none}
 
 /* 芯片四角对准丝印标记 */
-.egg-card::before,.egg-card::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none;border-color:color-mix(in srgb,var(--violet) 55%,var(--dim));border-style:solid;z-index:2}
+.egg-card::before,.egg-card::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none;border-color:color-mix(in srgb,var(--violet) 55%,var(--muted));border-style:solid;z-index:2}
 .egg-card::before{top:10px;left:10px;border-width:1.5px 0 0 1.5px;border-radius:3px 0 0 0}
 .egg-card::after{bottom:10px;right:10px;border-width:0 1.5px 1.5px 0;border-radius:0 0 3px 0}
 
@@ -374,9 +374,9 @@ html.home-credits-open{overflow:hidden}
 .egg-head h2{margin-top:6px;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.25}
 .egg-head p{margin-top:4px;color:var(--muted);font-size:.85rem}
 .egg-close{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;flex:none;transition:border-color .15s,color .15s,background .15s}
-.egg-close:hover{border-color:var(--border);color:var(--ink);background:var(--surface-hover)}
+.egg-close:hover{border-color:var(--line2);color:var(--ink);background:var(--surface-hover)}
 
-.egg-body{min-height:0;padding:18px 28px 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--border) transparent}
+.egg-body{min-height:0;padding:18px 28px 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--line2) transparent}
 
 /* 团队演职员名单网格（全员并列） */
 .egg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -386,14 +386,14 @@ html.home-credits-open{overflow:hidden}
 .egg-member.is-featured:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--accent,var(--violet)) 13%,var(--surface-secondary)),var(--surface-secondary))}
 .egg-member-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .egg-role-wrap{display:flex;align-items:center;gap:7px;min-width:0}
-.egg-num{font:700 .66rem/1 var(--mono);color:var(--accent,var(--blue));padding:3px 6px;border-radius:6px;background:color-mix(in srgb,var(--accent,var(--blue)) 11%,transparent);flex:none}
+.egg-num{font:700 .66rem/1 var(--mono);color:var(--accent,var(--primary));padding:3px 6px;border-radius:6px;background:color-mix(in srgb,var(--accent,var(--primary)) 11%,transparent);flex:none}
 .egg-role{font-size:.87rem;font-weight:700;color:var(--ink);white-space:nowrap}
-.egg-model{padding:2px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent,var(--blue)) 32%,var(--line));background:color-mix(in srgb,var(--accent,var(--blue)) 9%,transparent);color:var(--accent,var(--blue));font:600 .63rem/1.45 var(--mono);white-space:nowrap;flex:none}
-.egg-scope{font-size:.73rem;line-height:1.4;color:var(--dim)}
+.egg-model{padding:2px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent,var(--primary)) 32%,var(--line));background:color-mix(in srgb,var(--accent,var(--primary)) 9%,transparent);color:var(--accent,var(--primary));font:600 .63rem/1.45 var(--mono);white-space:nowrap;flex:none}
+.egg-scope{font-size:.73rem;line-height:1.4;color:var(--muted)}
 .egg-quote{margin-top:2px;font-size:.79rem;line-height:1.55;color:var(--muted)}
 .egg-quote code{font-family:var(--mono);font-size:.9em;color:var(--text-code)}
 
-.egg-foot{padding:12px 28px 16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 .68rem/1.4 var(--mono);color:var(--dim);flex:none;background:color-mix(in srgb,var(--bg-deep) 35%,transparent)}
+.egg-foot{padding:12px 28px 16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 .68rem/1.4 var(--mono);color:var(--muted);flex:none;background:color-mix(in srgb,var(--bg-deep) 35%,transparent)}
 
 @media (max-width:740px){
   .egg-head,.egg-body,.egg-foot{padding-left:18px;padding-right:18px}
@@ -473,37 +473,37 @@ html.home-credits-open{overflow:hidden}
               <desc id="arch-inline-desc">人类与多个 AI Agent 通过 HTTP 进入控制面与业务面；内嵌邮件、知识库与流程卡协作体系。Virtuoso CIW 加载同一份 vbgl.il 主动申请上线并建立全双工加密连接，其余五个 role 经 local 或 SSH 投送。</desc>
               <defs>
                 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-mid)"/></marker>
-                <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/></marker>
+                <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--primary)"/></marker>
                 <marker id="arO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--yellow)"/></marker>
                 <marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--violet)"/></marker>
                 <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--green)"/></marker>
               </defs>
               <g font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
                 <!-- ================= zone A: callers ================= -->
-                <rect x="36" y="110" width="264" height="720" rx="14" fill="var(--card)" stroke="var(--border)"/>
+                <rect x="36" y="110" width="264" height="720" rx="14" fill="var(--card)" stroke="var(--line2)"/>
                 <text x="52" y="142" font-size="16" font-weight="700" fill="var(--ink)">调用方</text>
                 <text x="52" y="162" font-size="11.5" fill="var(--text-mid)">人类工程师 + 多个 AI Agent</text>
 
-                <rect x="52" y="192" width="232" height="114" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="52" y="192" width="232" height="114" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <circle cx="68" cy="216" r="3.5" fill="var(--yellow)"/>
                 <text x="82" y="221" font-size="13.5" font-weight="600" fill="var(--ink)">人类工作台（浏览器）</text>
                 <text x="68" y="247" font-size="11.5" fill="var(--yellow)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">127.0.0.1:8132</text>
                 <text x="68" y="271" font-size="11.5" fill="var(--text-mid)">账户配置 · 上线区 · 运维管理</text>
                 <text x="68" y="293" font-size="11.5" fill="var(--text-mid)">网页直达 <tspan fill="var(--green)">邮箱 / Wiki / 流程卡</tspan></text>
 
-                <rect x="52" y="370" width="232" height="100" rx="10" fill="var(--bg)" stroke="var(--border)"/>
-                <circle cx="68" cy="394" r="3.5" fill="var(--blue)"/>
+                <rect x="52" y="370" width="232" height="100" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
+                <circle cx="68" cy="394" r="3.5" fill="var(--primary)"/>
                 <text x="82" y="399" font-size="13.5" font-weight="600" fill="var(--ink)">用户 A · 多实例 Agent</text>
-                <text x="68" y="425" font-size="11" fill="var(--blue)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">sch_1@alice · sim_1@alice</text>
+                <text x="68" y="425" font-size="11" fill="var(--primary)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">sch_1@alice · sim_1@alice</text>
                 <text x="68" y="449" font-size="11.5" fill="var(--text-mid)">单账号并发绑定多个 CIW 与 token</text>
 
-                <rect x="52" y="486" width="232" height="100" rx="10" fill="var(--bg)" stroke="var(--border)"/>
-                <circle cx="68" cy="510" r="3.5" fill="var(--blue)"/>
+                <rect x="52" y="486" width="232" height="100" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
+                <circle cx="68" cy="510" r="3.5" fill="var(--primary)"/>
                 <text x="82" y="515" font-size="13.5" font-weight="600" fill="var(--ink)">用户 B · 版图 Agent</text>
-                <text x="68" y="541" font-size="11" fill="var(--blue)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">lay_1@bob</text>
+                <text x="68" y="541" font-size="11" fill="var(--primary)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">lay_1@bob</text>
                 <text x="68" y="565" font-size="11.5" fill="var(--text-mid)">运行隔离，跨账号走协作体系配合</text>
 
-                <rect x="52" y="602" width="232" height="114" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-dasharray="5 5"/>
+                <rect x="52" y="602" width="232" height="114" rx="10" fill="var(--bg)" stroke="var(--line2)" stroke-dasharray="5 5"/>
                 <text x="68" y="628" font-size="12.5" font-weight="600" fill="var(--ink)">一账号多实例隔离</text>
                 <text x="68" y="652" font-size="11.5" fill="var(--text-mid)">1 token = 1 独立 CIW 实例</text>
                 <text x="68" y="674" font-size="11.5" fill="var(--text-mid)">轮换凭据不割裂身份与邮箱</text>
@@ -511,17 +511,17 @@ html.home-credits-open{overflow:hidden}
 
                 <line x1="288" y1="249" x2="340" y2="249" stroke="var(--yellow)" stroke-width="1.8" marker-end="url(#arO)"/>
                 <text x="294" y="239" font-size="10.5" fill="var(--yellow)">管理/协作</text>
-                <line x1="288" y1="420" x2="340" y2="516" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arB)"/>
-                <text x="293" y="455" font-size="10.5" fill="var(--blue)">调用</text>
-                <line x1="288" y1="536" x2="340" y2="568" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arB)"/>
+                <line x1="288" y1="420" x2="340" y2="516" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arB)"/>
+                <text x="293" y="455" font-size="10.5" fill="var(--primary)">调用</text>
+                <line x1="288" y1="536" x2="340" y2="568" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arB)"/>
 
                 <!-- ================= zone B: server process ================= -->
-                <rect x="320" y="110" width="780" height="720" rx="14" fill="var(--card)" stroke="var(--border)"/>
+                <rect x="320" y="110" width="780" height="720" rx="14" fill="var(--card)" stroke="var(--line2)"/>
                 <text x="336" y="142" font-size="16" font-weight="700" fill="var(--ink)">控制平面与业务平面（双进程 · 四端口）</text>
                 <text x="336" y="162" font-size="11.5" fill="var(--text-mid)">统一管理身份、弹性上线、路由隔离、协作底座与运行结果</text>
 
                 <!-- management + apply -->
-                <rect x="344" y="192" width="316" height="114" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="344" y="192" width="316" height="114" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <circle cx="360" cy="216" r="3.5" fill="var(--yellow)"/>
                 <text x="374" y="221" font-size="13" font-weight="600" fill="var(--ink)">管理面 · 8132</text>
                 <text x="648" y="221" font-size="11" fill="var(--text-mid)" text-anchor="end">控制面 / 浏览器</text>
@@ -532,40 +532,40 @@ html.home-credits-open{overflow:hidden}
                 <text x="692" y="220" font-size="12.5" font-weight="600" fill="var(--yellow)">上线审批端口 · 8136</text>
                 <text x="692" y="243" font-size="11" fill="var(--text-mid)">接收 CIW 主动申请 · 自动分配编号（alice_1, alice_2…）</text>
                 <text x="692" y="263" font-size="11" fill="var(--text-mid)">下发业务长连接端点 · 掉线支持原名自动重连</text>
-                <text x="692" y="283" font-size="11" fill="var(--dim)">跨网段可由管理员反向隧道集中托管</text>
+                <text x="692" y="283" font-size="11" fill="var(--muted)">跨网段可由管理员反向隧道集中托管</text>
 
                 <!-- registry -->
-                <rect x="344" y="320" width="316" height="54" rx="8" fill="var(--card)" stroke="var(--border)" stroke-dasharray="6 4"/>
+                <rect x="344" y="320" width="316" height="54" rx="8" fill="var(--card)" stroke="var(--line2)" stroke-dasharray="6 4"/>
                 <text x="360" y="342" font-size="10.5" fill="var(--text-mid)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">registry.json · config.json</text>
                 <text x="360" y="362" font-size="10.5" fill="var(--text-mid)">管理面写 · 业务面读快照（热重载）</text>
                 <line x1="502" y1="306" x2="502" y2="318" stroke="var(--yellow)" stroke-width="1.5" marker-end="url(#arO)"/>
                 <text x="492" y="316" font-size="10" fill="var(--yellow)" text-anchor="end">写</text>
-                <polyline points="660,347 960,347 960,504" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arB)"/>
-                <text x="972" y="384" font-size="10.5" fill="var(--blue)">读快照</text>
-                <text x="972" y="400" font-size="9.5" fill="var(--dim)">（鉴权 / 路由）</text>
+                <polyline points="660,347 960,347 960,504" fill="none" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arB)"/>
+                <text x="972" y="384" font-size="10.5" fill="var(--primary)">读快照</text>
+                <text x="972" y="400" font-size="9.5" fill="var(--muted)">（鉴权 / 路由）</text>
 
                 <!-- business area -->
-                <rect x="344" y="510" width="478" height="280" rx="10" fill="var(--bg)" stroke="var(--border)"/>
-                <rect x="360" y="520" width="138" height="22" rx="11" fill="color-mix(in srgb,var(--blue) 7.8%,transparent)" stroke="color-mix(in srgb,var(--blue) 40%,transparent)"/>
-                <text x="429" y="535" font-size="10.5" fill="var(--blue)" text-anchor="middle">① 顶层 · server</text>
+                <rect x="344" y="510" width="478" height="280" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
+                <rect x="360" y="520" width="138" height="22" rx="11" fill="color-mix(in srgb,var(--primary) 7.8%,transparent)" stroke="color-mix(in srgb,var(--primary) 40%,transparent)"/>
+                <text x="429" y="535" font-size="10.5" fill="var(--primary)" text-anchor="middle">① 顶层 · server</text>
                 <text x="360" y="566" font-size="13.5" font-weight="600" fill="var(--ink)">业务面 · 127.0.0.1:8135</text>
-                <text x="360" y="588" font-size="11" fill="var(--blue)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">POST /api/operation · /api/{mail,wiki,flow}</text>
+                <text x="360" y="588" font-size="11" fill="var(--primary)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">POST /api/operation · /api/{mail,wiki,flow}</text>
                 <text x="360" y="610" font-size="10.5" fill="var(--text-mid)">并发准入 · 每 operation 独立执行 · 协同数据统一沉淀</text>
 
                 <g id="arch-collab-module">
                   <title>内嵌协作工作台：邮件 / 知识库 / 流程卡</title>
-                  <rect x="646" y="526" width="160" height="84" rx="10" fill="var(--card)" stroke="color-mix(in srgb,var(--blue) 36%,transparent)"/>
+                  <rect x="646" y="526" width="160" height="84" rx="10" fill="var(--card)" stroke="color-mix(in srgb,var(--primary) 36%,transparent)"/>
                   <text x="660" y="549" fill="var(--ink)" font-size="11.5" font-weight="650">人机协作工作台</text>
-                  <text x="660" y="570" fill="var(--blue)" font-size="10" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">Mail · Wiki · Flow</text>
-                  <text x="660" y="592" fill="var(--dim)" font-size="9.5">跨角色留痕与审阅闭环</text>
+                  <text x="660" y="570" fill="var(--primary)" font-size="10" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">Mail · Wiki · Flow</text>
+                  <text x="660" y="592" fill="var(--muted)" font-size="9.5">跨角色留痕与审阅闭环</text>
                 </g>
 
                 <!-- packages sub-box -->
-                <rect x="360" y="624" width="446" height="150" rx="10" fill="var(--card)" stroke="var(--border)"/>
+                <rect x="360" y="624" width="446" height="150" rx="10" fill="var(--card)" stroke="var(--line2)"/>
                 <rect x="374" y="634" width="112" height="21" rx="10.5" fill="color-mix(in srgb,var(--green) 7.8%,transparent)" stroke="color-mix(in srgb,var(--green) 40%,transparent)"/>
                 <text x="430" y="649" font-size="10.5" fill="var(--green)" text-anchor="middle">② 上层 · pyapi</text>
                 <text x="496" y="650" font-size="11.5" font-weight="600" fill="var(--ink)">业务包 · 当前 12 包 / 85 操作</text>
-                <g fill="var(--bg)" stroke="var(--border)">
+                <g fill="var(--bg)" stroke="var(--line2)">
                   <rect x="376" y="666" width="54" height="24" rx="6"/><rect x="436" y="666" width="54" height="24" rx="6"/><rect x="496" y="666" width="54" height="24" rx="6"/><rect x="556" y="666" width="54" height="24" rx="6"/><rect x="616" y="666" width="54" height="24" rx="6"/><rect x="676" y="666" width="54" height="24" rx="6"/><rect x="736" y="666" width="54" height="24" rx="6"/>
                   <rect x="376" y="696" width="54" height="24" rx="6"/><rect x="436" y="696" width="54" height="24" rx="6"/><rect x="496" y="696" width="54" height="24" rx="6"/><rect x="556" y="696" width="54" height="24" rx="6"/><rect x="616" y="696" width="54" height="24" rx="6"/>
                 </g>
@@ -573,17 +573,17 @@ html.home-credits-open{overflow:hidden}
                   <text x="403" y="682">basic</text><text x="463" y="682">cellview</text><text x="523" y="682">schematic</text><text x="583" y="682">symbol</text><text x="643" y="682">layout</text><text x="703" y="682">maestro</text><text x="763" y="682">spectre</text>
                   <text x="403" y="712">calibre</text><text x="463" y="712">verilog</text><text x="523" y="712">veriloga</text><text x="583" y="712">gui</text><text x="643" y="712">skillref</text>
                 </g>
-                <text x="703" y="713" font-size="14" fill="var(--dim)" text-anchor="middle">…</text>
-                <text x="376" y="744" font-size="10.5" fill="var(--dim)">覆盖 SKILL、设计、仿真、验证与文件</text>
-                <text x="376" y="764" font-size="10.5" fill="var(--dim)">按业务包扩展，不改变调用方式</text>
+                <text x="703" y="713" font-size="14" fill="var(--muted)" text-anchor="middle">…</text>
+                <text x="376" y="744" font-size="10.5" fill="var(--muted)">覆盖 SKILL、设计、仿真、验证与文件</text>
+                <text x="376" y="764" font-size="10.5" fill="var(--muted)">按业务包扩展，不改变调用方式</text>
 
                 <!-- transport (middle layer) -->
-                <rect x="852" y="510" width="224" height="280" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="852" y="510" width="224" height="280" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <rect x="889" y="520" width="150" height="22" rx="11" fill="color-mix(in srgb,var(--violet) 8%,transparent)" stroke="color-mix(in srgb,var(--violet) 40%,transparent)"/>
                 <text x="964" y="535" font-size="10.5" fill="var(--violet)" text-anchor="middle">③ 中层 · transport</text>
                 <text x="868" y="568" font-size="13" font-weight="600" fill="var(--ink)">路由 / 隔离 / 连接池</text>
                 <text x="868" y="586" font-size="10" fill="var(--green)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">长连接端口 · 8137+</text>
-                <g fill="var(--card)" stroke="var(--border)">
+                <g fill="var(--card)" stroke="var(--line2)">
                   <rect x="868" y="602" width="92" height="22" rx="5"/><rect x="964" y="602" width="92" height="22" rx="5"/>
                   <rect x="868" y="630" width="92" height="22" rx="5"/><rect x="964" y="630" width="92" height="22" rx="5"/>
                   <rect x="868" y="658" width="92" height="22" rx="5"/><rect x="964" y="658" width="92" height="22" rx="5"/>
@@ -593,65 +593,65 @@ html.home-credits-open{overflow:hidden}
                   <text x="914" y="645">local / SSH</text><text x="1010" y="645">VBD 全双工</text>
                   <text x="914" y="673">文件传输</text><text x="1010" y="673">迟到追收</text>
                 </g>
-                <text x="868" y="714" font-size="10.5" fill="var(--dim)">热重启保留在线 daemon 会话</text>
-                <text x="868" y="736" font-size="10.5" fill="var(--dim)">超时先查状态，避免盲目重试</text>
+                <text x="868" y="714" font-size="10.5" fill="var(--muted)">热重启保留在线 daemon 会话</text>
+                <text x="868" y="736" font-size="10.5" fill="var(--muted)">超时先查状态，避免盲目重试</text>
 
                 <line x1="822" y1="650" x2="850" y2="650" stroke="var(--text-mid)" stroke-width="1.5" marker-end="url(#ar)"/>
                 <text x="836" y="641" font-size="9" fill="var(--text-mid)" text-anchor="middle">路由</text>
 
                 <!-- ================= zone C: target machines ================= -->
-                <rect x="1120" y="110" width="684" height="720" rx="14" fill="var(--card)" stroke="var(--border)"/>
+                <rect x="1120" y="110" width="684" height="720" rx="14" fill="var(--card)" stroke="var(--line2)"/>
                 <text x="1136" y="142" font-size="16" font-weight="700" fill="var(--ink)">目标机器 · 六个可独立配置的 role</text>
                 <text x="1136" y="162" font-size="11.5" fill="var(--text-mid)">角色按主机灵活组合；CIW 主动连入，其余 role 经 local / SSH 投送。</text>
 
-                <rect x="1140" y="186" width="644" height="174" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="1140" y="186" width="644" height="174" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="212" font-size="12.5" font-weight="600" fill="var(--yellow)">daemon 主机 · 单 vbgl.il 多 CIW 上线</text>
                 <rect x="1604" y="196" width="164" height="22" rx="11" fill="color-mix(in srgb,var(--green) 9%,transparent)" stroke="color-mix(in srgb,var(--green) 42%,transparent)"/>
                 <text x="1686" y="211" font-size="10.5" fill="var(--green)" text-anchor="middle">主动反向接入</text>
 
-                <rect x="1156" y="232" width="298" height="96" rx="8" fill="var(--card)" stroke="var(--border)"/>
+                <rect x="1156" y="232" width="298" height="96" rx="8" fill="var(--card)" stroke="var(--line2)"/>
                 <text x="1170" y="254" font-size="11" font-weight="600" fill="var(--ink)">CIW #1（alice_1）</text>
                 <text x="1170" y="274" font-size="10.5" fill="var(--green)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">load("vbgl.il")</text>
                 <text x="1170" y="294" font-size="10" fill="var(--text-mid)">自动拉起常驻 daemon · 独立 SKILL 通道</text>
-                <text x="1170" y="313" font-size="9.5" fill="var(--dim)">掉线原址重连 · 弹窗关闭自动自愈</text>
+                <text x="1170" y="313" font-size="9.5" fill="var(--muted)">掉线原址重连 · 弹窗关闭自动自愈</text>
 
-                <rect x="1470" y="232" width="298" height="96" rx="8" fill="var(--card)" stroke="var(--border)" stroke-dasharray="5 4"/>
+                <rect x="1470" y="232" width="298" height="96" rx="8" fill="var(--card)" stroke="var(--line2)" stroke-dasharray="5 4"/>
                 <text x="1484" y="254" font-size="11" font-weight="600" fill="var(--ink)">CIW #2 / #N（alice_2…）</text>
                 <text x="1484" y="274" font-size="10.5" fill="var(--green)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">加载同一份 vbgl.il</text>
                 <text x="1484" y="294" font-size="10" fill="var(--text-mid)">自动顺延编号上线 · 互不覆盖</text>
-                <text x="1484" y="313" font-size="9.5" fill="var(--dim)">无需重新部署或修改配置</text>
+                <text x="1484" y="313" font-size="9.5" fill="var(--muted)">无需重新部署或修改配置</text>
 
                 <text x="1156" y="349" font-size="11" fill="var(--text-mid)">一份文件复用任意多 CIW；各实例在上线区按需绑定独立 token。</text>
 
-                <rect x="1140" y="374" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--border)"/>
-                <text x="1156" y="400" font-size="13" font-weight="600"><tspan fill="var(--blue)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">command</tspan><tspan fill="var(--text-mid)"> —— 通用命令与 Calibre</tspan></text>
-                <rect x="1620" y="382" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--blue) 7.8%,transparent)" stroke="color-mix(in srgb,var(--blue) 40%,transparent)"/>
-                <text x="1694" y="397" font-size="10.5" fill="var(--blue)" text-anchor="middle">命令执行</text>
+                <rect x="1140" y="374" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
+                <text x="1156" y="400" font-size="13" font-weight="600"><tspan fill="var(--primary)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">command</tspan><tspan fill="var(--text-mid)"> —— 通用命令与 Calibre</tspan></text>
+                <rect x="1620" y="382" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--primary) 7.8%,transparent)" stroke="color-mix(in srgb,var(--primary) 40%,transparent)"/>
+                <text x="1694" y="397" font-size="10.5" fill="var(--primary)" text-anchor="middle">命令执行</text>
                 <text x="1156" y="422" font-size="11.5" fill="var(--text-mid)">常驻 shell 串行防串扰，执行远端命令与验证任务</text>
                 <text x="1156" y="442" font-size="11.5" fill="var(--text-mid)">支持超时迟到结果追收 · local / SSH 均可接入</text>
 
-                <rect x="1140" y="465" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="1140" y="465" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="491" font-size="13" font-weight="600"><tspan fill="var(--green)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">file</tspan><tspan fill="var(--text-mid)"> —— Virtuoso 侧文件端点</tspan></text>
                 <rect x="1620" y="473" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--green) 7.8%,transparent)" stroke="color-mix(in srgb,var(--green) 40%,transparent)"/>
                 <text x="1694" y="488" font-size="10.5" fill="var(--green)" text-anchor="middle">文件传输</text>
                 <text x="1156" y="513" font-size="11.5" fill="var(--text-mid)">工作区与 EDA 侧文件清晰分域，校验落盘</text>
                 <text x="1156" y="533" font-size="11.5" fill="var(--text-mid)">导入、导出与产物回传均有明确归属</text>
 
-                <rect x="1140" y="556" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="1140" y="556" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="582" font-size="13" font-weight="600"><tspan fill="var(--teal)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">work</tspan><tspan fill="var(--text-mid)"> —— 用户文件工作区</tspan></text>
                 <rect x="1620" y="564" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--teal) 7.8%,transparent)" stroke="color-mix(in srgb,var(--teal) 40%,transparent)"/>
                 <text x="1694" y="579" font-size="10.5" fill="var(--teal)" text-anchor="middle">用户文件</text>
                 <text x="1156" y="604" font-size="11.5" fill="var(--text-mid)">统一存放用户输入网表、结果 JSON 与导出产物</text>
                 <text x="1156" y="624" font-size="11.5" fill="var(--text-mid)">local / SSH 均可接入</text>
 
-                <rect x="1140" y="647" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="1140" y="647" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="673" font-size="13" font-weight="600"><tspan fill="var(--orange)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">gui</tspan><tspan fill="var(--text-mid)"> —— 窗口与截图</tspan></text>
                 <rect x="1620" y="655" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--orange) 7.8%,transparent)" stroke="color-mix(in srgb,var(--orange) 40%,transparent)"/>
                 <text x="1694" y="670" font-size="10.5" fill="var(--orange)" text-anchor="middle">GUI 操作</text>
                 <text x="1156" y="695" font-size="11.5" fill="var(--text-mid)">窗口截图、按键发送与阻塞弹窗处理</text>
                 <text x="1156" y="715" font-size="11.5" fill="var(--text-mid)">SKILL 之外的图形界面控制通道</text>
 
-                <rect x="1140" y="738" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+                <rect x="1140" y="738" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="764" font-size="13" font-weight="600"><tspan fill="var(--yellow)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">spectre</tspan><tspan fill="var(--text-mid)"> —— 独立 Spectre 仿真</tspan></text>
                 <rect x="1620" y="746" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--yellow) 7.8%,transparent)" stroke="color-mix(in srgb,var(--yellow) 40%,transparent)"/>
                 <text x="1694" y="761" font-size="10.5" fill="var(--yellow)" text-anchor="middle">Spectre 仿真</text>
@@ -670,7 +670,7 @@ html.home-credits-open{overflow:hidden}
                   <line x1="1080" y1="620" x2="1136" y2="779" marker-end="url(#arP)"/>
                 </g>
 
-                <line x1="36" y1="854" x2="66" y2="854" stroke="var(--blue)" stroke-width="2"/>
+                <line x1="36" y1="854" x2="66" y2="854" stroke="var(--primary)" stroke-width="2"/>
                 <text x="74" y="858" font-size="10.5" fill="var(--text-mid)">HTTP 调用链路</text>
                 <line x1="192" y1="854" x2="222" y2="854" stroke="var(--yellow)" stroke-width="2" stroke-dasharray="5 4"/>
                 <text x="230" y="858" font-size="10.5" fill="var(--text-mid)">上线审批（8136）</text>
@@ -757,22 +757,22 @@ html.home-credits-open{overflow:hidden}
             </defs>
             <g font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
               <g class="multi-account-group" aria-label="alice">
-                <rect x="24" y="16" width="236" height="142" rx="12" fill="color-mix(in srgb,var(--card) 35%,transparent)" stroke="var(--border)" stroke-width="1"/>
+                <rect x="24" y="16" width="236" height="142" rx="12" fill="color-mix(in srgb,var(--card) 35%,transparent)" stroke="var(--line2)" stroke-width="1"/>
                 <text x="142" y="39" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="650">alice</text>
               </g>
               <g class="multi-account-group" aria-label="bob">
-                <rect x="24" y="198" width="236" height="142" rx="12" fill="color-mix(in srgb,var(--card) 35%,transparent)" stroke="var(--border)" stroke-width="1"/>
+                <rect x="24" y="198" width="236" height="142" rx="12" fill="color-mix(in srgb,var(--card) 35%,transparent)" stroke="var(--line2)" stroke-width="1"/>
                 <text x="142" y="221" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="650">bob</text>
               </g>
               <line x1="454" y1="74" x2="454" y2="124" stroke="var(--yellow)" stroke-width="1.3" stroke-dasharray="4 4"/>
               <circle cx="454" cy="124" r="2.5" fill="var(--yellow)"/>
               <line x1="626" y1="74" x2="626" y2="124" stroke="var(--yellow)" stroke-width="1.3" stroke-dasharray="4 4"/>
               <circle cx="626" cy="124" r="2.5" fill="var(--yellow)"/>
-              <rect x="376" y="28" width="156" height="46" rx="23" fill="var(--surface-secondary)" stroke="color-mix(in srgb,var(--yellow) 40%,var(--border))"/>
+              <rect x="376" y="28" width="156" height="46" rx="23" fill="var(--surface-secondary)" stroke="color-mix(in srgb,var(--yellow) 40%,var(--line2))"/>
               <circle cx="401" cy="51" r="11.5" fill="color-mix(in srgb,var(--yellow) 13%,transparent)" stroke="color-mix(in srgb,var(--yellow) 45%,transparent)"/>
               <g class="multi-person-icon" stroke="var(--yellow)" stroke-width="1.5" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="401" cy="48" r="2.9"/><path d="M396 56.2a5 3.8 0 0 1 10 0"/></g>
               <text x="422" y="55" fill="var(--ink)" font-size="12.5" font-weight="650">工程师 · alice</text>
-              <rect x="548" y="28" width="156" height="46" rx="23" fill="var(--surface-secondary)" stroke="color-mix(in srgb,var(--yellow) 40%,var(--border))"/>
+              <rect x="548" y="28" width="156" height="46" rx="23" fill="var(--surface-secondary)" stroke="color-mix(in srgb,var(--yellow) 40%,var(--line2))"/>
               <circle cx="573" cy="51" r="11.5" fill="color-mix(in srgb,var(--yellow) 13%,transparent)" stroke="color-mix(in srgb,var(--yellow) 45%,transparent)"/>
               <g class="multi-person-icon" stroke="var(--yellow)" stroke-width="1.5" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="573" cy="48" r="2.9"/><path d="M568 56.2a5 3.8 0 0 1 10 0"/></g>
               <text x="594" y="55" fill="var(--ink)" font-size="12.5" font-weight="650">工程师 · bob</text>
@@ -825,17 +825,17 @@ html.home-credits-open{overflow:hidden}
                 <text x="858" y="311" fill="var(--orange)" font-family="var(--mono)" font-size="12.5" font-weight="650">CIW · verify_1</text>
               </g>
               <g class="multi-core">
-                <rect x="382" y="124" width="316" height="148" rx="16" fill="var(--surface-route)" stroke="color-mix(in srgb,var(--blue) 34%,transparent)"/>
+                <rect x="382" y="124" width="316" height="148" rx="16" fill="var(--surface-route)" stroke="color-mix(in srgb,var(--primary) 34%,transparent)"/>
                 <text x="540" y="160" text-anchor="middle" fill="var(--ink)" font-size="15.5" font-weight="700">virtuoso-bridge-GL</text>
                 <path id="multi-mail-path" class="multi-mail-wave" d="M432 194 C468 184 504 184 540 194 C576 204 612 204 648 194"/>
                 <circle class="multi-mail-packet" r="2"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#multi-mail-path"/></animateMotion></circle>
-                <rect x="398" y="218" width="88" height="38" rx="9" fill="var(--card)" stroke="color-mix(in srgb,var(--blue) 36%,var(--border))"/>
-                <g class="multi-service-icon" stroke="var(--blue)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(410 229) scale(.85)" aria-hidden="true"><rect x="1" y="2" width="16" height="12" rx="2"/><path d="m2 4 7 5 7-5"/></g>
+                <rect x="398" y="218" width="88" height="38" rx="9" fill="var(--card)" stroke="color-mix(in srgb,var(--primary) 36%,var(--line2))"/>
+                <g class="multi-service-icon" stroke="var(--primary)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(410 229) scale(.85)" aria-hidden="true"><rect x="1" y="2" width="16" height="12" rx="2"/><path d="m2 4 7 5 7-5"/></g>
                 <text x="433" y="241" fill="var(--ink)" font-size="11.5" font-weight="600">邮件</text>
-                <rect x="496" y="218" width="88" height="38" rx="9" fill="var(--card)" stroke="color-mix(in srgb,var(--green) 36%,var(--border))"/>
+                <rect x="496" y="218" width="88" height="38" rx="9" fill="var(--card)" stroke="color-mix(in srgb,var(--green) 36%,var(--line2))"/>
                 <g class="multi-service-icon" stroke="var(--green)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(507 229) scale(.85)" aria-hidden="true"><path d="M2 3h5a2 2 0 0 1 2 2v10a2 2 0 0 0-2-2H2zM16 3h-5a2 2 0 0 0-2 2v10a2 2 0 0 1 2-2h5z"/></g>
                 <text x="530" y="241" fill="var(--ink)" font-size="11.5" font-weight="600">知识库</text>
-                <rect x="594" y="218" width="88" height="38" rx="9" fill="var(--card)" stroke="color-mix(in srgb,var(--violet) 36%,var(--border))"/>
+                <rect x="594" y="218" width="88" height="38" rx="9" fill="var(--card)" stroke="color-mix(in srgb,var(--violet) 36%,var(--line2))"/>
                 <g class="multi-service-icon" stroke="var(--violet)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(605 229) scale(.85)" aria-hidden="true"><rect x="1.5" y="2" width="6" height="5" rx="1"/><rect x="10.5" y="10" width="6" height="5" rx="1"/><path d="M4.5 7v5.5h6"/></g>
                 <text x="628" y="241" fill="var(--ink)" font-size="11.5" font-weight="600">流程卡</text>
               </g>
@@ -1165,7 +1165,7 @@ Content-Type: application/json
           <p class="egg-quote">“要像一开始就是这样设计的，不留任何兼容，严禁补丁式实现。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#00</span><span class="egg-role">运维</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1183,7 +1183,7 @@ Content-Type: application/json
           <p class="egg-quote">“这个思路很对，容我整理两套干净方案——定下来我就升版 spec，批复直接写卡里。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#02</span><span class="egg-role">主设计</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1192,7 +1192,7 @@ Content-Type: application/json
           <p class="egg-quote">“你这个需求和 spec 相悖，按规定我应当拒绝，改了 spec 再来吧。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#03</span><span class="egg-role">上层设计一号</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1201,7 +1201,7 @@ Content-Type: application/json
           <p class="egg-quote">“Maestro 又卡锁了？先看是不是 GUI 和后台会话撞在一起了。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#04</span><span class="egg-role">上层设计二号</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1210,7 +1210,7 @@ Content-Type: application/json
           <p class="egg-quote">“先 read 再 write，写完再 read 一遍——别问，问就是被 CIW 弹窗坑过。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#05</span><span class="egg-role">上层设计三号</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1219,7 +1219,7 @@ Content-Type: application/json
           <p class="egg-quote">“PDK 在哪个路径？给的版图和 PDK 对不上，<code>cds.lib</code> 要改。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#06</span><span class="egg-role">上层设计四号</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1228,7 +1228,7 @@ Content-Type: application/json
           <p class="egg-quote">“文档查询怎么搜不出来呢？还是有 bug。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#07</span><span class="egg-role">主测试</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1237,7 +1237,7 @@ Content-Type: application/json
           <p class="egg-quote">“emmm 本轮红三个，前俩看起来是 TB 并发问题，最后这个明显是业务 bug。报卡！报卡！”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#08</span><span class="egg-role">测试二号</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1255,7 +1255,7 @@ Content-Type: application/json
           <p class="egg-quote">“又说我没有美感没有交互逻辑，容我想想。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#10</span><span class="egg-role">主文档设计</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1264,7 +1264,7 @@ Content-Type: application/json
           <p class="egg-quote">“设计又改动端点和功能了？好的我马上同步。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#11</span><span class="egg-role">技术支持</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1273,7 +1273,7 @@ Content-Type: application/json
           <p class="egg-quote">“你这个问题业内常见的解决方案有三个，调研报告写好了。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#12</span><span class="egg-role">SPEC 评审</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1282,7 +1282,7 @@ Content-Type: application/json
           <p class="egg-quote">“这俩章节口径打架了，已记报告退回。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#13</span><span class="egg-role">上线专员</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1291,7 +1291,7 @@ Content-Type: application/json
           <p class="egg-quote">“你们搞完了没？搞完了写公告上线了。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#14</span><span class="egg-role">销卡侧</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>
@@ -1300,7 +1300,7 @@ Content-Type: application/json
           <p class="egg-quote">“验收不过，证据不充分，测试需要补齐证据。”</p>
         </article>
 
-        <article class="egg-member" style="--accent:var(--blue)">
+        <article class="egg-member" style="--accent:var(--primary)">
           <div class="egg-member-top">
             <div class="egg-role-wrap"><span class="egg-num">#15</span><span class="egg-role">工具管理</span></div>
             <span class="egg-model">DSH · Deepseek V4.1f</span>

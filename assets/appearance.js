@@ -16,12 +16,14 @@
   ]);
   const PALETTE_IDS = new Set(PALETTES.map(palette => palette.id));
   const MODES = Object.freeze(['light', 'dark']);
-  const SEED_FIELDS = Object.freeze(['bg', 'card', 'ink', 'primary']);
+  const SEED_FIELDS = Object.freeze(['bg', 'card', 'ink', 'primary', 'secondary', 'button']);
   const SEED_LABELS = Object.freeze({
     bg: '页面底色',
     card: '卡片面',
     ink: '主文字',
     primary: '主强调色',
+    secondary: '副强调色',
+    button: '主按钮底色',
   });
   const DEFAULT_APPEARANCE = Object.freeze({
     theme: 'light',
@@ -73,8 +75,8 @@
     return (lighter + 0.05) / (darker + 0.05);
   }
 
-  function buttonColors(primary) {
-    const luminance = relativeLuminance(primary);
+  function buttonColors(button) {
+    const luminance = relativeLuminance(button);
     const whiteContrast = 1.05 / (luminance + 0.05);
     const blackContrast = (luminance + 0.05) / 0.05;
     return whiteContrast >= blackContrast
@@ -84,6 +86,7 @@
 
   function normalizeSeedSet(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    if (Object.keys(raw).length !== SEED_FIELDS.length) return null;
     const seeds = {};
     for (const field of SEED_FIELDS) {
       const value = normalizeHex(raw[field]);
@@ -114,7 +117,7 @@
       const label = modeLabel(mode);
       const seeds = custom[mode];
       if (!seeds || typeof seeds !== 'object' || Array.isArray(seeds)) {
-        errors.push(`${label}模式缺少 4 个种子色。`);
+        errors.push(`${label}模式缺少 6 个基础色。`);
         continue;
       }
       let complete = true;
@@ -227,23 +230,19 @@
     root.dataset.theme = state.theme;
     root.dataset.palette = state.palette;
 
-    const custom = state.palette === 'custom' ? state.custom : null;
-    for (const mode of MODES) {
-      for (const field of SEED_FIELDS) {
-        const property = '--custom-' + mode + '-' + field;
-        if (custom) root.style.setProperty(property, custom[mode][field]);
-        else root.style.removeProperty(property);
-      }
-      const inkProperty = '--custom-' + mode + '-btn-ink';
-      const shiftProperty = '--custom-' + mode + '-btn-shift';
-      if (custom) {
-        const colors = buttonColors(custom[mode].primary);
-        root.style.setProperty(inkProperty, colors.ink);
-        root.style.setProperty(shiftProperty, colors.shift);
-      } else {
-        root.style.removeProperty(inkProperty);
-        root.style.removeProperty(shiftProperty);
-      }
+    const seeds = state.palette === 'custom' ? state.custom : readPresetSeeds(state.palette);
+    const current = seeds ? seeds[state.theme] : null;
+    for (const field of SEED_FIELDS) {
+      if (current) root.style.setProperty('--seed-' + field, current[field]);
+      else root.style.removeProperty('--seed-' + field);
+    }
+    if (current) {
+      const colors = buttonColors(current.button);
+      root.style.setProperty('--seed-button-ink', colors.ink);
+      root.style.setProperty('--seed-button-shift', colors.shift);
+    } else {
+      root.style.removeProperty('--seed-button-ink');
+      root.style.removeProperty('--seed-button-shift');
     }
 
     root.style.setProperty('--modal-backdrop-alpha', state.maskOpacity + '%');
@@ -562,7 +561,7 @@
     body.append(make(
       'p',
       'appearance-editor-intro',
-      '亮/暗模式各用 4 个种子色；表面、文字、边框、光晕与主按钮状态由 theme.css 统一派生。',
+      '亮/暗模式各用 6 个基础色；表面、文字、边框、光晕与主按钮状态由 theme.css 统一派生。',
     ));
 
     const copySection = make('section', 'appearance-editor-section');
@@ -572,7 +571,7 @@
       const button = make('button', 'appearance-copy-preset', palette.name);
       button.type = 'button';
       button.dataset.appearanceCopyPreset = palette.id;
-      button.title = '复制' + palette.name + '的亮/暗 8 个种子色';
+      button.title = '复制' + palette.name + '的亮/暗 12 个基础色';
       button.addEventListener('click', () => {
         const seeds = readPresetSeeds(palette.id);
         if (!seeds) return;
@@ -734,7 +733,9 @@
         preview.style.setProperty('--preview-card', seeds.card);
         preview.style.setProperty('--preview-ink', seeds.ink);
         preview.style.setProperty('--preview-primary', seeds.primary);
-        const colors = buttonColors(seeds.primary);
+        preview.style.setProperty('--preview-secondary', seeds.secondary);
+        preview.style.setProperty('--preview-button', seeds.button);
+        const colors = buttonColors(seeds.button);
         preview.style.setProperty('--preview-btn-ink', colors.ink);
         preview.style.setProperty('--preview-btn-shift', colors.shift);
       }
