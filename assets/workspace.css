@@ -155,7 +155,7 @@ html[data-theme="dark"] .personal-page-bar {
 
 @media screen {
   /* Keep short and scrollable sections on the same lines with Windows scrollbars. */
-  html:has(#adminWorkspace, #accountWorkspace, .guide-shell) {
+  html.rv-stable-gutter {
     scrollbar-gutter: stable;
     min-width: 0;
   }
@@ -675,19 +675,19 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 }
 
 /* Keep the home header on one line as the account control changes width. */
-.topbar:has(#homeAcctWrap) .nav a { white-space: nowrap; }
-.topbar:has(#homeAcctWrap) .brand { min-width: 0; }
-.topbar:has(#homeAcctWrap) .brand img { flex: none; }
-.topbar:has(#homeAcctWrap) .brand > span,
+.topbar.home-topbar .nav a { white-space: nowrap; }
+.topbar.home-topbar .brand { min-width: 0; }
+.topbar.home-topbar .brand img { flex: none; }
+.topbar.home-topbar .brand > span,
 #homeAcctBtn > span:not(.home-acct-av) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #homeAcctBtn > span:not(.home-acct-av) { max-width: min(10ch, 18vw); }
 #homeAcctMenu .home-acct-head strong { overflow-wrap: anywhere; }
 @media (min-width: 981px) and (max-width: 1140px) {
-  .topbar:has(#homeAcctWrap) .inner { gap: 16px; }
-  .topbar:has(#homeAcctWrap) .nav { gap: 12px; }
+  .topbar.home-topbar .inner { gap: 16px; }
+  .topbar.home-topbar .nav { gap: 12px; }
 }
 @media (max-width: 980px) {
-  .topbar:has(#homeAcctWrap) .inner { gap: 8px; }
+  .topbar.home-topbar .inner { gap: 8px; }
 }
 
 /* Account preferences and the sensitive actions at the end of the form. */
@@ -717,8 +717,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   min-width: 0;
 }
 .rv-snapshot-empty { margin:0; padding:14px 16px; color:var(--muted); font-size:12px; }
-.rv-config-preview:has(> #acctChanges[hidden]) #acctSaveCount,
-.rv-config-preview:has(> #acctChanges:not([hidden])) .rv-snapshot-empty { display:none; }
 .rv-config-preview #acctChanges { margin:0; padding:0; border:0; border-radius:0; background:var(--card); }
 .rv-config-preview .personal-change-list {
   margin:0;
@@ -815,7 +813,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 }
 .ciw-summary { color: var(--muted); font: 12px/1.45 var(--font-ui); }
 .token-hint { font-size: 12px; }
-.rv-account-settings .status-dot:has(.token-hint) { max-width: min(28ch, 36vw); min-width: 0; }
+.rv-account-settings .status-dot { max-width: min(28ch, 36vw); min-width: 0; }
 .rv-session-history {
   justify-self: start; padding: 0; border: 0; background: transparent; cursor: pointer;
   color: var(--primary2); font: 12px/1.45 var(--font-ui);
@@ -834,7 +832,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   background: color-mix(in srgb, var(--primary-bg) 52%, var(--card));
   box-shadow: inset 3px 0 var(--primary);
 }
-.rv-instance-list .instance-entry:last-child .instance-line.is-unbound:has(+ [hidden]) { border-radius: 0 0 11px 11px; }
 .rv-instance-list .instance-line > .row-identity { grid-area: name; }
 .rv-instance-list .instance-line > :is(.instance-ciw,.rv-session-history) { grid-area: title; }
 .rv-instance-list .instance-line > .instance-token { grid-area: token; min-width: 0; display: grid; align-items:center; justify-items:start; min-height:32px; }
@@ -880,7 +877,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   }
   .rv-instance-list .instance-toggle { justify-self: end; padding-block: 2px; }
   .rv-instance-list .instance-line > .instance-token { justify-items:end; }
-  .instance-token .row-secondary:not(:has(.token-hint))::before { content: "Token "; }
 }
 @container instance-list (max-width: 490px) {
   .rv-instance-list .instance-line {
@@ -995,8 +991,8 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   #page-personal .instance-line { cursor:pointer; column-gap:12px; }
   #page-personal .instance-line > .row-more,
   #page-personal .instance-columns > span:last-child,
-  #page-personal .instance-line > .instance-token:not(:has([data-bind-tok])) { display:none; }
-  #page-personal .instance-offline .instance-line:has(.instance-token [data-bind-tok]) {
+  #page-personal .instance-line > .instance-token:not(.has-bind-token) { display:none; }
+  #page-personal .instance-offline .instance-line.has-bind-token {
     grid-template-columns:minmax(124px,1fr) auto auto 90px;
     grid-template-areas:"name title token state";
   }
@@ -1007,7 +1003,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
       grid-template-columns:minmax(0,1fr) 90px;
       grid-template-areas:"name state" "title title";
     }
-    #page-personal .instance-offline .instance-line:has(.instance-token [data-bind-tok]) {
+    #page-personal .instance-offline .instance-line.has-bind-token {
       grid-template-areas:"name state" "title token";
     }
   }
@@ -1017,7 +1013,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
     background:color-mix(in srgb,var(--primary-bg) 52%,var(--card));
     box-shadow:inset 3px 0 var(--primary);
   }
-  #page-personal .instance-entry:last-child .instance-line:has(+ [hidden]) { border-radius:0 0 11px 11px; }
 }
 
 #admBody .review-stack,.review-stack{display:grid;gap:14px;min-width:0}
