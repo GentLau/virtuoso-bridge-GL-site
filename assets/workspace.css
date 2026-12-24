@@ -828,6 +828,10 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   grid-template-columns: minmax(125px,1fr) minmax(0,1.8fr) minmax(88px,.62fr) minmax(112px,.78fr) 32px;
   grid-template-areas: "name title state token more";
 }
+.rv-instance-list:not(.has-row-menu) :is(.instance-columns, .instance-line) {
+  grid-template-columns: minmax(125px,1fr) minmax(0,1.8fr) minmax(88px,.62fr) minmax(112px,.78fr);
+  grid-template-areas: "name title state token";
+}
 .rv-instance-list .instance-line.is-unbound {
   background: color-mix(in srgb, var(--primary-bg) 52%, var(--card));
   box-shadow: inset 3px 0 var(--primary);
@@ -841,7 +845,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 .rv-instance-list .instance-toggle::after { content:'›'; }
 .rv-instance-list .instance-toggle[aria-expanded=true]::after { transform:rotate(90deg); }
 .rv-instance-list .instance-line > .row-more { grid-area: more; }
-.instance-danger-row { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; padding:0 12px 10px; }
 .instance-ciw.ciw-summary {
   display:flex; align-items:center; padding:0; min-height:32px; border:0; background:transparent;
   color:var(--ink); font:400 12px/1.5 var(--font-mono); text-align:left; cursor:pointer;
@@ -877,6 +880,10 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   }
   .rv-instance-list .instance-toggle { justify-self: end; padding-block: 2px; }
   .rv-instance-list .instance-line > .instance-token { justify-items:end; }
+  .rv-instance-list:not(.has-row-menu) .instance-line {
+    grid-template-columns: minmax(110px,1fr) minmax(0,1.5fr) 112px;
+    grid-template-areas: "name title state" "name title token";
+  }
 }
 @container instance-list (max-width: 490px) {
   .rv-instance-list .instance-line {
@@ -885,6 +892,10 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   }
   .rv-instance-list .instance-ciw { min-height:24px; }
   .rv-instance-list .instance-offline .instance-line { grid-template-areas:"name state more" "title token more"; }
+  .rv-instance-list:not(.has-row-menu) .instance-line {
+    grid-template-columns:minmax(0,1fr) minmax(92px,112px);
+    grid-template-areas:"name state" "name token" "title title";
+  }
 }
 
 .rv-instance-list .instance-detail {
@@ -964,6 +975,10 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
     grid-template-areas:"name name more" "title title title" "state token token";
   }
   .rv-instance-list .instance-toggle { justify-self: start; }
+  .rv-instance-list:not(.has-row-menu) .instance-line {
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"name name" "title title" "state token";
+  }
 }
 
 /* A pending online instance uses the status slot for its binding action. */
@@ -989,7 +1004,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
     justify-content:space-between;
   }
   #page-personal .instance-line { cursor:pointer; column-gap:12px; }
-  #page-personal .instance-line > .row-more,
   #page-personal .instance-columns > span:last-child,
   #page-personal .instance-line > .instance-token:not(.has-bind-token) { display:none; }
   #page-personal .instance-offline .instance-line.has-bind-token {
