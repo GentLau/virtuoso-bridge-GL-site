@@ -212,6 +212,9 @@ html[data-theme="dark"] .personal-page-bar {
 
 }
 /* Classic desktop three-column pages: the center scrolls the document, both rails stick and scroll independently. */
+@media screen and (max-width: 1023px) {
+  #adminWorkspace, #accountWorkspace { grid-template-columns: var(--rv-workspace-columns); }
+}
 @media screen and (min-width: 1024px) {
   #adminWorkspace, #accountWorkspace {
     grid-template-columns: var(--rv-column-tracks, [nav]222px [main]908px [actions]230px);
@@ -471,6 +474,7 @@ html[data-theme="dark"] .topbar-icon-link { background: var(--surface-hover); }
   color: var(--ink);
   font: 700 11px/1.2 var(--font-mono);
 }
+.appearance-column-range { display: grid; gap: 3px; }
 .appearance-panel input[type="range"] {
   width: 100%;
   margin: 0;
