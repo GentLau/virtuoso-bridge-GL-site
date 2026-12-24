@@ -258,6 +258,7 @@ html[data-theme="dark"] .personal-page-bar {
   border-top: 1px solid var(--line);
   background: var(--subtle);
 }
+.modal-form { display: contents; }
 .modal-backdrop[hidden] { display: none; }
 
 /* Shared appearance picker for control panels and the documentation header. */

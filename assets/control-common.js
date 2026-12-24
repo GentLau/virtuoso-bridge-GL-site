@@ -549,11 +549,33 @@
   }
 
   function openModal(html, opts) {
+    const options = Object.assign({}, opts || {});
+    const formSpec = html && typeof html === 'object' ? html : null;
+    let opener = null;
+    if (formSpec) {
+      const submittable = typeof formSpec.onSave === 'function';
+      const tag = submittable ? 'form' : 'div';
+      const title = formSpec.title == null ? '' : String(formSpec.title);
+      if (!options.label && title) options.label = title;
+      opener = document.activeElement && typeof document.activeElement.focus === 'function'
+        ? document.activeElement : null;
+      const previousClose = options.onClose;
+      options.onClose = () => {
+        if (opener?.isConnected) opener.focus({ preventScroll: true });
+        previousClose?.();
+      };
+      const eyebrow = formSpec.en ? '<p class="eyebrow" lang="en">' + escapeHtml(formSpec.en) + '</p>' : '';
+      const saveButton = submittable
+        ? '<button type="submit" class="btn btn-sm btn-' + (formSpec.danger ? 'danger' : 'primary') + '">' + escapeHtml(formSpec.save || '保存') + '</button>'
+        : '';
+      html = '<' + tag + ' class="modal-form"><header class="modal-head"><div>' + eyebrow + '<h3>' + escapeHtml(title) + '</h3></div></header>' +
+        '<div class="modal-body">' + (formSpec.body || '') + (submittable ? '<p class="notice is-warn" role="alert" data-form-error hidden></p>' : '') + '</div>' +
+        '<footer class="modal-foot"><button type="button" class="btn btn-sm btn-secondary" data-modal-cancel>' + (submittable ? '取消' : '关闭') + '</button>' + saveButton + '</footer></' + tag + '>';
+    }
     // A new modal replaces any open confirmation; settle it as cancelled so no caller hangs.
     settlePendingConfirm(false, false);
     const root = ensureModalRoot();
     const card = byId('vbglModalCard');
-    const options = opts || {};
     if (!root.hidden) finishOpenModal();
     card.className = 'modal-card' + (options.wide ? ' is-wide' : '') + (options.className ? ' ' + options.className : '');
     if (options.label) card.setAttribute('aria-label', String(options.label));
@@ -564,6 +586,37 @@
     modalOnClose = typeof options.onClose === 'function' ? options.onClose : null;
     card.innerHTML = html;
     root.hidden = false;
+    if (formSpec) {
+      const form = card.querySelector('form');
+      const cancel = card.querySelector('[data-modal-cancel]');
+      if (form) {
+        let busy = false;
+        const submit = form.querySelector('[type=submit]');
+        const alert = form.querySelector('[data-form-error]');
+        modalRequestClose = () => {
+          if (!busy) (options.onRequestClose || closeModal)();
+        };
+        form.onsubmit = async event => {
+          event.preventDefault();
+          if (busy) return;
+          busy = true;
+          cancel.disabled = submit.disabled = true;
+          alert.hidden = true;
+          try {
+            if (await formSpec.onSave(new FormData(form), form, card) !== false && form.isConnected) closeModal();
+          } catch (error) {
+            alert.textContent = String(error && error.message || error || '请求失败');
+            alert.hidden = false;
+          } finally {
+            busy = false;
+            cancel.disabled = submit.disabled = false;
+          }
+        };
+      }
+      cancel.addEventListener('click', () => requestModalClose());
+      const target = formSpec.danger ? cancel : (form?.querySelector('input:not([type="hidden"]),select,textarea,button') || cancel);
+      target.focus({ preventScroll: true });
+    }
     return card;
   }
 
