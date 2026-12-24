@@ -220,6 +220,19 @@ html[data-theme="dark"] .personal-page-bar {
   #adminWorkspace .admin-section-nav button, #accountWorkspace .personal-page-nav button { min-height: 38px; padding: 5px 8px; }
 
 }
+/* Classic desktop three-column pages: the center scrolls the document, both rails stick and scroll independently. */
+@media screen and (min-width: 1024px) {
+  #adminWorkspace > :is(.admin-rail, .rv-context),
+  #accountWorkspace > :is(.personal-left-rail, .rv-config-preview, .section-actions, .key-install-panel, .check-actions, .instance-rail),
+  #collabDesk > :is(.collab-nav, .collab-rail) {
+    position: sticky;
+    top: 77px;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
 @media screen and (min-width: 761px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
     margin-inline: calc(var(--rv-page-inset) * -1);
@@ -774,7 +787,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 .rv-config-preview .diff-card-old::before { content:"快照"; color:var(--muted); }
 .rv-config-preview .diff-card-new::before { content:"修改后"; color:var(--muted); }
 .rv-config-preview .panel-actions { display:grid; gap:6px; padding:10px 14px 12px; border-bottom:1px solid var(--line); }
-@media (min-width:761px) {
+@media (min-width:761px) and (max-width:1023px) {
   #accountWorkspace > :is(.rv-config-preview,.section-actions,.key-install-panel,.check-actions,.instance-rail) { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
 }
 @media (max-width:760px) {

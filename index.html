@@ -118,8 +118,8 @@ h1{margin:0 auto;max-width:860px;font-size:clamp(1.85rem,4.4vw,2.95rem);font-wei
 .multi-svg{display:block;width:100%;min-width:880px;height:auto}
 .multi-lane{transition:opacity .2s}
 .multi-lane:focus{outline:none}
-.multi-svg:has(.multi-lane:hover) .multi-lane:not(:hover),
-.multi-svg:has(.multi-lane:focus-visible) .multi-lane:not(:focus-visible){opacity:.26}
+.multi-svg.has-lane-hover .multi-lane:not(:hover),
+.multi-svg.has-lane-focus .multi-lane:not(:focus-visible){opacity:.26}
 .multi-card{fill:var(--surface-secondary);stroke:var(--line2);stroke-width:1;transition:stroke .2s,fill .2s}
 .multi-lane:hover .multi-card,.multi-lane:focus-visible .multi-card{stroke:var(--lane);fill:var(--surface-route)}
 .multi-hit{fill:none;stroke:transparent;stroke-width:22;pointer-events:stroke}
@@ -245,10 +245,10 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:.9rem}
 .mode-switch label:hover{color:var(--ink)}
 .mode-switch-inline{margin-left:auto;padding:3px;box-shadow:none}
 .mode-switch-inline label{min-width:72px;padding:5px 10px;font-size:.71rem}
-.mode-shell:has(#example-mode-agent:checked) .mode-switch label[for="example-mode-agent"],
-.mode-shell:has(#example-mode-command:checked) .mode-switch label[for="example-mode-command"]{background:color-mix(in srgb,var(--primary) 11%,transparent);color:var(--blue-2)}
-.mode-shell:has(#example-mode-agent:focus-visible) label[for="example-mode-agent"],
-.mode-shell:has(#example-mode-command:focus-visible) label[for="example-mode-command"]{outline:2px solid var(--primary);outline-offset:2px}
+#example-mode-agent:checked~.example-stage .mode-switch label[for="example-mode-agent"],
+#example-mode-command:checked~.example-stage .mode-switch label[for="example-mode-command"]{background:color-mix(in srgb,var(--primary) 11%,transparent);color:var(--blue-2)}
+#example-mode-agent:focus-visible~.example-stage .mode-switch label[for="example-mode-agent"],
+#example-mode-command:focus-visible~.example-stage .mode-switch label[for="example-mode-command"]{outline:2px solid var(--primary);outline-offset:2px}
 .mode-pane{display:none}
 #example-mode-agent:checked~.example-stage .mode-agent-pane,
 #example-mode-command:checked~.example-stage .mode-command-pane{display:block}
@@ -289,10 +289,10 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:.9rem}
 #example-tab-maestro:checked~.example-tabs label[for="example-tab-maestro"],
 #example-tab-calibre:checked~.example-tabs label[for="example-tab-calibre"],
 #example-tab-flow:checked~.example-tabs label[for="example-tab-flow"]{color:var(--blue-2);border-color:color-mix(in srgb,var(--primary) 22%,transparent);background:color-mix(in srgb,var(--primary) 7%,transparent)}
-.example-switcher:has(#example-tab-basic:focus-visible) label[for="example-tab-basic"],
-.example-switcher:has(#example-tab-maestro:focus-visible) label[for="example-tab-maestro"],
-.example-switcher:has(#example-tab-calibre:focus-visible) label[for="example-tab-calibre"],
-.example-switcher:has(#example-tab-flow:focus-visible) label[for="example-tab-flow"]{outline:2px solid var(--primary);outline-offset:2px}
+#example-tab-basic:focus-visible~.example-tabs label[for="example-tab-basic"],
+#example-tab-maestro:focus-visible~.example-tabs label[for="example-tab-maestro"],
+#example-tab-calibre:focus-visible~.example-tabs label[for="example-tab-calibre"],
+#example-tab-flow:focus-visible~.example-tabs label[for="example-tab-flow"]{outline:2px solid var(--primary);outline-offset:2px}
 .example-body .example-panel{display:none}
 #example-tab-basic:checked~.example-body #example-basic,
 #example-tab-maestro:checked~.example-body #example-maestro,
@@ -405,7 +405,7 @@ html.home-credits-open{overflow:hidden}
 
 @media(max-width:480px){.egg-backdrop{padding:12px}.egg-card{max-height:calc(100dvh - 24px)}.egg-head h2{font-size:1.15rem}.egg-head,.egg-body,.egg-foot{padding-inline:14px}}
 </style>
-<link rel="stylesheet" href="assets/workspace.css?v=20261224f">
+<link rel="stylesheet" href="assets/workspace.css?v=20261224g">
 </head>
 <body>
 
@@ -1456,6 +1456,22 @@ Content-Type: application/json
       navigator.clipboard.writeText(el.innerText).then(function(){
         var old=btn.textContent;btn.textContent="已复制";setTimeout(function(){btn.textContent=old;},1500);
       }).catch(function(){});
+    });
+  });
+})();
+</script>
+<script>
+(() => {
+  document.querySelectorAll('.multi-svg').forEach(svg => {
+    svg.querySelectorAll('.multi-lane').forEach(lane => {
+      lane.addEventListener('mouseenter', () => svg.classList.add('has-lane-hover'));
+      lane.addEventListener('mouseleave', event => {
+        if (!event.relatedTarget?.closest?.('.multi-lane')) svg.classList.remove('has-lane-hover');
+      });
+      lane.addEventListener('focus', () => {
+        svg.classList.toggle('has-lane-focus', lane.matches(':focus-visible'));
+      });
+      lane.addEventListener('blur', () => svg.classList.remove('has-lane-focus'));
     });
   });
 })();
