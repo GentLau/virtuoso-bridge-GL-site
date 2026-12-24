@@ -100,44 +100,211 @@
      - Never shown on /admin (operator console is completely separate).
      ------------------------------------------------------------------------ */
   const SESSION_KEY = 'vbgl.control.session';
+  const ADMIN_SESSION_KEY = 'vbgl.control.adminSession';
+  const USER_SESSION_SYNC_EVENT = 'vbgl:user-session-sync';
+  const ADMIN_SESSION_SYNC_EVENT = 'vbgl:admin-session-sync';
+  const USER_AUTH_CHANNEL = 'vbgl.control.auth';
+  const ADMIN_AUTH_CHANNEL = 'vbgl.control.auth.admin';
   const accountMenuState = {
     loggedIn: false,
     user: '',
     onLogout: null,
   };
+  let userAuthChannel = null;
+  let adminAuthChannel = null;
+
+  function normalizeUserSession(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    if (typeof raw.user !== 'string' || !raw.user
+      || typeof raw.authHeader !== 'string' || !raw.authHeader) return null;
+    return {
+      user: raw.user,
+      authHeader: raw.authHeader,
+      authMode: typeof raw.authMode === 'string' && raw.authMode ? raw.authMode : 'basic',
+    };
+  }
+
+  function writeUserSession(session) {
+    try {
+      window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    } catch (_) {}
+  }
 
   function loadUserSession() {
     try {
       const raw = window.sessionStorage.getItem(SESSION_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.authHeader && parsed.user) return parsed;
+      return raw ? normalizeUserSession(JSON.parse(raw)) : null;
     } catch (_) {}
     return null;
   }
 
-  function saveUserSession(sess) {
+  function saveUserSession(sess, syncKind) {
     if (!sess || !sess.authHeader || !sess.user) return;
     const payload = {
       user: String(sess.user),
       authHeader: String(sess.authHeader),
       authMode: String(sess.authMode || 'basic'),
     };
-    try {
-      window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
-    } catch (_) {}
+    const previous = loadUserSession();
+    writeUserSession(payload);
     setAccountMenuState({
       loggedIn: true,
       user: payload.user,
       onLogout: accountMenuState.onLogout,
     });
+    if (previous && previous.user === payload.user
+      && previous.authHeader === payload.authHeader
+      && previous.authMode === payload.authMode) return;
+    postUserAuth({
+      type: syncKind === 'credentials' ? 'credentials' : 'login',
+      session: payload,
+    });
   }
 
   function clearUserSession() {
+    const previous = loadUserSession();
     try {
       window.sessionStorage.removeItem(SESSION_KEY);
     } catch (_) {}
     setAccountMenuState({ loggedIn: false, user: '', onLogout: null });
+    if (previous) postUserAuth({ type: 'logout', user: previous.user });
+  }
+
+  function loadAdminSession() {
+    try {
+      const raw = window.sessionStorage.getItem(ADMIN_SESSION_KEY);
+      if (!raw) return '';
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed.token === 'string' ? parsed.token : '';
+    } catch (_) {}
+    return '';
+  }
+
+  function writeAdminSession(token) {
+    try {
+      window.sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ token }));
+    } catch (_) {}
+  }
+
+  function saveAdminSession(token) {
+    const value = typeof token === 'string' ? token.trim() : '';
+    if (!value) return;
+    const previous = loadAdminSession();
+    writeAdminSession(value);
+    if (previous === value) return;
+    postAdminAuth({ type: 'login', token: value });
+  }
+
+  function clearAdminSession() {
+    const previous = loadAdminSession();
+    try {
+      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch (_) {}
+    if (previous) postAdminAuth({ type: 'logout' });
+  }
+
+  function postUserAuth(message) {
+    if (!userAuthChannel) return;
+    try { userAuthChannel.postMessage(message); } catch (_) {}
+  }
+
+  function postAdminAuth(message) {
+    if (!adminAuthChannel) return;
+    try { adminAuthChannel.postMessage(message); } catch (_) {}
+  }
+
+  function handleUserAuthMessage(message) {
+    if (!message || typeof message !== 'object') return;
+    if (message.type === 'hello') {
+      const session = loadUserSession();
+      if (session) postUserAuth({ type: 'session', session });
+      return;
+    }
+    if (message.type === 'login' || message.type === 'session') {
+      if (loadUserSession()) return;
+      const session = normalizeUserSession(message.session);
+      if (!session) return;
+      writeUserSession(session);
+      setAccountMenuState({
+        loggedIn: true,
+        user: session.user,
+        onLogout: accountMenuState.onLogout,
+      });
+      window.dispatchEvent(new CustomEvent(USER_SESSION_SYNC_EVENT, {
+        detail: { action: 'login', session },
+      }));
+      return;
+    }
+    if (message.type === 'credentials') {
+      const current = loadUserSession();
+      const next = normalizeUserSession(message.session);
+      if (!current || !next || current.user !== next.user
+        || current.authMode !== 'basic' || next.authMode !== 'basic'
+        || current.authHeader === next.authHeader) return;
+      const updated = { ...current, authHeader: next.authHeader };
+      writeUserSession(updated);
+      window.dispatchEvent(new CustomEvent(USER_SESSION_SYNC_EVENT, {
+        detail: { action: 'credentials', session: updated },
+      }));
+      return;
+    }
+    if (message.type === 'logout') {
+      const current = loadUserSession();
+      if (!current || current.user !== message.user) return;
+      try { window.sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      setAccountMenuState({ loggedIn: false, user: '', onLogout: null });
+      window.dispatchEvent(new CustomEvent(USER_SESSION_SYNC_EVENT, {
+        detail: { action: 'logout', session: current },
+      }));
+    }
+  }
+
+  function handleAdminAuthMessage(message) {
+    if (!message || typeof message !== 'object') return;
+    if (message.type === 'hello') {
+      const token = loadAdminSession();
+      if (token) postAdminAuth({ type: 'session', token });
+      return;
+    }
+    if (message.type === 'login' || message.type === 'session') {
+      if (loadAdminSession()) return;
+      if (typeof message.token !== 'string' || !message.token) return;
+      writeAdminSession(message.token);
+      window.dispatchEvent(new CustomEvent(ADMIN_SESSION_SYNC_EVENT, {
+        detail: { action: 'login' },
+      }));
+      return;
+    }
+    if (message.type === 'logout') {
+      if (!loadAdminSession()) return;
+      try { window.sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+      window.dispatchEvent(new CustomEvent(ADMIN_SESSION_SYNC_EVENT, {
+        detail: { action: 'logout' },
+      }));
+    }
+  }
+
+  function openAuthChannel(name, onMessage) {
+    if (typeof BroadcastChannel !== 'function') return null;
+    try {
+      const channel = new BroadcastChannel(name);
+      channel.addEventListener('message', event => onMessage(event.data));
+      return channel;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function initializeSessionSync() {
+    if (/^\/admin(?:\/|$)/.test(window.location.pathname)) {
+      if (adminAuthChannel) return;
+      adminAuthChannel = openAuthChannel(ADMIN_AUTH_CHANNEL, handleAdminAuthMessage);
+      if (adminAuthChannel && !loadAdminSession()) postAdminAuth({ type: 'hello' });
+      return;
+    }
+    if (userAuthChannel) return;
+    userAuthChannel = openAuthChannel(USER_AUTH_CHANNEL, handleUserAuthMessage);
+    if (userAuthChannel && !loadUserSession()) postUserAuth({ type: 'hello' });
   }
 
   const ACCT_ICONS = {
@@ -867,6 +1034,9 @@
     loadUserSession,
     saveUserSession,
     clearUserSession,
+    loadAdminSession,
+    saveAdminSession,
+    clearAdminSession,
     setAccountMenuState,
     triggerAccountLogout,
     toast,
@@ -897,6 +1067,7 @@
 
   function setupControlCommon() {
     mountTopbarAccountMenu();
+    initializeSessionSync();
   }
 
   if (document.readyState === 'loading') {
