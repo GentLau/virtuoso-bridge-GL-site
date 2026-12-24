@@ -2,12 +2,8 @@
   --rv-page-inset: 16px;
   --rv-page-width: calc(100% - 2 * var(--rv-page-inset));
   --rv-workspace-gap: 16px;
-  --rv-columns-main-min: 480px;
-  --rv-workspace-columns: [nav] minmax(160px, var(--rv-user-nav, 222px)) [main] minmax(var(--rv-columns-main-min), 1fr) [actions] minmax(180px, var(--rv-user-actions, 230px));
   --rv-mail-page-inset: 20px;
   --rv-mail-page-width: calc(100% - 2 * var(--rv-mail-page-inset));
-  --rv-mail-columns-main-min: 360px;
-  --rv-mail-columns: minmax(220px, var(--rv-user-mail-sidebar, 310px)) minmax(260px, var(--rv-user-mail-list, 350px)) minmax(var(--rv-mail-columns-main-min), 1fr);
   --rv-mail-gap: 14px;
   --rv-mail-height: calc(100vh - 208px);
   --rv-mail-min-height: 620px;
@@ -22,16 +18,11 @@
     --rv-mail-min-height: 0px;
   }
 }
-@media (max-width: 1200px) {
-  :root {
-    --rv-compact-actions: 182px;
-    --rv-workspace-columns: [nav] minmax(160px, var(--rv-user-nav, 188px)) [main] minmax(var(--rv-columns-main-min), 1fr) [actions] minmax(180px, var(--rv-user-actions, var(--rv-compact-actions)));
-    --rv-workspace-gap: 12px;
-  }
-}
 @media (max-width: 1023px) {
   :root {
+    --rv-compact-actions: 182px;
     --rv-workspace-columns: [main] minmax(0, 1fr) [actions] var(--rv-compact-actions);
+    --rv-workspace-gap: 12px;
     --rv-nav-track: 1 / -1;
   }
 }
@@ -67,7 +58,8 @@
 html.rv-column-resizing,
 html.rv-column-resizing * { cursor: col-resize; user-select: none; }
 @media (max-width: 1023px) {
-  .rv-column-resizable[data-column-layout="classic"] > .rv-column-resizer { display: none; }
+  .rv-column-resizable[data-column-layout="workspace"] > .rv-column-resizer,
+  .rv-column-resizable[data-column-layout="collab"] > .rv-column-resizer { display: none; }
 }
 @media (max-width: 1120px) {
   .rv-column-resizable[data-column-layout="mail"] > .rv-column-resizer { display: none; }
@@ -204,9 +196,8 @@ html[data-theme="dark"] .personal-page-bar {
   .guide-shell, .guide-header .inner, .guide-shell ~ .site-footer .inner { width: var(--rv-page-width); }
 
   /* Track placement stays the same when a section has no contextual actions. */
-  #adminWorkspace, #accountWorkspace, .guide-shell {
+  #adminWorkspace, #accountWorkspace {
     display: grid;
-    grid-template-columns: var(--rv-workspace-columns);
     gap: var(--rv-workspace-gap);
     align-items: start;
   }
@@ -222,6 +213,16 @@ html[data-theme="dark"] .personal-page-bar {
 }
 /* Classic desktop three-column pages: the center scrolls the document, both rails stick and scroll independently. */
 @media screen and (min-width: 1024px) {
+  #adminWorkspace, #accountWorkspace {
+    grid-template-columns: var(--rv-column-tracks, [nav]222px [main]908px [actions]230px);
+    width: min(100%, var(--rv-column-total, 1392px));
+    margin-inline: auto;
+  }
+  .guide-shell {
+    grid-template-columns: var(--rv-column-tracks, [nav]280px [main]850px [actions]230px);
+    width: min(calc(100% - 2 * var(--rv-page-inset)), var(--rv-column-total, 1392px));
+    margin-inline: auto;
+  }
   #adminWorkspace > :is(.admin-rail, .rv-context),
   #accountWorkspace > :is(.personal-left-rail, .rv-config-preview, .section-actions, .key-install-panel, .check-actions, .instance-rail),
   #collabDesk > :is(.collab-nav, .collab-rail) {
