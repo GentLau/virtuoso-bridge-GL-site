@@ -29,6 +29,7 @@
   const COLUMN_LAYOUTS = Object.freeze({
     workspace: Object.freeze({
       selector: '#adminWorkspace, #accountWorkspace',
+      media: '(min-width: 1024px)',
       gap: 16,
       flex: 'center',
       defaults: Object.freeze({ left: 222, center: 908, right: 230 }),
@@ -41,6 +42,7 @@
     }),
     collab: Object.freeze({
       selector: '#collabDesk, .guide-shell',
+      media: '(min-width: 1024px)',
       gap: 16,
       flex: 'center',
       defaults: Object.freeze({ left: 280, center: 850, right: 230 }),
@@ -53,6 +55,7 @@
     }),
     mail: Object.freeze({
       selector: '#mailWorkspace',
+      media: '(min-width: 1121px)',
       gap: 14,
       flex: 'right',
       defaults: Object.freeze({ left: 310, center: 350, right: 792 }),
@@ -1032,10 +1035,8 @@
   function setColumnWidth(layout, side, width) {
     if (!Object.hasOwn(COLUMN_LAYOUTS, layout) || !COLUMN_SIDES.includes(side)
       || !Number.isFinite(width)) return null;
-    const value = Math.max(COLUMN_LAYOUTS[layout].limits[side].min,
-      Math.min(COLUMN_LAYOUTS[layout].limits[side].max, Math.round(width)));
-    setColumnWidths(layout, { [side]: value });
-    return value;
+    const widths = setColumnWidths(layout, { [side]: width });
+    return widths ? widths[side] : null;
   }
 
   function resetColumnWidth(layout, side) {
@@ -1064,20 +1065,19 @@
 
   window.VBGLAppearance = Object.freeze({
     close() { setPanelOpen(false); },
-    columnDefinition(layout) {
-      const spec = COLUMN_LAYOUTS[layout];
-      return spec ? Object.freeze({ gap: spec.gap, labels: spec.labels }) : null;
+    columnLayouts() {
+      return Object.freeze(Object.entries(COLUMN_LAYOUTS).map(([name, spec]) =>
+        Object.freeze({
+          name,
+          selector: spec.selector,
+          media: spec.media,
+          gap: spec.gap,
+          labels: spec.labels,
+        })));
     },
     columnLimits(layout, side) {
       const limits = COLUMN_LAYOUTS[layout]?.limits[side];
       return limits ? Object.freeze({ min: limits.min, max: limits.max }) : null;
-    },
-    columnWidths(layout) {
-      return Object.hasOwn(COLUMN_LAYOUTS, layout) ? { ...resolveColumnWidths(layout) } : null;
-    },
-    effectiveColumnWidths(layout) {
-      const view = columnViews[layout];
-      return view ? { ...view.widths } : null;
     },
     columnView(layout) {
       const view = columnViews[layout];

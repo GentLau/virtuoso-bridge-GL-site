@@ -1021,11 +1021,7 @@
     const appearance = window.VBGLAppearance;
     if (!appearance || typeof appearance.columnView !== 'function') return;
     const sideOrder = ['left', 'center', 'right'];
-    const layouts = [
-      { name:'workspace', selector:'#adminWorkspace, #accountWorkspace', media:'(min-width: 1024px)' },
-      { name:'collab', selector:'#collabDesk, .guide-shell', media:'(min-width: 1024px)' },
-      { name:'mail', selector:'#mailWorkspace', media:'(min-width: 1121px)' },
-    ];
+    const layouts = appearance.columnLayouts();
     const handlesSpecs = [
       { side:'left', edge:'left', coefficient:-2 },
       { side:'center', edge:'left-center', coefficient:-2 },
@@ -1091,7 +1087,7 @@
       const value = Math.max(limits.min, Math.min(maxWidth, Math.round(target)));
       const current = Math.round(view.widths[spec.side]);
       if (value === current) return;
-      const desired = appearance.columnWidths(layout);
+      const desired = view.desired;
       const frozen = sideOrder.some(side => desired[side] !== Math.round(view.widths[side]));
       if (frozen) {
         appearance.setColumnWidths(layout, {
@@ -1163,7 +1159,6 @@
       seen.add(container);
       container.classList.add('rv-column-resizable');
       container.dataset.columnLayout = layout.name;
-      const definition = appearance.columnDefinition(layout.name);
       const handles = handlesSpecs.map((spec, index) => {
         const handle = document.createElement('div');
         handle.className = 'rv-column-resizer';
@@ -1171,8 +1166,8 @@
         handle.tabIndex = 0;
         handle.setAttribute('role', 'separator');
         handle.setAttribute('aria-orientation', 'vertical');
-        handle.setAttribute('aria-label', '调整' + definition.labels[spec.side]);
-        handle.title = '拖动调整' + definition.labels[spec.side] + '，双击恢复默认';
+        handle.setAttribute('aria-label', '调整' + layout.labels[spec.side]);
+        handle.title = '拖动调整' + layout.labels[spec.side] + '，双击恢复默认';
         handle.dataset.columnKey = spec.side;
         handle.dataset.columnEdge = spec.edge;
         handle.dataset.columnHandle = String(index + 1);
@@ -1204,16 +1199,6 @@
     layouts.forEach(layout => {
       document.querySelectorAll(layout.selector).forEach(container => mount(container, layout));
     });
-    const discovery = new MutationObserver(records => {
-      for (const record of records) {
-        for (const node of record.addedNodes) {
-          if (node.nodeType !== 1) continue;
-          const layout = layouts.find(item => node.matches(item.selector));
-          if (layout) mount(node, layout);
-        }
-      }
-    });
-    discovery.observe(document.body, { childList:true, subtree:true });
     window.addEventListener('resize', schedule, { passive:true });
     window.addEventListener('vbgl:column-widths', schedule);
   }
