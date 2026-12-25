@@ -26,13 +26,14 @@
     button: '主按钮底色',
   });
   const COLUMN_SIDES = Object.freeze(['left', 'center', 'right']);
+  const CLASSIC_COLUMN_DEFAULTS = Object.freeze({ left: 230, center: 908, right: 230 });
   const COLUMN_LAYOUTS = Object.freeze({
     workspace: Object.freeze({
       selector: '#adminWorkspace, #accountWorkspace',
       media: '(min-width: 1024px)',
       gap: 16,
       flex: 'center',
-      defaults: Object.freeze({ left: 222, center: 908, right: 230 }),
+      defaults: CLASSIC_COLUMN_DEFAULTS,
       limits: Object.freeze({
         left: Object.freeze({ min: 160, max: 520 }),
         center: Object.freeze({ min: 480, max: 2200 }),
@@ -45,7 +46,7 @@
       media: '(min-width: 1024px)',
       gap: 16,
       flex: 'center',
-      defaults: Object.freeze({ left: 280, center: 850, right: 230 }),
+      defaults: CLASSIC_COLUMN_DEFAULTS,
       limits: Object.freeze({
         left: Object.freeze({ min: 180, max: 560 }),
         center: Object.freeze({ min: 480, max: 2200 }),

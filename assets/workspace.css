@@ -218,13 +218,13 @@ html[data-theme="dark"] .personal-page-bar {
 }
 @media screen and (min-width: 1024px) {
   #adminWorkspace, #accountWorkspace {
-    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,222px) [main]minmax(0,908px) [actions]minmax(0,230px));
-    width: min(100%, var(--rv-column-total, 1392px));
+    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,230px) [main]minmax(0,908px) [actions]minmax(0,230px));
+    width: min(100%, var(--rv-column-total, 1400px));
     margin-inline: auto;
   }
   .guide-shell {
-    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,280px) [main]minmax(0,850px) [actions]minmax(0,230px));
-    width: min(calc(100% - 2 * var(--rv-page-inset)), var(--rv-column-total, 1392px));
+    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,230px) [main]minmax(0,908px) [actions]minmax(0,230px));
+    width: min(calc(100% - 2 * var(--rv-page-inset)), var(--rv-column-total, 1400px));
     margin-inline: auto;
   }
   #adminWorkspace > :is(.admin-rail, .rv-context),
