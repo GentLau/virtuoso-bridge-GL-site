@@ -286,7 +286,7 @@ html[data-page="home"] {
     radial-gradient(circle at 8% 4%, color-mix(in srgb, var(--violet) 15%, transparent), transparent 25rem),
     radial-gradient(circle at 96% 0, color-mix(in srgb, var(--primary) 10%, transparent), transparent 22rem),
     var(--bg);
-  --shadow: 0 18px 48px rgb(0 0 0 / 38%);
+  --shadow: 0 3px 8px color-mix(in srgb, var(--shadow-color) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--shadow-color) 12%, transparent);
   --shadow-color: #000;
   --primary-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 22%, transparent);
 }
@@ -329,7 +329,7 @@ html[data-palette] {
     radial-gradient(circle at 8% 4%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 25rem),
     radial-gradient(circle at 96% 0, color-mix(in srgb, var(--secondary) 8%, transparent), transparent 22rem),
     var(--bg);
-  --shadow: 0 18px 48px color-mix(in srgb, var(--bg-deep) 72%, transparent);
+  --shadow: 0 3px 8px color-mix(in srgb, var(--shadow-color) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--shadow-color) 12%, transparent);
   --primary-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 22%, transparent);
 }
 html[data-palette][data-theme="dark"] {
@@ -350,7 +350,7 @@ html[data-palette][data-theme="light"] {
   --field-label: color-mix(in srgb, var(--ink) 85%, var(--card));
   --field-placeholder: color-mix(in srgb, var(--soft) 65%, var(--card));
   --primary-bg: color-mix(in srgb, var(--primary) 13%, var(--card));
-  --shadow: 0 18px 48px color-mix(in srgb, var(--ink) 10%, transparent);
+  --shadow: 0 3px 8px color-mix(in srgb, var(--shadow-color) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--shadow-color) 12%, transparent);
 }
 
 html.is-theme-switching *, html.is-theme-switching *::before, html.is-theme-switching *::after { transition: none !important; }

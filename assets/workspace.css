@@ -2,8 +2,6 @@
   --rv-page-inset: 16px;
   --rv-page-width: calc(100% - 2 * var(--rv-page-inset));
   --rv-workspace-gap: 16px;
-  --rv-rail-inline-room: var(--rv-workspace-gap);
-  --rv-rail-bottom-room: calc(var(--rv-workspace-gap) * 1.5);
   --rv-mail-page-inset: 20px;
   --rv-mail-page-width: calc(100% - 2 * var(--rv-mail-page-inset));
   --rv-mail-gap: 14px;
@@ -233,39 +231,38 @@ html[data-theme="dark"] .personal-page-bar {
     position: sticky;
     top: 77px;
     max-height: calc(100dvh - 96px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
   }
-  #adminWorkspace > :is(.admin-rail, .rv-context)::-webkit-scrollbar,
-  #accountWorkspace > :is(.personal-left-rail, .rv-config-preview, .section-actions, .key-install-panel, .check-actions, .instance-rail)::-webkit-scrollbar,
-  #collabDesk > :is(.collab-nav, .collab-rail)::-webkit-scrollbar {
-    width: 0;
-    height: 0;
+  #adminWorkspace > .admin-rail.admin-rail,
+  #accountWorkspace > .personal-left-rail.personal-left-rail,
+  #accountWorkspace > :is(.key-install-panel, .instance-rail) {
+    display:flex; flex-direction:column; align-items:stretch; min-height:0; gap:var(--rv-workspace-gap);
   }
-  /* Wrapper rails scroll cards, so reclaim the column gap as shadow room.
-     The card panels scroll and own their shadow; padding them would widen the panel itself. */
-  #adminWorkspace > :is(.admin-rail, .rv-context),
-  #accountWorkspace > :is(.personal-left-rail, .key-install-panel, .instance-rail),
-  #collabDesk > :is(.collab-nav, .collab-rail) {
-    padding: 0 var(--rv-rail-inline-room) var(--rv-rail-bottom-room);
-    margin-inline: calc(var(--rv-rail-inline-room) * -1);
-    /* The outside edge has only one page inset, so fade the shadow out before the clip. */
-    --rv-rail-fade:
-      linear-gradient(to right, transparent 0, var(--ink) var(--rv-rail-inline-room), var(--ink) calc(100% - var(--rv-rail-inline-room)), transparent 100%),
-      linear-gradient(to bottom, var(--ink) calc(100% - var(--rv-rail-bottom-room)), transparent 100%);
-    -webkit-mask-image: var(--rv-rail-fade);
-    mask-image: var(--rv-rail-fade);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+  #adminWorkspace > .admin-rail.admin-rail > :is(.section-picker, .workspace-page-card),
+  #accountWorkspace > .personal-left-rail.personal-left-rail > :is(.section-picker, .workspace-page-card),
+  #accountWorkspace > :is(.key-install-panel, .instance-rail) > .personal-connect-panel { flex:none; }
+  #adminWorkspace > .rv-context.rv-context { display:flex; flex-direction:column; flex:0 1 auto; min-height:0; gap:0; }
+  #accountWorkspace > .personal-left-rail.personal-left-rail > .personal-nav-panel,
+  #accountWorkspace > .rv-config-preview,
+  #accountWorkspace > :is(.section-actions, .check-actions),
+  #accountWorkspace > :is(.key-install-panel, .instance-rail) > .personal-connect-panel,
+  #adminWorkspace > .admin-rail.admin-rail > .admin-section-nav-card,
+  #adminWorkspace > .rv-context.rv-context > .management-panel {
+    display:flex; flex-direction:column; flex:0 1 auto; min-height:0; overflow:hidden;
   }
-}
-@media screen and (min-width: 1500px) {
-  :root { --rv-rail-inline-room: calc(var(--rv-workspace-gap) * 3); }
-}
-@media screen and (min-width: 1024px) and (min-height: 800px) {
-  :root { --rv-rail-bottom-room: calc(var(--rv-workspace-gap) * 3); }
-}
+  #accountWorkspace .personal-nav-panel > .personal-rail-head,
+  #accountWorkspace .personal-connect-panel > .personal-rail-head,
+  #adminWorkspace .admin-section-nav-card > .panel-head,
+  #adminWorkspace .rv-context .management-panel > .panel-head { flex:none; }
+  #accountWorkspace .personal-page-nav,
+  #accountWorkspace .personal-connect-body,
+  #adminWorkspace .admin-section-nav,
+  #adminWorkspace .rv-context-body {
+    flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+  }
+  #accountWorkspace .personal-page-nav::-webkit-scrollbar,
+  #accountWorkspace .personal-connect-body::-webkit-scrollbar,
+  #adminWorkspace .admin-section-nav::-webkit-scrollbar,
+  #adminWorkspace .rv-context-body::-webkit-scrollbar { width:0; height:0; }
 @media screen and (min-width: 761px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
     margin-inline: calc(var(--rv-page-inset) * -1);
@@ -881,9 +878,10 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   max-block-size: min(36dvh, 20rem);
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   border-inline-start: 1px solid var(--line2);
 }
+#mailMailboxTree::-webkit-scrollbar { width: 0; height: 0; }
 #mailMailboxTree::before { content: none; }
 
 .rv-instance-name {
