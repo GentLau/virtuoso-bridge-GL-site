@@ -235,7 +235,13 @@ html[data-theme="dark"] .personal-page-bar {
     max-height: calc(100dvh - 96px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+  }
+  #adminWorkspace > :is(.admin-rail, .rv-context)::-webkit-scrollbar,
+  #accountWorkspace > :is(.personal-left-rail, .rv-config-preview, .section-actions, .key-install-panel, .check-actions, .instance-rail)::-webkit-scrollbar,
+  #collabDesk > :is(.collab-nav, .collab-rail)::-webkit-scrollbar {
+    width: 0;
+    height: 0;
   }
   /* Wrapper rails scroll cards, so reclaim the column gap as shadow room.
      The card panels scroll and own their shadow; padding them would widen the panel itself. */
