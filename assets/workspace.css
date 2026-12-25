@@ -263,6 +263,7 @@ html[data-theme="dark"] .personal-page-bar {
   #accountWorkspace .personal-connect-body::-webkit-scrollbar,
   #adminWorkspace .admin-section-nav::-webkit-scrollbar,
   #adminWorkspace .rv-context-body::-webkit-scrollbar { width:0; height:0; }
+}
 @media screen and (min-width: 761px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
     margin-inline: calc(var(--rv-page-inset) * -1);
