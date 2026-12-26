@@ -192,7 +192,7 @@ html[data-theme="dark"] .personal-page-bar {
     min-width: 0;
   }
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell,
-  .guide-shell, .guide-header .inner, .guide-shell ~ .site-footer .inner { width: var(--rv-page-width); }
+  .guide-shell, .guide-header .inner, .guide-main-lane .site-footer .inner { width: var(--rv-page-width); }
 
   /* Track placement stays the same when a section has no contextual actions. */
   #adminWorkspace, #accountWorkspace {
@@ -201,81 +201,60 @@ html[data-theme="dark"] .personal-page-bar {
     align-items: start;
   }
   #adminWorkspace > .admin-rail, #accountWorkspace > .personal-left-rail,
-  .guide-shell > .guide-sidebar { grid-column: var(--rv-nav-track, nav); }
-  #adminWorkspace > .rv-main-panel, #accountWorkspace > .personal-main,
-  .guide-shell > .guide-main { grid-column: main; min-width: 0; }
+  .guide-shell > .guide-sidebar-lane { grid-column: var(--rv-nav-track, nav); }
+  #adminWorkspace > .rv-main-panel, #accountWorkspace > .personal-main-lane,
+  .guide-shell > .guide-main-lane { grid-column: main; min-width: 0; }
   #adminWorkspace > .rv-context, .guide-shell > .guide-right { grid-column: actions; min-width: 0; }
+  #accountWorkspace > .personal-actions-lane { grid-column: actions; min-width: 0; }
 
   #adminWorkspace .admin-section-nav, #accountWorkspace .personal-page-nav { gap: 2px; padding: 9px; }
   #adminWorkspace .admin-section-nav button, #accountWorkspace .personal-page-nav button { min-height: 38px; padding: 5px 8px; }
 
 }
-/* Classic desktop three-column pages: the center scrolls the document, both rails stick and scroll independently. */
+/* Classic desktop three-column pages: all three columns are equal independent scroll lanes. */
 @media screen and (max-width: 1023px) {
   #adminWorkspace, #accountWorkspace { grid-template-columns: var(--rv-workspace-columns); }
 }
 @media screen and (min-width: 1024px) {
+  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell {
+    height:100dvh; min-height:0; padding-bottom:0; display:flex; flex-direction:column; overflow:hidden;
+  }
+  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar { flex:none; }
+  #page-personal { flex:1; min-height:0; display:flex; flex-direction:column; }
+  .collab-shell:not(.mail-shell) { height:100dvh; min-height:0; padding-bottom:0; display:flex; flex-direction:column; overflow:hidden; }
+  .collab-shell:not(.mail-shell) > .topbar { flex:none; }
   #adminWorkspace, #accountWorkspace {
-    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,230px) [main]minmax(0,908px) [actions]minmax(0,230px));
-    width: min(100%, var(--rv-column-total, 1400px));
-    margin-inline: auto;
+    flex:1; min-height:0; overflow:hidden; align-items:stretch; column-gap:0;
+    grid-template-columns:var(--rv-column-tracks,[nav]minmax(0,250px) [main]minmax(0,928px) [actions]minmax(0,250px));
+    width:min(100%,var(--rv-column-total,1428px)); margin-inline:auto;
+  }
+  #collabDesk {
+    flex:1; min-height:0; overflow:hidden; align-items:stretch; column-gap:0;
+    grid-template-columns:var(--rv-column-tracks,[nav]minmax(0,250px) [main]minmax(0,928px) [actions]minmax(0,250px));
+    width:min(100%,var(--rv-column-total,1428px)); margin-inline:auto;
   }
   .guide-shell {
-    grid-template-columns: var(--rv-column-tracks, [nav]minmax(0,230px) [main]minmax(0,908px) [actions]minmax(0,230px));
-    width: min(calc(100% - 2 * var(--rv-page-inset)), var(--rv-column-total, 1400px));
-    margin-inline: auto;
+    height:calc(100dvh - var(--header-h)); min-height:0; overflow:hidden; align-items:stretch; column-gap:0; padding-block:0;
+    grid-template-columns:var(--rv-column-tracks,[nav]minmax(0,250px) [main]minmax(0,928px) [actions]minmax(0,250px));
+    width:min(calc(100% - 2 * var(--rv-page-inset)),var(--rv-column-total,1428px)); margin-inline:auto;
   }
-  #adminWorkspace > :is(.admin-rail, .rv-context),
-  #accountWorkspace > :is(.personal-left-rail, .rv-config-preview, .section-actions, .key-install-panel, .check-actions, .instance-rail),
-  #collabDesk > :is(.collab-nav, .collab-rail) {
-    position: sticky;
-    top: 77px;
-    max-height: calc(100dvh - 96px);
+  #adminWorkspace > :is(.admin-rail, .rv-main-panel, .rv-context),
+  #accountWorkspace > :is(.personal-left-rail, .personal-main-lane, .personal-actions-lane),
+  #collabDesk > :is(.collab-nav, .collab-main-lane, .collab-rail),
+  .guide-shell > :is(.guide-sidebar-lane, .guide-main-lane, .guide-right) {
+    min-width:0; min-height:0; height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+    grid-auto-rows:max-content; align-content:start; padding:16px 10px 24px; box-sizing:border-box;
+    scrollbar-width:none; position:static; max-height:none;
   }
-  #adminWorkspace > .admin-rail.admin-rail,
-  #accountWorkspace > .personal-left-rail.personal-left-rail,
-  #accountWorkspace > :is(.key-install-panel, .instance-rail) {
-    display:flex; flex-direction:column; align-items:stretch; min-height:0; gap:var(--rv-workspace-gap);
-  }
-  #adminWorkspace > .admin-rail.admin-rail > :is(.section-picker, .workspace-page-card),
-  #accountWorkspace > .personal-left-rail.personal-left-rail > :is(.section-picker, .workspace-page-card),
-  #accountWorkspace > :is(.key-install-panel, .instance-rail) > .personal-connect-panel { flex:none; }
-  #adminWorkspace > .rv-context.rv-context { display:flex; flex-direction:column; flex:0 1 auto; min-height:0; gap:0; }
-  #accountWorkspace > .personal-left-rail.personal-left-rail > .personal-nav-panel,
-  #accountWorkspace > .rv-config-preview,
-  #accountWorkspace > :is(.section-actions, .check-actions),
-  #accountWorkspace > :is(.key-install-panel, .instance-rail) > .personal-connect-panel,
-  #adminWorkspace > .admin-rail.admin-rail > .admin-section-nav-card,
-  #adminWorkspace > .rv-context.rv-context > .management-panel {
-    display:flex; flex-direction:column; flex:0 1 auto; min-height:0; overflow:hidden;
-  }
-  #accountWorkspace .personal-nav-panel > .personal-rail-head,
-  #accountWorkspace .personal-connect-panel > .personal-rail-head,
-  #adminWorkspace .admin-section-nav-card > .panel-head,
-  #adminWorkspace .rv-context .management-panel > .panel-head { flex:none; }
-  #accountWorkspace .personal-page-nav,
-  #accountWorkspace .personal-connect-body,
-  #adminWorkspace .admin-section-nav,
-  #adminWorkspace .rv-context-body {
-    flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
-  }
-  #accountWorkspace .personal-page-nav::-webkit-scrollbar,
-  #accountWorkspace .personal-connect-body::-webkit-scrollbar,
-  #adminWorkspace .admin-section-nav::-webkit-scrollbar,
-  #adminWorkspace .rv-context-body::-webkit-scrollbar { width:0; height:0; }
+  #adminWorkspace > :is(.admin-rail, .rv-main-panel, .rv-context)::-webkit-scrollbar,
+  #accountWorkspace > :is(.personal-left-rail, .personal-main-lane, .personal-actions-lane)::-webkit-scrollbar,
+  #collabDesk > :is(.collab-nav, .collab-main-lane, .collab-rail)::-webkit-scrollbar,
+  .guide-shell > :is(.guide-sidebar-lane, .guide-main-lane, .guide-right)::-webkit-scrollbar { width:0; height:0; }
 }
 @media screen and (min-width: 761px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
     margin-inline: calc(var(--rv-page-inset) * -1);
     padding-inline: var(--rv-page-inset);
-  }
-  .guide-shell > .guide-right {
-    display: grid;
-    position: sticky;
-    inset: auto;
-    top: calc(var(--header-h) + 18px);
-    width: auto;
-    z-index: auto;
   }
   .guide-shell .mobile-toc { display: none; }
 }
@@ -293,8 +272,8 @@ html[data-theme="dark"] .personal-page-bar {
 }
 @media screen and (min-width: 781px) and (max-width: 1023px) {
   .guide-header .menu-toggle { display: inline-flex; }
-  .guide-shell > .guide-sidebar { display: none; position: static; max-height: 38vh; }
-  .nav-open .guide-shell > .guide-sidebar { display: block; }
+  .guide-shell > .guide-sidebar-lane { display: none; position: static; }
+  .nav-open .guide-shell > .guide-sidebar-lane { display: block; }
 }
 @media screen and (max-width: 760px) {
   #adminWorkspace > .admin-rail { order: -2; }
@@ -793,10 +772,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 }
 
 /* Sidebar actions precede their information; the diff list scrolls below its controls. */
-#accountWorkspace > :is(.rv-config-preview,.section-actions,.key-install-panel,.check-actions,.instance-rail) {
-  grid-column: actions;
-  min-width: 0;
-}
+.personal-actions-lane > :is(.rv-config-preview,.section-actions,.key-install-panel,.check-actions,.instance-rail) { min-width:0; }
 .rv-snapshot-empty { margin:0; padding:14px 16px; color:var(--muted); font-size:12px; }
 .rv-config-preview #acctChanges { margin:0; padding:0; border:0; border-radius:0; background:var(--card); }
 .rv-config-preview .personal-change-list {
@@ -820,7 +796,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 .rv-config-preview .diff-card-new::before { content:"修改后"; color:var(--muted); }
 .rv-config-preview .panel-actions { display:grid; gap:6px; padding:10px 14px 12px; border-bottom:1px solid var(--line); }
 @media (min-width:761px) and (max-width:1023px) {
-  #accountWorkspace > :is(.rv-config-preview,.section-actions,.key-install-panel,.check-actions,.instance-rail) { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
+  #accountWorkspace > .personal-actions-lane { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
 }
 @media (max-width:760px) {
   .rv-config-preview .panel-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1129,7 +1105,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 #doc-search-results a{color:var(--primary2);overflow-wrap:anywhere}
 .section-picker.field{display:none}
 .review-chosen{outline:1px solid var(--primary);outline-offset:-2px}
-#adminWorkspace>.management-panel{min-width:0}
+#adminWorkspace>.rv-main-panel{min-width:0}
 #adminWorkspace .row-item-actions{flex-wrap:wrap}
 #adminWorkspace .panel-head #admActions{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:760px){

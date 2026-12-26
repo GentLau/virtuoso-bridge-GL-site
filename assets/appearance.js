@@ -26,12 +26,15 @@
     button: '主按钮底色',
   });
   const COLUMN_SIDES = Object.freeze(['left', 'center', 'right']);
+  const CLASSIC_COLUMN_PADDING = 10;
   const CLASSIC_COLUMN_DEFAULTS = Object.freeze({ left: 230, center: 908, right: 230 });
   const COLUMN_LAYOUTS = Object.freeze({
     workspace: Object.freeze({
       selector: '#adminWorkspace, #accountWorkspace',
       media: '(min-width: 1024px)',
-      gap: 16,
+      gap: 0,
+      paddingInline: CLASSIC_COLUMN_PADDING,
+      paddedSides: COLUMN_SIDES,
       flex: 'center',
       defaults: CLASSIC_COLUMN_DEFAULTS,
       limits: Object.freeze({
@@ -44,7 +47,9 @@
     collab: Object.freeze({
       selector: '#collabDesk, .guide-shell',
       media: '(min-width: 1024px)',
-      gap: 16,
+      gap: 0,
+      paddingInline: CLASSIC_COLUMN_PADDING,
+      paddedSides: COLUMN_SIDES,
       flex: 'center',
       defaults: CLASSIC_COLUMN_DEFAULTS,
       limits: Object.freeze({
@@ -58,6 +63,8 @@
       selector: '#mailWorkspace',
       media: '(min-width: 1121px)',
       gap: 14,
+      paddingInline: CLASSIC_COLUMN_PADDING,
+      paddedSides: Object.freeze(['left']),
       flex: 'right',
       defaults: Object.freeze({ left: 310, center: 350, right: 792 }),
       limits: Object.freeze({
@@ -281,10 +288,15 @@
   function fitColumnWidths(layout, desired, available) {
     const spec = COLUMN_LAYOUTS[layout];
     const viewport = Math.max(0, Math.floor(available));
-    const budget = Math.max(0, viewport - spec.gap * 2);
+    const paddings = Object.fromEntries(COLUMN_SIDES.map(side => [side,
+      spec.paddedSides.includes(side) ? spec.paddingInline : 0,
+    ]));
+    const paddingTotal = COLUMN_SIDES.reduce((total, side) => total + paddings[side] * 2, 0);
+    const inset = spec.gap * 2 + paddingTotal;
+    const budget = Math.max(0, viewport - inset);
     const widths = { ...desired };
     let sum = COLUMN_SIDES.reduce((total, side) => total + widths[side], 0);
-    if (sum <= budget) return { widths, total: sum + spec.gap * 2, available: viewport };
+    if (sum <= budget) return { widths, total: sum + inset, available: viewport, paddingInline: spec.paddingInline, paddings, inset };
 
     let remaining = sum - budget;
     const flex = spec.flex;
@@ -322,26 +334,23 @@
       remaining -= toCut;
     }
     sum = COLUMN_SIDES.reduce((total, side) => total + widths[side], 0);
-    return { widths, total: sum + spec.gap * 2, available: viewport };
+    return { widths, total: sum + inset, available: viewport, paddingInline: spec.paddingInline, paddings, inset };
   }
 
   function columnTracks(layout, widths) {
-    const track = width => 'minmax(0, ' + width + 'px)';
-    if (layout === 'mail') return COLUMN_SIDES.map(side => track(widths[side])).join(' ');
-    return '[nav] ' + track(widths.left) + ' [main] ' + track(widths.center)
-      + ' [actions] ' + track(widths.right);
+    const spec = COLUMN_LAYOUTS[layout];
+    const track = side => 'minmax(0, ' + (widths[side] + (spec.paddedSides.includes(side) ? spec.paddingInline * 2 : 0)) + 'px)';
+    if (layout === 'mail') return COLUMN_SIDES.map(track).join(' ');
+    return '[nav] ' + track('left') + ' [main] ' + track('center')
+      + ' [actions] ' + track('right');
   }
 
   function columnAvailableWidth(container) {
     const parent = container.parentElement;
     if (!parent) return null;
     const style = getComputedStyle(parent);
-    let width = parent.clientWidth - (parseFloat(style.paddingLeft) || 0)
+    const width = parent.clientWidth - (parseFloat(style.paddingLeft) || 0)
       - (parseFloat(style.paddingRight) || 0);
-    if (container.matches('.guide-shell')) {
-      const inset = parseFloat(getComputedStyle(root).getPropertyValue('--rv-page-inset')) || 0;
-      width -= inset * 2;
-    }
     return Math.max(0, Math.floor(width));
   }
 
@@ -1088,6 +1097,9 @@
         available: view.available,
         total: view.total,
         gap: view.gap,
+        paddingInline: view.paddingInline,
+        paddings: { ...view.paddings },
+        inset: view.inset,
       } : null;
     },
     setColumnWidth,

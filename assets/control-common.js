@@ -1041,7 +1041,13 @@
       const tracks = style.gridTemplateColumns.split(/\s+/)
         .filter(token => token.endsWith('px')).map(parseFloat);
       if (style.display !== 'grid' || tracks.length !== 3 || !tracks.every(width => width > 0)) return null;
-      return { tracks, gap: parseFloat(style.columnGap) || 0 };
+      const lanes = [...entry.container.children].filter(child => !child.classList.contains('rv-column-resizer'));
+      if (lanes.length !== 3) return null;
+      const paddings = lanes.map(lane => {
+        const laneStyle = getComputedStyle(lane);
+        return { left:parseFloat(laneStyle.paddingLeft) || 0, right:parseFloat(laneStyle.paddingRight) || 0 };
+      });
+      return { tracks, gap: parseFloat(style.columnGap) || 0, paddings };
     }
 
     function refresh(entry) {
@@ -1050,17 +1056,21 @@
         entry.handles.forEach(handle => { handle.hidden = true; });
         return;
       }
-      const { tracks, gap } = measured;
+      const { tracks, gap, paddings } = measured;
+      const starts = [0, tracks[0] + gap, tracks[0] + gap + tracks[1] + gap];
+      const cardLeft = index => starts[index] + paddings[index].left;
+      const cardRight = index => starts[index] + tracks[index] - paddings[index].right;
       const points = [
-        0,
-        tracks[0] + gap / 2,
-        tracks[0] + gap + tracks[1] + gap / 2,
-        tracks[0] + gap + tracks[1] + gap + tracks[2],
+        cardLeft(0),
+        (cardRight(0) + cardLeft(1)) / 2,
+        (cardRight(1) + cardLeft(2)) / 2,
+        cardRight(2),
       ];
       entry.handles.forEach((handle, index) => {
         handle.hidden = false;
         handle.style.left = 'min(' + points[index] + 'px, 100%)';
-        const width = tracks[sideOrder.indexOf(handlesSpecs[index].side)];
+        const trackIndex = sideOrder.indexOf(handlesSpecs[index].side);
+        const width = tracks[trackIndex] - paddings[trackIndex].left - paddings[trackIndex].right;
         handle.setAttribute('aria-valuenow', String(Math.round(width)));
       });
     }
@@ -1083,7 +1093,7 @@
       const others = sideOrder.filter(side => side !== spec.side)
         .reduce((sum, side) => sum + view.widths[side], 0);
       const maxWidth = Math.max(limits.min, Math.min(limits.max,
-        Math.floor(view.available - view.gap * 2 - others)));
+        Math.floor(view.available - view.inset - others)));
       const value = Math.max(limits.min, Math.min(maxWidth, Math.round(target)));
       const current = Math.round(view.widths[spec.side]);
       if (value === current) return;
