@@ -34,7 +34,6 @@
       media: '(min-width: 1024px)',
       gap: 0,
       paddingInline: CLASSIC_COLUMN_PADDING,
-      paddedSides: COLUMN_SIDES,
       flex: 'center',
       defaults: CLASSIC_COLUMN_DEFAULTS,
       limits: Object.freeze({
@@ -49,7 +48,6 @@
       media: '(min-width: 1024px)',
       gap: 0,
       paddingInline: CLASSIC_COLUMN_PADDING,
-      paddedSides: COLUMN_SIDES,
       flex: 'center',
       defaults: CLASSIC_COLUMN_DEFAULTS,
       limits: Object.freeze({
@@ -62,9 +60,8 @@
     mail: Object.freeze({
       selector: '#mailWorkspace',
       media: '(min-width: 1121px)',
-      gap: 14,
+      gap: 0,
       paddingInline: CLASSIC_COLUMN_PADDING,
-      paddedSides: Object.freeze(['left']),
       flex: 'right',
       defaults: Object.freeze({ left: 310, center: 350, right: 792 }),
       limits: Object.freeze({
@@ -288,15 +285,11 @@
   function fitColumnWidths(layout, desired, available) {
     const spec = COLUMN_LAYOUTS[layout];
     const viewport = Math.max(0, Math.floor(available));
-    const paddings = Object.fromEntries(COLUMN_SIDES.map(side => [side,
-      spec.paddedSides.includes(side) ? spec.paddingInline : 0,
-    ]));
-    const paddingTotal = COLUMN_SIDES.reduce((total, side) => total + paddings[side] * 2, 0);
-    const inset = spec.gap * 2 + paddingTotal;
+    const inset = spec.gap * 2 + spec.paddingInline * 2 * COLUMN_SIDES.length;
     const budget = Math.max(0, viewport - inset);
     const widths = { ...desired };
     let sum = COLUMN_SIDES.reduce((total, side) => total + widths[side], 0);
-    if (sum <= budget) return { widths, total: sum + inset, available: viewport, paddingInline: spec.paddingInline, paddings, inset };
+    if (sum <= budget) return { widths, total: sum + inset, available: viewport, paddingInline: spec.paddingInline, inset };
 
     let remaining = sum - budget;
     const flex = spec.flex;
@@ -334,12 +327,12 @@
       remaining -= toCut;
     }
     sum = COLUMN_SIDES.reduce((total, side) => total + widths[side], 0);
-    return { widths, total: sum + inset, available: viewport, paddingInline: spec.paddingInline, paddings, inset };
+    return { widths, total: sum + inset, available: viewport, paddingInline: spec.paddingInline, inset };
   }
 
   function columnTracks(layout, widths) {
     const spec = COLUMN_LAYOUTS[layout];
-    const track = side => 'minmax(0, ' + (widths[side] + (spec.paddedSides.includes(side) ? spec.paddingInline * 2 : 0)) + 'px)';
+    const track = side => 'minmax(0, ' + (widths[side] + spec.paddingInline * 2) + 'px)';
     if (layout === 'mail') return COLUMN_SIDES.map(track).join(' ');
     return '[nav] ' + track('left') + ' [main] ' + track('center')
       + ' [actions] ' + track('right');
@@ -1098,7 +1091,6 @@
         total: view.total,
         gap: view.gap,
         paddingInline: view.paddingInline,
-        paddings: { ...view.paddings },
         inset: view.inset,
       } : null;
     },

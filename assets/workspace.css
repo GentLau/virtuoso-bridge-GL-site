@@ -5,8 +5,6 @@
   --rv-mail-page-inset: 20px;
   --rv-mail-page-width: calc(100% - 2 * var(--rv-mail-page-inset));
   --rv-mail-gap: 14px;
-  --rv-mail-height: calc(100vh - 208px);
-  --rv-mail-min-height: 620px;
   --rv-mail-list-head-padding: 17px 18px 12px;
   --rv-mail-reader-padding: 24px 28px;
   --rv-mail-title-size: 24px;
@@ -14,8 +12,6 @@
 @media (max-width:1120px) {
   :root {
     --rv-mail-columns: 280px minmax(280px, 1fr);
-    --rv-mail-height: auto;
-    --rv-mail-min-height: 0px;
   }
 }
 @media (max-width: 1023px) {
@@ -186,11 +182,6 @@ html[data-theme="dark"] .personal-page-bar {
 }
 
 @media screen {
-  /* Keep short and scrollable sections on the same lines with Windows scrollbars. */
-  html.rv-stable-gutter {
-    scrollbar-gutter: stable;
-    min-width: 0;
-  }
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell,
   .guide-shell, .guide-header .inner, .guide-main-lane .site-footer .inner { width: var(--rv-page-width); }
 
@@ -216,19 +207,14 @@ html[data-theme="dark"] .personal-page-bar {
   #adminWorkspace, #accountWorkspace { grid-template-columns: var(--rv-workspace-columns); }
 }
 @media screen and (min-width: 1024px) {
-  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell {
+  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell,
+  .collab-shell {
     height:100dvh; min-height:0; padding-bottom:0; display:flex; flex-direction:column; overflow:hidden;
   }
-  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar { flex:none; }
+  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar,
+  .collab-shell > .topbar { flex:none; }
   #page-personal { flex:1; min-height:0; display:flex; flex-direction:column; }
-  .collab-shell:not(.mail-shell) { height:100dvh; min-height:0; padding-bottom:0; display:flex; flex-direction:column; overflow:hidden; }
-  .collab-shell:not(.mail-shell) > .topbar { flex:none; }
-  #adminWorkspace, #accountWorkspace {
-    flex:1; min-height:0; overflow:hidden; align-items:stretch; column-gap:0;
-    grid-template-columns:var(--rv-column-tracks,[nav]minmax(0,250px) [main]minmax(0,928px) [actions]minmax(0,250px));
-    width:min(100%,var(--rv-column-total,1428px)); margin-inline:auto;
-  }
-  #collabDesk {
+  #adminWorkspace, #accountWorkspace, #collabDesk {
     flex:1; min-height:0; overflow:hidden; align-items:stretch; column-gap:0;
     grid-template-columns:var(--rv-column-tracks,[nav]minmax(0,250px) [main]minmax(0,928px) [actions]minmax(0,250px));
     width:min(100%,var(--rv-column-total,1428px)); margin-inline:auto;
@@ -236,7 +222,7 @@ html[data-theme="dark"] .personal-page-bar {
   .guide-shell {
     height:calc(100dvh - var(--header-h)); min-height:0; overflow:hidden; align-items:stretch; column-gap:0; padding-block:0;
     grid-template-columns:var(--rv-column-tracks,[nav]minmax(0,250px) [main]minmax(0,928px) [actions]minmax(0,250px));
-    width:min(calc(100% - 2 * var(--rv-page-inset)),var(--rv-column-total,1428px)); margin-inline:auto;
+    width:min(100%,var(--rv-column-total,1428px)); margin-inline:auto;
   }
   #adminWorkspace > :is(.admin-rail, .rv-main-panel, .rv-context),
   #accountWorkspace > :is(.personal-left-rail, .personal-main-lane, .personal-actions-lane),
@@ -244,7 +230,7 @@ html[data-theme="dark"] .personal-page-bar {
   .guide-shell > :is(.guide-sidebar-lane, .guide-main-lane, .guide-right) {
     min-width:0; min-height:0; height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
     grid-auto-rows:max-content; align-content:start; padding:16px 10px 24px; box-sizing:border-box;
-    scrollbar-width:none; position:static; max-height:none;
+    scrollbar-width:none;
   }
   #adminWorkspace > :is(.admin-rail, .rv-main-panel, .rv-context)::-webkit-scrollbar,
   #accountWorkspace > :is(.personal-left-rail, .personal-main-lane, .personal-actions-lane)::-webkit-scrollbar,
@@ -771,16 +757,13 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   .rv-account-settings .settings-row > .btn { grid-column:2; grid-row:1 / 3; }
 }
 
-/* Sidebar actions precede their information; the diff list scrolls below its controls. */
+/* Sidebar actions precede their information. */
 .personal-actions-lane > :is(.rv-config-preview,.section-actions,.key-install-panel,.check-actions,.instance-rail) { min-width:0; }
 .rv-snapshot-empty { margin:0; padding:14px 16px; color:var(--muted); font-size:12px; }
 .rv-config-preview #acctChanges { margin:0; padding:0; border:0; border-radius:0; background:var(--card); }
 .rv-config-preview .personal-change-list {
   margin:0;
   padding:0 14px;
-  max-block-size:clamp(6rem, calc(100dvh - 16rem), 32rem);
-  overflow-y:auto;
-  overscroll-behavior:contain;
 }
 .rv-config-preview .personal-change-list li { display:grid; gap:5px; padding:10px 0; }
 .rv-config-preview .personal-change-list li + li { border-top:1px solid var(--line); }
@@ -851,14 +834,8 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   flex: none;
 }
 #mailMailboxTree {
-  min-block-size: 0;
-  max-block-size: min(36dvh, 20rem);
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scrollbar-width: none;
   border-inline-start: 1px solid var(--line2);
 }
-#mailMailboxTree::-webkit-scrollbar { width: 0; height: 0; }
 #mailMailboxTree::before { content: none; }
 
 .rv-instance-name {
@@ -943,7 +920,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
     grid-template-areas: "name title state" "name title token";
   }
 }
-@container instance-list (max-width: 490px) {
+@container instance-list (max-width: 505px) {
   .rv-instance-list .instance-line {
     grid-template-columns:minmax(0,1fr) minmax(92px,112px) 32px;
     grid-template-areas:"name state more" "name token more" "title title more";
@@ -1070,7 +1047,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   }
   #page-personal .instance-line.is-unbound > .instance-token { justify-items:start; }
   #page-personal .instance-line .instance-toggle { justify-self:start; }
-  @container instance-list (max-width:490px) {
+  @container instance-list (max-width:505px) {
     #page-personal .rv-instance-list .instance-line {
       grid-template-columns:minmax(0,1fr) 90px;
       grid-template-areas:"name state" "title title";
