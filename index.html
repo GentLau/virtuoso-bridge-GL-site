@@ -470,7 +470,7 @@ html.home-credits-open{overflow:hidden}
         <div class="arch-scroll">
             <svg class="arch-svg" viewBox="0 94 1840 786" role="img" aria-labelledby="arch-inline-title arch-inline-desc">
               <title id="arch-inline-title">virtuoso-bridge-GL 2.0 架构总览</title>
-              <desc id="arch-inline-desc">人类与多个 AI Agent 通过 HTTP 进入控制面与业务面；内嵌邮件、知识库与流程卡协作体系。Virtuoso CIW 加载同一份 vbgl.il 主动申请上线并建立全双工加密连接，其余五个 role 经 local 或 SSH 投送。</desc>
+              <desc id="arch-inline-desc">人类与多个 AI Agent 通过 HTTP 进入控制面与业务面；内嵌邮件、知识库与流程卡协作体系。daemon 由 CIW 主动接入并建立全双工加密连接，其余五个 role 均经 SSH 投送。</desc>
               <defs>
                 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-mid)"/></marker>
                 <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--primary)"/></marker>
@@ -590,7 +590,7 @@ html.home-credits-open{overflow:hidden}
                 </g>
                 <g font-size="9.5" fill="var(--text-mid)" text-anchor="middle">
                   <text x="914" y="617">主体路由</text><text x="1010" y="617">多实例隔离</text>
-                  <text x="914" y="645">local / SSH</text><text x="1010" y="645">VBD 全双工</text>
+                  <text x="914" y="645">SSH 投送</text><text x="1010" y="645">VBD 全双工</text>
                   <text x="914" y="673">文件传输</text><text x="1010" y="673">迟到追收</text>
                 </g>
                 <text x="868" y="714" font-size="10.5" fill="var(--muted)">热重启保留在线 daemon 会话</text>
@@ -602,7 +602,7 @@ html.home-credits-open{overflow:hidden}
                 <!-- ================= zone C: target machines ================= -->
                 <rect x="1120" y="110" width="684" height="720" rx="14" fill="var(--card)" stroke="var(--line2)"/>
                 <text x="1136" y="142" font-size="16" font-weight="700" fill="var(--ink)">目标机器 · 六个可独立配置的 role</text>
-                <text x="1136" y="162" font-size="11.5" fill="var(--text-mid)">角色按主机灵活组合；CIW 主动连入，其余 role 经 local / SSH 投送。</text>
+                <text x="1136" y="162" font-size="11.5" fill="var(--text-mid)">角色按主机灵活组合；daemon 由 CIW 主动接入，其余 5 个 role 均经 SSH 投送。</text>
 
                 <rect x="1140" y="186" width="644" height="174" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="212" font-size="12.5" font-weight="600" fill="var(--yellow)">daemon 主机 · 单 vbgl.il 多 CIW 上线</text>
@@ -628,7 +628,7 @@ html.home-credits-open{overflow:hidden}
                 <rect x="1620" y="382" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--primary) 7.8%,transparent)" stroke="color-mix(in srgb,var(--primary) 40%,transparent)"/>
                 <text x="1694" y="397" font-size="10.5" fill="var(--primary)" text-anchor="middle">命令执行</text>
                 <text x="1156" y="422" font-size="11.5" fill="var(--text-mid)">常驻 shell 串行防串扰，执行远端命令与验证任务</text>
-                <text x="1156" y="442" font-size="11.5" fill="var(--text-mid)">支持超时迟到结果追收 · local / SSH 均可接入</text>
+                <text x="1156" y="442" font-size="11.5" fill="var(--text-mid)">支持超时迟到结果追收 · 经 SSH 投送</text>
 
                 <rect x="1140" y="465" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="491" font-size="13" font-weight="600"><tspan fill="var(--green)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">file</tspan><tspan fill="var(--text-mid)"> —— Virtuoso 侧文件端点</tspan></text>
@@ -642,7 +642,7 @@ html.home-credits-open{overflow:hidden}
                 <rect x="1620" y="564" width="148" height="22" rx="11" fill="color-mix(in srgb,var(--teal) 7.8%,transparent)" stroke="color-mix(in srgb,var(--teal) 40%,transparent)"/>
                 <text x="1694" y="579" font-size="10.5" fill="var(--teal)" text-anchor="middle">用户文件</text>
                 <text x="1156" y="604" font-size="11.5" fill="var(--text-mid)">统一存放用户输入网表、结果 JSON 与导出产物</text>
-                <text x="1156" y="624" font-size="11.5" fill="var(--text-mid)">local / SSH 均可接入</text>
+                <text x="1156" y="624" font-size="11.5" fill="var(--text-mid)">经 SSH 投送</text>
 
                 <rect x="1140" y="647" width="644" height="82" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
                 <text x="1156" y="673" font-size="13" font-weight="600"><tspan fill="var(--orange)" font-family="'Cascadia Mono','SF Mono',Consolas,monospace">gui</tspan><tspan fill="var(--text-mid)"> —— 窗口与截图</tspan></text>
@@ -677,7 +677,7 @@ html.home-credits-open{overflow:hidden}
                 <line x1="360" y1="854" x2="390" y2="854" stroke="var(--green)" stroke-width="2"/>
                 <text x="398" y="858" font-size="10.5" fill="var(--text-mid)">daemon 主动反连（VBD 双向）</text>
                 <line x1="598" y1="854" x2="628" y2="854" stroke="var(--violet)" stroke-width="2"/>
-                <text x="636" y="858" font-size="10.5" fill="var(--text-mid)">local / SSH 投送</text>
+                <text x="636" y="858" font-size="10.5" fill="var(--text-mid)">SSH 投送</text>
               </g>
             </svg>
         </div>
@@ -1102,7 +1102,7 @@ Content-Type: application/json
           <tbody>
             <tr><th scope="row">接入与多实例</th><td>SSH + 逐机手工配环境；共享账号，手工隔离</td><td>CLI + 单会话 profile；单用户单通道</td><td>用户免部署，CIW 随开随连，一账号多实例</td></tr>
             <tr><th scope="row">人机协作</th><td>无，靠人工复制粘贴</td><td>无</td><td>内置邮件 / 知识库 / 流程卡，打通跨角色交接与沉淀</td></tr>
-            <tr><th scope="row">主机拓扑</th><td>主机与路径硬编码</td><td>单主机 / 隧道</td><td>6 role 自由组合，local / SSH 混合 + 反向隧道托管</td></tr>
+            <tr><th scope="row">主机拓扑</th><td>主机与路径硬编码</td><td>单主机 / 隧道</td><td>6 role 自由组合，daemon 由 CIW 主动接入、其余 5 个 role 均经 SSH 投送 + 反向隧道托管</td></tr>
             <tr><th scope="row">业务扩展</th><td>新能力靠改脚本</td><td>复用同源基础能力</td><td>插件式 12 包 / 85 操作 + 统一 <code>operation</code> 契约</td></tr>
             <tr><th scope="row">可靠与运维</th><td>stdout / rc，人工判断</td><td>CLI 同步返回</td><td>业务重启与会话恢复 + 超时结果追收 + 全链路日志</td></tr>
             <tr><th scope="row">安全边界</th><td>自行维护 SSH</td><td>单用户凭据</td><td>分域密钥 + 独立主机指纹 + 反向通道认证加密</td></tr>
@@ -1337,7 +1337,7 @@ Content-Type: application/json
     {name: "知识库 Wiki", desc: "自由目录树、中英文全文检索、文档级读写权限与历史快照防丢。", meta: "COLLAB"},
     {name: "流程卡 Flow", desc: "统一卡号、自由转交、授权关单与终生只读归档，打通跨角色协作。", meta: "COLLAB"},
     {name: "公共主机模板", desc: "管理员可预设常用主机与跳板机模板，团队成员开户时一键复用、无需重复填写。", meta: "ONBOARD"},
-    {name: "6 role 混合部署", desc: "六个 role 可按需分布在不同主机，local 与 SSH 自由组合。", meta: "TOPOLOGY"},
+    {name: "6 role 混合部署", desc: "六个 role 可按需分布在不同主机；daemon 由 CIW 主动接入，其余 5 个 role 均经 SSH 投送。", meta: "TOPOLOGY"},
     {name: "反向隧道托管", desc: "管理员可在控制面集中启停与监控反向 SSH 隧道，轻松跨越内网隔离。", meta: "OPS"},
     {name: "业务进程重启", desc: "重启前排水，重启后恢复实例占位，供原 CIW 自动重连。", meta: "OPS"},
     {name: "管理员代管留痕", desc: "管理员可复用同一套工作台协助用户排查配置与部署，日志如实标注操作者。", meta: "AUDIT"},
@@ -1476,7 +1476,7 @@ Content-Type: application/json
   });
 })();
 </script>
-<script src="assets/control-common.js?v=20261226c"></script>
+<script src="assets/control-common.js?v=20261226h"></script>
 <script>
 (() => {
   const acctWrap = document.getElementById('homeAcctWrap');

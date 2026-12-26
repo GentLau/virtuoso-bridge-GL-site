@@ -987,7 +987,7 @@
     return (num / 1073741824).toFixed(2) + ' GB';
   }
 
-  function bindListSearch(input, apply) {
+  function bindListSearch(input, apply, {onInput} = {}) {
     let timer, composing = false;
     const cancel = () => { clearTimeout(timer); timer = null; };
     const flush = () => {
@@ -996,7 +996,10 @@
     };
     const schedule = event => {
       cancel();
-      if (!composing && !event.isComposing) timer = setTimeout(flush, 120);
+      if (!composing && !event.isComposing) {
+        if (onInput) onInput(input.value, event);
+        timer = setTimeout(flush, 120);
+      }
     };
     input.addEventListener('compositionstart', () => { composing = true; cancel(); });
     input.addEventListener('compositionend', () => { composing = false; flush(); });
