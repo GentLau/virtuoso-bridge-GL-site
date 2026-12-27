@@ -1,8 +1,3 @@
-.topbar {
-  position: relative;
-  z-index: 40;
-}
-
 html[data-theme="dark"] body {
   background: var(--page-background);
 }
@@ -285,21 +280,6 @@ body {
   font-family: var(--font-ui);
 }
 
-.shell {
-  width: min(1500px, calc(100% - 40px));
-  padding: 0 0 56px;
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  height: 61px;
-  margin: 0 calc(50% - 50vw) 28px;
-  padding: 0 max(20px, calc((100vw - 1500px) / 2));
-  border-bottom: 1px solid var(--line);
-}
-
 .brand {
   gap: 10px;
   min-width: 0;
@@ -329,16 +309,6 @@ body {
 }
 
 @media (max-width: 780px) {
-  .shell {
-    width: calc(100% - 32px);
-  }
-
-  .topbar {
-    height: 61px;
-    margin: 0 -16px 20px;
-    padding: 0 16px;
-  }
-
   .brand-wordmark {
     max-width: 150px;
     overflow: hidden;

@@ -9,12 +9,11 @@
 <meta name="description" content="virtuoso-bridge-GL 文档中心">
 <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/theme.css?v=20261225c">
-<script src="../assets/appearance.js?v=20261226e"></script>
+<script src="../assets/appearance.js?v=20261227a"></script>
 <style>
 :root{
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
   --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --header-h:61px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:94px;color-scheme:dark light}
@@ -27,8 +26,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 .skip-link{position:fixed;left:16px;top:-80px;z-index:100;padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--bg)}
 .skip-link:focus{top:12px}
-.guide-header{position:sticky;top:0;z-index:30;height:var(--header-h);border-bottom:1px solid var(--line);background:var(--control-topbar-bg)}
-.guide-header .inner{display:flex;align-items:center;gap:26px;width:min(1500px,calc(100% - 40px));height:100%;margin:0 auto}
+.guide-header{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--rv-topbar-height,61px);border-bottom:1px solid var(--line);background:var(--control-topbar-bg)}
+.guide-header .inner{display:flex;align-items:center;gap:26px;height:100%;margin:0;padding-inline:var(--rv-topbar-gutter,max(20px,calc((100% - 1420px) / 2)))}
 .guide-brand{display:flex;align-items:center;gap:10px;flex:none;font-size:.96rem;font-weight:750;letter-spacing:-.02em}
 .guide-brand img{width:25px;height:21px}
 .guide-brand .gl{color:var(--violet)}
@@ -43,7 +42,7 @@ body[data-right-panel="experience"] .right-pane-switch-thumb{transform:translate
 .right-pane-switch button:hover{color:var(--ink)}
 .menu-toggle{display:none;cursor:pointer}
 
-.guide-shell{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:16px;align-items:start;width:min(1500px,calc(100% - 40px));margin:0 auto;padding:22px 0 60px}
+.guide-shell{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:16px;align-items:start;width:min(1500px,calc(100% - 40px));margin:0 auto;padding:calc(var(--rv-topbar-height,61px) + 22px) 0 60px}
 .guide-sidebar{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
 .eyebrow{margin:0 0 5px;color:var(--primary);font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
 .guide-nav{padding:8px 9px 12px}
@@ -168,6 +167,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 
 .guide-backdrop{display:none}
 @media (max-width:1023px){
+  .guide-header .inner{padding-inline:16px}
   .guide-shell{grid-template-columns:220px minmax(0,1fr);gap:16px}
   .mobile-toc{display:block}
   .guide-right{position:fixed;right:18px;bottom:18px;top:auto;z-index:45;display:none;width:min(360px,calc(100vw - 36px))}
@@ -176,13 +176,12 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   .experience-panel{max-height:calc(100vh - 94px);overflow:auto}
 }
 @media (max-width:780px){
-  :root{--header-h:61px}
-  .guide-header .inner{width:calc(100% - 32px);gap:12px}
+  .guide-header .inner{gap:12px}
   .guide-actions{margin-left:auto}
   .right-pane-switch{width:148px}
   .right-pane-switch button{padding:5px 5px;font-size:.68rem}
   .menu-toggle{display:inline-flex;padding:7px 10px;font-size:.72rem;white-space:nowrap}
-  .guide-shell{display:block;width:calc(100% - 32px);padding:18px 0 54px}
+  .guide-shell{display:block;width:calc(100% - 32px);padding:calc(var(--rv-topbar-height,61px) + 18px) 0 54px}
   .guide-sidebar{position:fixed;inset:0 auto 0 0;z-index:60;width:min(86vw,320px);max-height:none;padding:68px 10px 24px;background:var(--card);border:0;border-right:1px solid var(--line2);border-radius:0 16px 16px 0;transform:translateX(-102%);transition:transform .18s;box-shadow:20px 0 60px color-mix(in srgb,var(--shadow-color) 42%,transparent)}
   .nav-open .guide-sidebar{transform:none}
   .guide-backdrop{position:fixed;inset:0;z-index:55;background:var(--modal-backdrop);backdrop-filter:var(--modal-backdrop-filter);-webkit-backdrop-filter:var(--modal-backdrop-filter);border:0}
@@ -209,7 +208,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 }
 
 </style>
-<link rel="stylesheet" href="../assets/workspace.css?v=20261226e">
+<link rel="stylesheet" href="../assets/workspace.css?v=20261227a">
 </head>
 <body data-right-panel="toc">
 <a class="skip-link" href="#main">跳到正文</a>

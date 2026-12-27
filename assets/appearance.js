@@ -347,6 +347,27 @@
     return Math.max(0, Math.floor(width));
   }
 
+  function topbarGutter(candidates) {
+    const roots = candidates.filter(candidate =>
+      window.matchMedia(candidate.media).matches
+      && !candidates.some(other => other.container !== candidate.container
+        && other.container.contains(candidate.container)));
+    if (!roots.length) return null;
+    const fitted = roots[0].fitted;
+    const contentWidth = Math.max(0, Math.min(fitted.available, fitted.total) - fitted.paddingInline * 2);
+    return Math.max(0, Math.floor((root.clientWidth - contentWidth) / 2));
+  }
+
+  function syncTopbarGutter(gutter) {
+    const current = root.style.getPropertyValue('--rv-topbar-gutter');
+    if (gutter === null) {
+      if (current) root.style.removeProperty('--rv-topbar-gutter');
+      return;
+    }
+    const value = gutter + 'px';
+    if (current !== value) root.style.setProperty('--rv-topbar-gutter', value);
+  }
+
   let columnGeometryReady = false;
   let columnViews = {};
   let lastColumnSignature = '';
@@ -356,6 +377,7 @@
   function syncColumnLayouts() {
     if (!columnGeometryReady) return;
     const next = {};
+    const topbarCandidates = [];
     for (const [layout, spec] of Object.entries(COLUMN_LAYOUTS)) {
       for (const container of document.querySelectorAll(spec.selector)) {
         const available = columnAvailableWidth(container);
@@ -371,9 +393,11 @@
           container.style.setProperty('--rv-column-total', total);
         }
         if (!next[layout]) next[layout] = { ...fitted, gap: spec.gap, desired };
+        topbarCandidates.push({ media: spec.media, container, fitted });
       }
     }
     columnViews = next;
+    syncTopbarGutter(topbarGutter(topbarCandidates));
     const signature = JSON.stringify(next);
     if (signature !== lastColumnSignature) {
       lastColumnSignature = signature;

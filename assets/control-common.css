@@ -35,19 +35,19 @@ a {
   width: min(1420px, calc(100% - 40px));
   min-height: 100vh;
   margin: 0 auto;
-  padding-bottom: 56px;
+  padding: var(--rv-topbar-height, 61px) 0 56px;
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto 0;
   z-index: 40;
-  height: 61px;
+  height: var(--rv-topbar-height, 61px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 calc(50% - 50vw) 28px;
-  padding: 0 max(20px, calc((100vw - 1420px) / 2));
+  gap: 16px;
+  padding: 0 var(--rv-topbar-gutter, max(20px, calc((100% - 1420px) / 2)));
   border-bottom: 1px solid var(--line);
   background: var(--control-topbar-bg);
 }
@@ -662,9 +662,7 @@ html[data-theme="dark"] .icon-btn {
   }
 
   .topbar {
-    height: 61px;
-    margin: 0 -16px 20px;
-    padding: 0 16px;
+    padding-inline: 16px;
   }
 
 }
@@ -703,11 +701,6 @@ html[data-theme="dark"] .icon-btn {
    ========================================================================== */
 .mono { font-family: var(--font-mono); }
 .brand svg { width: 25px; height: 21px; flex: none; }
-
-.mail-shell .topbar {
-  margin-inline: calc(var(--rv-mail-page-inset, 20px) * -1);
-  padding-inline: var(--rv-mail-page-inset, 20px);
-}
 
 /* Top-Right Unified User Account Control (36px height matching HEAD topbar pills) */
 .acct-menu-wrap { position: relative; }

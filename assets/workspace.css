@@ -1,4 +1,5 @@
 :root {
+  --rv-topbar-height: 61px;
   --rv-page-inset: 16px;
   --rv-page-width: calc(100% - 2 * var(--rv-page-inset));
   --rv-workspace-gap: 16px;
@@ -183,7 +184,7 @@ html[data-theme="dark"] .personal-page-bar {
 
 @media screen {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell,
-  .guide-shell, .guide-header .inner, .guide-main-lane .site-footer .inner { width: var(--rv-page-width); }
+  .collab-shell, .guide-shell, .guide-main-lane .site-footer .inner { width: var(--rv-page-width); }
 
   /* Track placement stays the same when a section has no contextual actions. */
   #adminWorkspace, #accountWorkspace {
@@ -209,10 +210,12 @@ html[data-theme="dark"] .personal-page-bar {
 @media screen and (min-width: 1024px) {
   body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell,
   .collab-shell {
+    width:100%; margin:0; padding-top:0;
     height:100dvh; min-height:0; padding-bottom:0; display:flex; flex-direction:column; overflow:hidden;
   }
-  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar,
-  .collab-shell > .topbar { flex:none; }
+  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .auth-center,
+  .collab-shell > .auth-center { margin-top:calc(var(--rv-topbar-height) + 34px); }
+  body[data-workspace="admin"] > .shell > .admin-auth-center { margin-top:calc(var(--rv-topbar-height) + 40px); }
   #page-personal { flex:1; min-height:0; display:flex; flex-direction:column; }
   #adminWorkspace, #accountWorkspace, #collabDesk {
     flex:1; min-height:0; overflow:hidden; align-items:stretch; column-gap:0;
@@ -220,7 +223,7 @@ html[data-theme="dark"] .personal-page-bar {
     width:min(100%,var(--rv-column-total,1428px)); margin-inline:auto;
   }
   .guide-shell {
-    height:calc(100dvh - var(--header-h)); min-height:0; overflow:hidden; align-items:stretch; column-gap:0; padding-block:0;
+    height:100dvh; min-height:0; overflow:hidden; align-items:stretch; column-gap:0; padding-block:0;
     grid-template-columns:var(--rv-column-tracks,[nav]minmax(0,250px) [main]minmax(0,928px) [actions]minmax(0,250px));
     width:min(100%,var(--rv-column-total,1428px)); margin-inline:auto;
   }
@@ -229,7 +232,8 @@ html[data-theme="dark"] .personal-page-bar {
   #collabDesk > :is(.collab-nav, .collab-main-lane, .collab-rail),
   .guide-shell > :is(.guide-sidebar-lane, .guide-main-lane, .guide-right) {
     min-width:0; min-height:0; height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
-    grid-auto-rows:max-content; align-content:start; padding:16px 10px 24px; box-sizing:border-box;
+    grid-auto-rows:max-content; align-content:start;
+    padding:calc(var(--rv-topbar-height) + 16px) 10px 24px; box-sizing:border-box;
     scrollbar-width:none;
   }
   #adminWorkspace > :is(.admin-rail, .rv-main-panel, .rv-context)::-webkit-scrollbar,
@@ -238,11 +242,11 @@ html[data-theme="dark"] .personal-page-bar {
   .guide-shell > :is(.guide-sidebar-lane, .guide-main-lane, .guide-right)::-webkit-scrollbar { width:0; height:0; }
 }
 @media screen and (min-width: 761px) {
-  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar {
-    margin-inline: calc(var(--rv-page-inset) * -1);
-    padding-inline: var(--rv-page-inset);
-  }
   .guide-shell .mobile-toc { display: none; }
+}
+@media screen and (min-width: 781px) and (max-width: 1023px) {
+  body:is([data-workspace="admin"], [data-workspace="personal"]) > .shell > .topbar,
+  .collab-shell > .topbar { padding-inline: var(--rv-page-inset); }
 }
 @media screen and (min-width: 761px) and (max-width: 1023px) {
   #accountWorkspace .personal-left-rail {
@@ -779,7 +783,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 .rv-config-preview .diff-card-new::before { content:"修改后"; color:var(--muted); }
 .rv-config-preview .panel-actions { display:grid; gap:6px; padding:10px 14px 12px; border-bottom:1px solid var(--line); }
 @media (min-width:761px) and (max-width:1023px) {
-  #accountWorkspace > .personal-actions-lane { position:sticky; top:calc(var(--header-h, 68px) + var(--rv-workspace-gap)); }
+  #accountWorkspace > .personal-actions-lane { position:sticky; top:calc(var(--rv-topbar-height) + var(--rv-workspace-gap)); }
 }
 @media (max-width:760px) {
   .rv-config-preview .panel-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1086,7 +1090,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 #adminWorkspace .row-item-actions{flex-wrap:wrap}
 #adminWorkspace .panel-head #admActions{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:760px){
-  .mail-shell .topbar{width:auto;margin-inline:-12px}
   .admin-rail .admin-section-nav-card,.personal-left-rail .personal-nav-panel{display:none}
   #adminWorkspace .admin-rail,.personal-workspace .personal-left-rail{position:static}
   .section-picker.field{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0}
