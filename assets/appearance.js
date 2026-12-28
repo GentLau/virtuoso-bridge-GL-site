@@ -764,7 +764,7 @@
     reset.addEventListener('click', () => updateAppearance(DEFAULT_APPEARANCE, true));
     panel.appendChild(reset);
 
-    document.body.appendChild(panel);
+    wrap.appendChild(panel);
     bindPanel();
     syncPanel();
   }

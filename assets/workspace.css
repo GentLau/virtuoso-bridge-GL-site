@@ -71,21 +71,27 @@ html.rv-column-resizing * { cursor: col-resize; user-select: none; }
   }
 }
 
+/* One floating card shell and one compact side-card heading for every three-column page. */
+.rv-card {
+  min-width:0; border:1px solid var(--card-border); border-radius:16px; background:var(--card);
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.rv-card-head {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:14px 16px 12px; border-bottom:1px solid var(--line); background:var(--subtle);
+}
+.rv-card-head>div {min-width:0}
+.rv-card-head .eyebrow {line-height:1.35}
+.rv-card-head h2 {margin:0; color:var(--ink); font-size:15px; line-height:1.35; letter-spacing:-.02em; overflow-wrap:anywhere}
+
 /* Reading styles shared by the documentation site and Wiki. */
 .document-panel {
-  min-width:0;padding:0 30px 30px;overflow:hidden;
-  border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);
-  font:16px/1.75 var(--font-ui);
+  padding:0 30px 30px; font:16px/1.75 var(--font-ui);
 }
 .doc-hero {margin:0 -30px;padding:24px 30px 20px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .doc-kicker {display:block;margin:0 0 11px;color:var(--primary);font:700 .68rem/1.4 var(--font-mono);letter-spacing:.13em;text-transform:uppercase}
 .doc-hero h1 {margin:0;font-size:clamp(2rem,4vw,3.15rem);line-height:1.14;letter-spacing:-.045em}
 .doc-hero p {max-width:690px;margin:14px 0 0;color:var(--muted);font-size:.98rem}
-/* Shared compact heading for side cards on Wiki, Flow and Docs. */
-.collab-head {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--subtle)}
-.collab-head>div {min-width:0}
-.collab-head .eyebrow {line-height:1.35}
-.collab-head h2 {margin:0;font-size:15px;line-height:1.35;letter-spacing:-.02em;overflow-wrap:anywhere}
 .markdown-body {padding-top:18px;color:var(--text-code);font-size:.96rem;line-height:1.82;overflow-wrap:anywhere}
 .markdown-body > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote),
 .collab-prose > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote) {max-width:74ch}
@@ -152,17 +158,6 @@ html.rv-column-resizing * { cursor: col-resize; user-select: none; }
 .command-settings .command-scope {max-width:320px;margin-bottom:14px}
 .command-settings .command-message {margin:12px 0 0;color:var(--danger-ink);font-size:12px}
 
-/* Standard settings card headings. */
-.personal-rail-head {
-  padding:14px 16px 12px;
-  gap:10px;
-  background:var(--subtle);
-}
-.personal-rail-head h2 {
-  font-size:15px;
-  line-height:1.25;
-  letter-spacing:-.02em;
-}
 .personal-page-bar {
   padding:16px 22px 14px;
   gap:14px;
@@ -875,11 +870,9 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
 .instance-ciw > span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 .instance-ciw > bdi { flex:none; white-space:pre; }
 .instance-rail { display:grid; gap:var(--rv-workspace-gap); }
-.instance-rail .instance-actions { overflow:visible; }
 .instance-global-actions, .instance-local-actions { display:grid; gap:8px; min-width:0; }
 .instance-global-actions:empty, .instance-local-actions:empty { display:none; }
 .instance-rail-divider { height:1px; background:var(--line); }
-.instance-actions .personal-rail-head { border-radius:16px 16px 0 0; }
 .instance-actions .personal-connect-body { display:grid; gap:8px; }
 .instance-actions .btn { width:100%; min-height:34px; }
 .instance-object { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; }

@@ -9,7 +9,7 @@
 <meta name="description" content="virtuoso-bridge-GL 文档中心">
 <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/theme.css?v=20261225c">
-<script src="../assets/appearance.js?v=20261227a"></script>
+<script src="../assets/appearance.js?v=20261228b"></script>
 <style>
 :root{
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
@@ -43,7 +43,6 @@ body[data-right-panel="experience"] .right-pane-switch-thumb{transform:translate
 .menu-toggle{display:none;cursor:pointer}
 
 .guide-shell{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:16px;align-items:start;width:min(1500px,calc(100% - 40px));margin:0 auto;padding:calc(var(--rv-topbar-height,61px) + 22px) 0 60px}
-.guide-sidebar{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
 .eyebrow{margin:0 0 5px;color:var(--primary);font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
 .guide-nav{padding:8px 9px 12px}
 .guide-nav-group{margin-top:22px}
@@ -80,7 +79,6 @@ body[data-right-panel="experience"] .right-pane-switch-thumb{transform:translate
 .try-code:disabled{cursor:not-allowed;opacity:.62}
 
 .guide-right{min-width:0;display:grid;gap:16px}
-.guide-toc{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
 .guide-toc-body{padding:10px 10px 12px}
 body[data-right-panel="toc"] .experience-dock{display:none}
 body[data-right-panel="experience"] .guide-toc{display:none}
@@ -93,11 +91,6 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 .guide-toc .guide-index-group-count{margin-left:auto;color:var(--muted);font:600 .66rem/1.48 var(--mono)}
 
 .experience-dock{min-width:0}
-.experience-panel{overflow:hidden;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 3.5%,transparent),transparent 44%),var(--card);box-shadow:var(--shadow)}
-.experience-head{display:flex;align-items:center;gap:12px;padding:14px 15px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--subtle) 60%,transparent)}
-.experience-title{min-width:0}
-.experience-title small{display:block;color:var(--primary);font:700 .58rem/1.4 var(--mono);letter-spacing:.1em}
-.experience-title strong{display:block;margin-top:2px;font-size:.94rem}
 .experience-status{display:inline-flex;align-items:center;gap:5px;margin-left:auto;color:var(--green);font-size:.65rem;white-space:nowrap}
 .experience-status i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px color-mix(in srgb,var(--green) 55%,transparent)}
 .experience-status.is-coming{color:var(--yellow)}
@@ -172,8 +165,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   .mobile-toc{display:block}
   .guide-right{position:fixed;right:18px;bottom:18px;top:auto;z-index:45;display:none;width:min(360px,calc(100vw - 36px))}
   body.right-pane-active .guide-right{display:block}
-  .experience-dock{position:static;width:auto}
-  .experience-panel{max-height:calc(100vh - 94px);overflow:auto}
+  .experience-dock{position:static;width:auto;max-height:calc(100vh - 94px);overflow-y:auto;overscroll-behavior:contain}
 }
 @media (max-width:780px){
   .guide-header .inner{gap:12px}
@@ -182,7 +174,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   .right-pane-switch button{padding:5px 5px;font-size:.68rem}
   .menu-toggle{display:inline-flex;padding:7px 10px;font-size:.72rem;white-space:nowrap}
   .guide-shell{display:block;width:calc(100% - 32px);padding:calc(var(--rv-topbar-height,61px) + 18px) 0 54px}
-  .guide-sidebar{position:fixed;inset:0 auto 0 0;z-index:60;width:min(86vw,320px);max-height:none;padding:68px 10px 24px;background:var(--card);border:0;border-right:1px solid var(--line2);border-radius:0 16px 16px 0;transform:translateX(-102%);transition:transform .18s;box-shadow:20px 0 60px color-mix(in srgb,var(--shadow-color) 42%,transparent)}
+  .guide-shell>.guide-sidebar-lane>.guide-sidebar{position:fixed;inset:0 auto 0 0;z-index:60;width:min(86vw,320px);max-height:none;padding:68px 10px 24px;background:var(--card);border:0;border-right:1px solid var(--line2);border-radius:0 16px 16px 0;transform:translateX(-102%);transition:transform .18s;box-shadow:20px 0 60px color-mix(in srgb,var(--shadow-color) 42%,transparent)}
   .nav-open .guide-sidebar{transform:none}
   .guide-backdrop{position:fixed;inset:0;z-index:55;background:var(--modal-backdrop);backdrop-filter:var(--modal-backdrop-filter);-webkit-backdrop-filter:var(--modal-backdrop-filter);border:0}
   .nav-open .guide-backdrop{display:block}
@@ -208,7 +200,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 }
 
 </style>
-<link rel="stylesheet" href="../assets/workspace.css?v=20261227a">
+<link rel="stylesheet" href="../assets/workspace.css?v=20261228b">
 </head>
 <body data-right-panel="toc">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -232,16 +224,18 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 <button class="guide-backdrop" type="button" data-guide-backdrop aria-label="关闭文档导航"></button>
 <div class="guide-shell">
   <div class="guide-sidebar-lane">
-  <aside class="guide-sidebar" id="guide-sidebar">
-    <header class="collab-head">
-      <p class="eyebrow">Documentation</p>
-      <h2>目录</h2>
+  <aside class="rv-card guide-sidebar" id="guide-sidebar">
+    <header class="rv-card-head collab-head">
+      <div>
+        <p class="eyebrow">Documentation</p>
+        <h2>目录</h2>
+      </div>
     </header>
     <nav class="guide-nav" id="guide-nav" aria-label="文档章节"></nav>
   </aside>
   </div>
   <div class="guide-main-lane">
-  <main class="guide-main document-panel" id="main">
+  <main class="rv-card guide-main document-panel" id="main">
     <div id="doc-view" aria-live="polite"></div>
   </main>
   <footer class="site-footer">
@@ -252,19 +246,21 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   </footer>
   </div>
   <div class="guide-right">
-    <aside class="guide-toc" id="guide-toc-panel">
-      <header class="collab-head">
-        <p class="eyebrow">On This Page</p>
-        <h2>本页目录</h2>
+    <aside class="rv-card guide-toc" id="guide-toc-panel">
+      <header class="rv-card-head collab-head">
+        <div>
+          <p class="eyebrow">On This Page</p>
+          <h2>本页目录</h2>
+        </div>
       </header>
       <div id="sidebar-toc" class="guide-toc-body"></div>
     </aside>
     <aside class="experience-dock" aria-label="体验台即将上线">
-      <div class="experience-panel" id="experience-panel">
-        <div class="experience-head">
-          <div class="experience-title"><small>API Console</small><strong>体验台</strong></div>
+      <div class="rv-card experience-panel" id="experience-panel">
+        <header class="rv-card-head">
+          <div><p class="eyebrow" lang="en">API Console</p><h2>体验台</h2></div>
           <span class="experience-status is-coming"><i></i>即将上线</span>
-        </div>
+        </header>
         <div class="experience-body experience-coming-soon">
           <div class="experience-coming-icon" aria-hidden="true">⌁</div>
           <strong>体验台正在完善</strong>
@@ -971,6 +967,6 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 })();
 
 </script>
-<script src="../assets/control-common.js?v=20261226h"></script>
+<script src="../assets/control-common.js?v=20261228b"></script>
 </body>
 </html>
