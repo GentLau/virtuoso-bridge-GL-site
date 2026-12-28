@@ -6,7 +6,6 @@
   --rv-mail-page-inset: 20px;
   --rv-mail-page-width: calc(100% - 2 * var(--rv-mail-page-inset));
   --rv-mail-gap: 14px;
-  --rv-mail-list-head-padding: 17px 18px 12px;
   --rv-mail-reader-padding: 24px 28px;
   --rv-mail-title-size: 24px;
 }
