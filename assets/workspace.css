@@ -81,15 +81,11 @@ html.rv-column-resizing * { cursor: col-resize; user-select: none; }
 .doc-kicker {display:block;margin:0 0 11px;color:var(--primary);font:700 .68rem/1.4 var(--font-mono);letter-spacing:.13em;text-transform:uppercase}
 .doc-hero h1 {margin:0;font-size:clamp(2rem,4vw,3.15rem);line-height:1.14;letter-spacing:-.045em}
 .doc-hero p {max-width:690px;margin:14px 0 0;color:var(--muted);font-size:.98rem}
-.guide-sidebar-head,.guide-toc-head,.collab-wiki .collab-head {
-  padding:15px 16px 12px;border-bottom:1px solid var(--line);background:var(--card);font:16px/1.75 var(--font-ui);
-}
-.guide-sidebar-head h2,.guide-toc-head h2,.collab-wiki .collab-head h2 {
-  margin:0;color:var(--ink);font-size:20px;line-height:1.75;letter-spacing:-.025em;
-}
-.guide-sidebar-head .eyebrow,.guide-toc-head .eyebrow,.collab-wiki .collab-head .eyebrow {
-  margin:0 0 5px;color:var(--primary);font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;
-}
+/* Shared compact heading for side cards on Wiki, Flow and Docs. */
+.collab-head {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--subtle)}
+.collab-head>div {min-width:0}
+.collab-head .eyebrow {line-height:1.35}
+.collab-head h2 {margin:0;font-size:15px;line-height:1.35;letter-spacing:-.02em;overflow-wrap:anywhere}
 .markdown-body {padding-top:18px;color:var(--text-code);font-size:.96rem;line-height:1.82;overflow-wrap:anywhere}
 .markdown-body > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote),
 .collab-prose > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote) {max-width:74ch}
@@ -124,7 +120,6 @@ html.rv-column-resizing * { cursor: col-resize; user-select: none; }
 .markdown-body hr {margin:34px 0;border:0;border-top:1px solid var(--line)}
 .markdown-body img {display:block;max-width:100%;max-height:none;height:auto}
 @media (max-width:780px) {
-  .guide-sidebar-head {padding-inline:10px}
   .document-panel {padding:0 20px 24px}
   .doc-hero {margin:0 -20px;padding:22px 20px 18px}
   .doc-hero h1 {font-size:2rem}
@@ -317,7 +312,7 @@ html[data-theme="dark"] .personal-page-bar {
 .modal-backdrop[hidden] { display: none; }
 
 /* Shared appearance picker for control panels and the documentation header. */
-.appearance-wrap { position: relative; display: inline-flex; flex: none; }
+.appearance-wrap { display: inline-flex; flex: none; }
 .appearance-trigger,
 .topbar-icon-link {
   width: 36px;
@@ -352,9 +347,7 @@ html[data-theme="dark"] .topbar-icon-link { background: var(--surface-hover); }
 }
 
 .appearance-panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
+  position: fixed;
   z-index: 90;
   width: min(304px, calc(100vw - 24px));
   max-height: calc(100vh - 80px);
@@ -707,16 +700,6 @@ html[data-theme][data-topbar-blur="gaussian"] body .topbar {
 }
 html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
   background: var(--guide-header-bg-blurred);
-}
-@media (max-width: 480px) {
-  .appearance-panel {
-    position: fixed;
-    top: 70px;
-    right: 12px;
-    left: 12px;
-    width: auto;
-    max-height: calc(100vh - 82px);
-  }
 }
 @media (max-width: 360px) {
   .guide-header .guide-actions .right-pane-switch { width: 104px; }

@@ -1088,10 +1088,10 @@
       });
     }
 
-    function setHandleWidth(entry, spec, target) {
+    function setHandleWidth(entry, spec, target, persist) {
       const layout = entry.layout.name;
       const view = appearance.columnView(layout);
-      if (!view) return;
+      if (!view) return false;
       const limits = appearance.columnLimits(layout, spec.side);
       const others = sideOrder.filter(side => side !== spec.side)
         .reduce((sum, side) => sum + view.widths[side], 0);
@@ -1099,18 +1099,19 @@
         Math.floor(view.available - view.inset - others)));
       const value = Math.max(limits.min, Math.min(maxWidth, Math.round(target)));
       const current = Math.round(view.widths[spec.side]);
-      if (value === current) return;
+      if (value === current) return false;
       const desired = view.desired;
       const frozen = sideOrder.some(side => desired[side] !== Math.round(view.widths[side]));
-      if (frozen) {
-        appearance.setColumnWidths(layout, {
+      const widths = frozen
+        ? {
           ...Object.fromEntries(sideOrder.map(side => [side, Math.round(view.widths[side])])),
           [spec.side]:value,
-        });
-      } else {
-        appearance.setColumnWidth(layout, spec.side, value);
-      }
+        }
+        : { [spec.side]:value };
+      if (persist) appearance.setColumnWidths(layout, widths);
+      else appearance.previewColumnWidths(layout, widths);
       refresh(entry);
+      return true;
     }
 
     function bind(entry, handle, spec) {
@@ -1122,13 +1123,14 @@
         event.stopPropagation();
         const startX = event.clientX;
         const startWidth = view.widths[spec.side];
-        let lastTarget = null;
+        let lastTarget = null, changed = false;
         const signal = new AbortController();
         handle.classList.add('is-dragging');
         document.documentElement.classList.add('rv-column-resizing');
         try { handle.setPointerCapture(event.pointerId); } catch {}
         const finish = () => {
           signal.abort();
+          if (changed) appearance.commitColumnWidths();
           handle.classList.remove('is-dragging');
           document.documentElement.classList.remove('rv-column-resizing');
           schedule();
@@ -1138,7 +1140,7 @@
           const target = Math.round(startWidth + spec.coefficient * (move.clientX - startX));
           if (target === lastTarget) return;
           lastTarget = target;
-          setHandleWidth(entry, spec, target);
+          changed = setHandleWidth(entry, spec, target, false) || changed;
         }, { signal: signal.signal });
         window.addEventListener('pointerup', finish, { signal: signal.signal });
         window.addEventListener('pointercancel', finish, { signal: signal.signal });
@@ -1163,7 +1165,7 @@
         const view = appearance.columnView(entry.layout.name);
         if (!view) return;
         const step = (event.shiftKey ? 40 : 16) * (event.key === 'ArrowRight' ? 1 : -1);
-        setHandleWidth(entry, spec, Math.round(view.widths[spec.side] + spec.coefficient * step));
+        setHandleWidth(entry, spec, Math.round(view.widths[spec.side] + spec.coefficient * step), true);
       });
     }
 
