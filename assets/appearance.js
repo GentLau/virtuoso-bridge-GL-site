@@ -842,7 +842,7 @@
     const close = make('button', 'appearance-editor-close', '✕');
     close.type = 'button';
     close.setAttribute('aria-label', '关闭自定义主题');
-    close.addEventListener('click', closeEditor);
+    close.addEventListener('click', () => common.requestModalClose());
     header.append(title, close);
 
     const body = make('div', 'modal-body appearance-editor-body');
@@ -860,6 +860,7 @@
         if (!seeds) return;
         draft = seeds;
         syncEditor();
+        card.dispatchEvent(new Event('vbgl:form-dirty', { bubbles: true }));
       });
       copyRow.append(button);
     });
@@ -970,7 +971,7 @@
     const cancel = make('button', 'appearance-button', '取消');
     cancel.type = 'button';
     cancel.id = 'appearanceCustomCancel';
-    cancel.addEventListener('click', closeEditor);
+    cancel.addEventListener('click', () => common.requestModalClose());
     const save = make('button', 'appearance-button appearance-button-primary', '保存并应用');
     save.type = 'button';
     save.id = 'appearanceCustomSave';

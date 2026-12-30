@@ -9,7 +9,7 @@
 <meta name="description" content="virtuoso-bridge-GL 文档中心">
 <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/theme.css?v=20261225c">
-<script src="../assets/appearance.js?v=20261228b"></script>
+<script src="../assets/appearance.js?v=20261230a"></script>
 <style>
 :root{
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
@@ -193,6 +193,13 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.guide-sidebar>.doc-tools{margin:0;padding:9px 9px 8px;border-bottom:1px solid var(--line)}
+.guide-sidebar>.doc-tools input{width:100%;flex:1}
+.guide-sidebar>#doc-search-results{display:grid;gap:6px;max-height:min(50dvh,380px);margin:0;padding:8px 9px 12px;overflow:auto}
+.guide-sidebar>#doc-search-results:empty{display:none}
+.guide-sidebar>#doc-search-results a{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--subtle);font-size:.84rem;line-height:1.45}
+.guide-sidebar>#doc-search-results a:hover{border-color:var(--primary);color:var(--primary)}
+.guide-sidebar .guide-nav[hidden]{display:none}
 @media print{
   .guide-header,.guide-sidebar-lane,.guide-toc,.mobile-toc,.doc-pager,.site-footer,.code-copy{display:none!important}
   body{background:var(--print-bg);color:var(--print-ink)}
@@ -645,17 +652,22 @@ body[data-right-panel="experience"] .guide-toc{display:none}
     return operationHeadings;
   }
   function addDocSearch() {
+    var sidebar = document.querySelector('.guide-sidebar');
+    var header = sidebar && sidebar.querySelector('.rv-card-head');
+    if (!sidebar || !header || sidebar.querySelector('.doc-tools')) return;
     const tools = document.createElement('div'), input = document.createElement('input'), results = document.createElement('div');
     tools.className = 'doc-tools';
     results.id = 'doc-search-results';
     results.setAttribute('aria-live','polite');
     input.type = 'search'; input.placeholder = '查找手册、操作名和案例'; input.setAttribute('aria-label','查找文档');
     tools.append(input);
-    docView.querySelector('.guide-index-hero').after(tools,results);
+    header.after(tools,results);
     function showResults() {
       const needle = input.value.trim().toLowerCase();
       results.replaceChildren();
+      if (navRoot) navRoot.hidden = Boolean(needle);
       if (!needle) return;
+      if (!docsReady) { results.textContent = '正在加载文档目录…'; return; }
       for (const page of docsData.pages) {
         const keywords = (page.toc || []).map(h=>h.name).join(' ');
         if (![page.title,page.group,page.summary,page.description,page.slug,keywords].join(' ').toLowerCase().includes(needle)) continue;
@@ -668,7 +680,13 @@ body[data-right-panel="experience"] .guide-toc{display:none}
     }
     input.addEventListener('input', () => {
       showResults();
-      if (!staticMode && input.value.trim()) indexOperationHeadings().then(() => {if(input.isConnected) showResults();});
+      if (!input.value.trim()) return;
+      const repaint = () => { if (input.isConnected) showResults(); };
+      if (!docsReady) ensureDocsData().then(() => {
+        repaint();
+        if (!staticMode) indexOperationHeadings().then(repaint);
+      }).catch(() => { if (input.isConnected) results.textContent = '文档目录读取失败。'; });
+      else if (!staticMode) indexOperationHeadings().then(repaint);
     });
   }
   function setDocCategory(page) {
@@ -718,7 +736,6 @@ body[data-right-panel="experience"] .guide-toc{display:none}
       "<h1>从接入到排障，<br>每一步都有下一步。</h1>" +
       "</header>" +
       '<div class="guide-index-groups">' + groups + "</div>";
-    addDocSearch();
     closeMenu();
     resetContentScroll();
     observeToc();
@@ -953,6 +970,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   setRightPane("toc", false);
 
   syncHomeLinks();
+  addDocSearch();
   if (staticMode) {
     window.addEventListener("hashchange", route);
     if (!window.location.hash) {
@@ -967,6 +985,6 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 })();
 
 </script>
-<script src="../assets/control-common.js?v=20261228b"></script>
+<script src="../assets/control-common.js?v=20261230a"></script>
 </body>
 </html>

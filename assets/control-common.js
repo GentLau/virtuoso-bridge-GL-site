@@ -678,8 +678,13 @@
       card.setAttribute('role', 'dialog');
       card.setAttribute('aria-modal', 'true');
       root.appendChild(card);
+      root.addEventListener('mousedown', (e) => {
+        modalPointerOnBackdrop = e.target === root;
+      });
       root.addEventListener('click', (e) => {
-        if (e.target === root) requestModalClose();
+        const close = e.target === root && modalPointerOnBackdrop;
+        modalPointerOnBackdrop = false;
+        if (close) requestModalClose();
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !root.hidden) requestModalClose();
@@ -692,6 +697,8 @@
   let pendingConfirm = null;
   let modalRequestClose = null;
   let modalOnClose = null;
+  let modalCleanup = null;
+  let modalPointerOnBackdrop = false;
 
   function settlePendingConfirm(result, restoreFocus = true) {
     const pending = pendingConfirm;
@@ -705,8 +712,11 @@
 
   function finishOpenModal() {
     const onClose = modalOnClose;
+    const cleanup = modalCleanup;
     modalOnClose = null;
     modalRequestClose = null;
+    modalCleanup = null;
+    if (cleanup) cleanup();
     if (onClose) onClose();
   }
 
@@ -717,6 +727,7 @@
 
   function openModal(html, opts) {
     const options = Object.assign({}, opts || {});
+    let modalBusy = false;
     const formSpec = html && typeof html === 'object' ? html : null;
     let opener = null;
     if (formSpec) {
@@ -742,6 +753,7 @@
     // A new modal replaces any open confirmation; settle it as cancelled so no caller hangs.
     settlePendingConfirm(false, false);
     const root = ensureModalRoot();
+    modalPointerOnBackdrop = false;
     const card = byId('vbglModalCard');
     if (!root.hidden) finishOpenModal();
     card.className = 'modal-card' + (options.wide ? ' is-wide' : '') + (options.className ? ' ' + options.className : '');
@@ -757,16 +769,12 @@
       const form = card.querySelector('form');
       const cancel = card.querySelector('[data-modal-cancel]');
       if (form) {
-        let busy = false;
         const submit = form.querySelector('[type=submit]');
         const alert = form.querySelector('[data-form-error]');
-        modalRequestClose = () => {
-          if (!busy) (options.onRequestClose || closeModal)();
-        };
         form.onsubmit = async event => {
           event.preventDefault();
-          if (busy) return;
-          busy = true;
+          if (modalBusy) return;
+          modalBusy = true;
           cancel.disabled = submit.disabled = true;
           alert.hidden = true;
           try {
@@ -775,7 +783,7 @@
             alert.textContent = String(error && error.message || error || '请求失败');
             alert.hidden = false;
           } finally {
-            busy = false;
+            modalBusy = false;
             cancel.disabled = submit.disabled = false;
           }
         };
@@ -784,12 +792,89 @@
       const target = formSpec.danger ? cancel : (form?.querySelector('input:not([type="hidden"]),select,textarea,button') || cancel);
       target.focus({ preventScroll: true });
     }
+    const baseClose = () => {
+      if (modalBusy) return;
+      (options.onRequestClose || closeModal)();
+    };
+    // Dirty-close guard for any editable modal form, excluding search boxes
+    // and checkbox-only confirmation/picker dialogs. Explicit upload/removal
+    // and redraw notifications use the bubbling vbgl:form-dirty / form-clean events.
+    const transient = new AbortController();
+    modalCleanup = () => transient.abort();
+    const editableSelector = 'input:not([type="hidden"]):not([type="search"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea:not([readonly]), [contenteditable="true"]';
+    const persistedSelector = 'input:not([type="hidden"]):not([type="search"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]), select, textarea:not([readonly]), [contenteditable="true"]';
+    let formDirty = false;
+    let discardBar = null;
+    let lastField = null;
+    let lastFocus = null;
+    const markEdited = (event) => {
+      if (!(event.target instanceof Element) || !event.target.matches(editableSelector)) return;
+      if (!card.querySelector(persistedSelector)) return;
+      formDirty = true;
+    };
+    card.addEventListener('input', markEdited, { signal: transient.signal });
+    card.addEventListener('change', markEdited, { signal: transient.signal });
+    card.addEventListener('vbgl:form-dirty', () => { formDirty = true; }, { signal: transient.signal });
+    card.addEventListener('vbgl:form-clean', () => {
+      formDirty = false;
+      if (discardBar) {
+        discardBar.remove();
+        discardBar = null;
+      }
+    }, { signal: transient.signal });
+    card.addEventListener('focusin', (event) => {
+      if (event.target instanceof Element && event.target.matches('input, select, textarea, [contenteditable="true"]')) {
+        lastField = event.target;
+      }
+    }, { signal: transient.signal });
+    const showDiscard = () => {
+      if (discardBar && !discardBar.isConnected) discardBar = null;
+      if (!discardBar) {
+        discardBar = make('div', 'modal-discard');
+        discardBar.hidden = true;
+        discardBar.setAttribute('role', 'group');
+        discardBar.setAttribute('aria-label', '未保存更改确认');
+        const message = make('span', '', '有未保存的更改，确认放弃？');
+        const actions = make('div', 'modal-discard-actions');
+        const keep = make('button', 'btn btn-sm btn-secondary', '继续编辑');
+        keep.type = 'button';
+        const discard = make('button', 'btn btn-sm btn-danger', '放弃更改');
+        discard.type = 'button';
+        keep.addEventListener('click', () => {
+          discardBar.hidden = true;
+          const target = lastField && lastField.isConnected ? lastField
+            : (lastFocus && lastFocus.isConnected ? lastFocus : null);
+          if (target) target.focus({ preventScroll: true });
+        });
+        discard.addEventListener('click', () => {
+          discardBar.hidden = true;
+          baseClose();
+        });
+        actions.append(keep, discard);
+        discardBar.append(message, actions);
+        const footer = card.querySelector('.modal-foot');
+        if (footer && footer.parentNode) footer.parentNode.insertBefore(discardBar, footer);
+        else card.appendChild(discardBar);
+      }
+      lastFocus = document.activeElement instanceof Element ? document.activeElement : null;
+      discardBar.hidden = false;
+      discardBar.querySelector('button')?.focus({ preventScroll: true });
+    };
+    modalRequestClose = () => {
+      if (modalBusy) return;
+      if (formDirty) {
+        showDiscard();
+        return;
+      }
+      baseClose();
+    };
     return card;
   }
 
   function closeModal() {
     const root = byId('vbglModalRoot');
     const card = root ? byId('vbglModalCard') : null;
+    modalPointerOnBackdrop = false;
     if (root) root.hidden = true;
     if (card) card.innerHTML = '';
     settlePendingConfirm(false);
@@ -1256,6 +1341,7 @@
     validateIdentifier,
     validDirectory,
     openModal,
+    requestModalClose,
     closeModal,
     confirmAction,
     openSafetyDownloadModal,

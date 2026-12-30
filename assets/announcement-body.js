@@ -18,7 +18,7 @@
     return '';
   }
 
-  function appendInline(parent, text, imageForAttachment) {
+  function appendInline(parent, text, imageForAttachment, fileForAttachment) {
     const source = String(text || '');
     const token = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|!\[[^\]\n]*\]\(attachment:[A-Za-z0-9_-]+\)|\[[^\]\n]+\]\([^)]+\))/g;
     let last = 0;
@@ -38,15 +38,21 @@
       } else if (value.startsWith('*')) {
         parent.appendChild(make('em', '', value.slice(1, -1)));
       } else {
-        const link = value.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        const href = link ? safeHref(link[2]) : '';
-        if (link && href) {
-          const anchor = make('a', '', link[1]);
-          anchor.href = href;
-          anchor.rel = 'noreferrer';
-          parent.appendChild(anchor);
+        const attachment = /^\[([^\]\n]+)\]\(attachment:([A-Za-z0-9_-]+)\)$/.exec(value);
+        if (attachment) {
+          const node = fileForAttachment && fileForAttachment(attachment[2], attachment[1]);
+          parent.appendChild(node || document.createTextNode(attachment[1]));
         } else {
-          parent.appendChild(document.createTextNode(value));
+          const link = value.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+          const href = link ? safeHref(link[2]) : '';
+          if (link && href) {
+            const anchor = make('a', '', link[1]);
+            anchor.href = href;
+            anchor.rel = 'noreferrer';
+            parent.appendChild(anchor);
+          } else {
+            parent.appendChild(document.createTextNode(value));
+          }
         }
       }
       last = token.lastIndex;
@@ -80,8 +86,27 @@
     );
   }
 
-  function renderMarkdown(target, source, imageForAttachment) {
-    const inline = (parent,text) => appendInline(parent,text,imageForAttachment);
+  function addCodeTools(pre, code) {
+    pre.classList.add('has-code-tools');
+    const tools = make('div', 'markdown-code-tools');
+    const copy = make('button', 'markdown-code-copy', '复制');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', '复制代码');
+    let resetTimer = 0;
+    copy.addEventListener('click', () => {
+      window.VBGLCommon.copyText(code.textContent || '', '代码');
+      copy.textContent = '已复制';
+      clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        if (copy.isConnected) copy.textContent = '复制';
+      }, 1400);
+    });
+    tools.appendChild(copy);
+    pre.appendChild(tools);
+  }
+
+  function renderMarkdown(target, source, imageForAttachment, fileForAttachment) {
+    const inline = (parent,text) => appendInline(parent,text,imageForAttachment,fileForAttachment);
     clear(target);
     const lines = String(source || '').replace(/\r\n?/g, '\n').split('\n');
     let index = 0;
@@ -105,6 +130,7 @@
         const code = make('code', '', codeLines.join('\n'));
         if (fence[1]) code.dataset.language = fence[1];
         pre.appendChild(code);
+        addCodeTools(pre, code);
         target.appendChild(pre);
         continue;
       }
@@ -184,7 +210,7 @@
           quoteLines.push(lines[index].replace(/^\s*>\s?/, ''));
           index += 1;
         }
-        renderMarkdown(quote, quoteLines.join('\n'), imageForAttachment);
+        renderMarkdown(quote, quoteLines.join('\n'), imageForAttachment, fileForAttachment);
         target.appendChild(quote);
         continue;
       }
