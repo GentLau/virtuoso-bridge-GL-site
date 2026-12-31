@@ -469,7 +469,7 @@ html.home-credits-open{overflow:hidden}
       <figure class="arch-wide" aria-label="virtuoso-bridge-GL 2.0 架构总览" aria-describedby="arch-inline-desc">
         <div class="arch-scroll">
             <svg class="arch-svg" viewBox="0 94 1840 786" role="img" aria-label="virtuoso-bridge-GL 2.0 架构总览" aria-describedby="arch-inline-desc">
-              <desc id="arch-inline-desc">人类与多个 AI Agent 通过 HTTP 进入控制面与业务面；内嵌邮件、知识库与流程卡协作体系。daemon 由 CIW 主动接入并建立全双工加密连接，其余五个 role 均经 SSH 投送。</desc>
+              <desc id="arch-inline-desc">人类与多个 AI Agent 通过 HTTP 进入控制面与业务面；内嵌邮件、知识库与流程卡协作体系。virtuoso 由 CIW 主动接入并建立全双工加密连接，其余五个 role 均经 SSH 投送。</desc>
               <defs>
                 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-mid)"/></marker>
                 <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--primary)"/></marker>
@@ -591,7 +591,7 @@ html.home-credits-open{overflow:hidden}
                   <text x="914" y="645">SSH 投送</text><text x="1010" y="645">VBD 全双工</text>
                   <text x="914" y="673">文件传输</text><text x="1010" y="673">迟到追收</text>
                 </g>
-                <text x="868" y="714" font-size="10.5" fill="var(--muted)">热重启保留在线 daemon 会话</text>
+                <text x="868" y="714" font-size="10.5" fill="var(--muted)">热重启保留在线 Virtuoso 会话</text>
                 <text x="868" y="736" font-size="10.5" fill="var(--muted)">超时先查状态，避免盲目重试</text>
 
                 <line x1="822" y1="650" x2="850" y2="650" stroke="var(--text-mid)" stroke-width="1.5" marker-end="url(#ar)"/>
@@ -600,10 +600,10 @@ html.home-credits-open{overflow:hidden}
                 <!-- ================= zone C: target machines ================= -->
                 <rect x="1120" y="110" width="684" height="720" rx="14" fill="var(--card)" stroke="var(--line2)"/>
                 <text x="1136" y="142" font-size="16" font-weight="700" fill="var(--ink)">目标机器 · 六个可独立配置的 role</text>
-                <text x="1136" y="162" font-size="11.5" fill="var(--text-mid)">角色按主机灵活组合；daemon 由 CIW 主动接入，其余 5 个 role 均经 SSH 投送。</text>
+                <text x="1136" y="162" font-size="11.5" fill="var(--text-mid)">角色按主机灵活组合；virtuoso 由 CIW 主动接入，其余 5 个 role 均经 SSH 投送。</text>
 
                 <rect x="1140" y="186" width="644" height="174" rx="10" fill="var(--bg)" stroke="var(--line2)"/>
-                <text x="1156" y="212" font-size="12.5" font-weight="600" fill="var(--yellow)">daemon 主机 · 单 vbgl.il 多 CIW 上线</text>
+                <text x="1156" y="212" font-size="12.5" font-weight="600" fill="var(--yellow)">Virtuoso 主机 · 单 vbgl.il 多 CIW 上线</text>
                 <rect x="1604" y="196" width="164" height="22" rx="11" fill="color-mix(in srgb,var(--green) 9%,transparent)" stroke="color-mix(in srgb,var(--green) 42%,transparent)"/>
                 <text x="1686" y="211" font-size="10.5" fill="var(--green)" text-anchor="middle">主动反向接入</text>
 
@@ -1099,7 +1099,7 @@ Content-Type: application/json
           <tbody>
             <tr><th scope="row">接入与多实例</th><td>SSH + 逐机手工配环境；共享账号，手工隔离</td><td>CLI + 单会话 profile；单用户单通道</td><td>用户免部署，CIW 随开随连，一账号多实例</td></tr>
             <tr><th scope="row">人机协作</th><td>无，靠人工复制粘贴</td><td>无</td><td>内置邮件 / 知识库 / 流程卡，打通跨角色交接与沉淀</td></tr>
-            <tr><th scope="row">主机拓扑</th><td>主机与路径硬编码</td><td>单主机 / 隧道</td><td>6 role 自由组合，daemon 由 CIW 主动接入、其余 5 个 role 均经 SSH 投送 + 反向隧道托管</td></tr>
+            <tr><th scope="row">主机拓扑</th><td>主机与路径硬编码</td><td>单主机 / 隧道</td><td>6 role 自由组合，virtuoso 由 CIW 主动接入、其余 5 个 role 均经 SSH 投送 + 反向隧道托管</td></tr>
             <tr><th scope="row">业务扩展</th><td>新能力靠改脚本</td><td>复用同源基础能力</td><td>插件式 12 包 / 85 操作 + 统一 <code>operation</code> 契约</td></tr>
             <tr><th scope="row">可靠与运维</th><td>stdout / rc，人工判断</td><td>CLI 同步返回</td><td>业务重启与会话恢复 + 超时结果追收 + 全链路日志</td></tr>
             <tr><th scope="row">安全边界</th><td>自行维护 SSH</td><td>单用户凭据</td><td>分域密钥 + 独立主机指纹 + 反向通道认证加密</td></tr>
@@ -1334,7 +1334,7 @@ Content-Type: application/json
     {name: "知识库 Wiki", desc: "自由目录树、中英文全文检索、文档级读写权限与历史快照防丢。", meta: "COLLAB"},
     {name: "流程卡 Flow", desc: "统一卡号、自由转交、授权关单与终生只读归档，打通跨角色协作。", meta: "COLLAB"},
     {name: "公共主机模板", desc: "管理员可预设常用主机与跳板机模板，团队成员开户时一键复用、无需重复填写。", meta: "ONBOARD"},
-    {name: "6 role 混合部署", desc: "六个 role 可按需分布在不同主机；daemon 由 CIW 主动接入，其余 5 个 role 均经 SSH 投送。", meta: "TOPOLOGY"},
+    {name: "6 role 混合部署", desc: "六个 role 可按需分布在不同主机；virtuoso 由 CIW 主动接入，其余 5 个 role 均经 SSH 投送。", meta: "TOPOLOGY"},
     {name: "反向隧道托管", desc: "管理员可在控制面集中启停与监控反向 SSH 隧道，轻松跨越内网隔离。", meta: "OPS"},
     {name: "业务进程重启", desc: "重启前排水，重启后恢复实例占位，供原 CIW 自动重连。", meta: "OPS"},
     {name: "管理员代管留痕", desc: "管理员可复用同一套工作台协助用户排查配置与部署，日志如实标注操作者。", meta: "AUDIT"},

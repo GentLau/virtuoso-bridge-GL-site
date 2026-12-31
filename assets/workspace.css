@@ -992,7 +992,7 @@ html[data-theme][data-topbar-blur="gaussian"] body .guide-header {
     }
   }
   @container instance-list (268px < width <= 610px) {
-    #page-personal [data-daemon-group="online"] .instance-line {
+    #page-personal [data-virtuoso-group="online"] .instance-line {
       grid-template-rows:minmax(20px,auto) minmax(32px,auto);
     }
   }
