@@ -18,53 +18,190 @@
     return '';
   }
 
+  const ESCAPABLE = '\\`*_{}[]()#+-.!|';
+  const unescapeMarkdown = value =>
+    String(value || '').replace(/\\([\\`*_{}\[\]()#+\-.!|])/g, '$1');
+
+  function findClosingDelimiter(source, from, delimiter) {
+    for (let index = from; index < source.length; index++) {
+      const char = source[index];
+      if (char === '\n') return -1;
+      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+        index += 1;
+        continue;
+      }
+      if (source.startsWith(delimiter, index)) return index;
+    }
+    return -1;
+  }
+
+  function linkAt(source, start) {
+    let depth = 0;
+    let labelEnd = -1;
+    for (let index = start + 1; index < source.length; index++) {
+      const char = source[index];
+      if (char === '\n') return null;
+      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+        index += 1;
+        continue;
+      }
+      if (char === '[') {
+        depth += 1;
+      } else if (char === ']') {
+        if (depth === 0) {
+          labelEnd = index;
+          break;
+        }
+        depth -= 1;
+      }
+    }
+    if (labelEnd < 0 || source[labelEnd + 1] !== '(') return null;
+    let parenDepth = 0;
+    for (let index = labelEnd + 2; index < source.length; index++) {
+      const char = source[index];
+      if (char === '\n') return null;
+      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+        index += 1;
+        continue;
+      }
+      if (char === '(') {
+        parenDepth += 1;
+      } else if (char === ')') {
+        if (parenDepth === 0) {
+          return {
+            label: source.slice(start + 1, labelEnd),
+            target: source.slice(labelEnd + 2, index),
+            end: index + 1,
+          };
+        }
+        parenDepth -= 1;
+      }
+    }
+    return null;
+  }
+
+  function attachmentId(target) {
+    const match = /^attachment:([A-Za-z0-9_-]+)$/.exec(target);
+    return match ? match[1] : '';
+  }
+
   function appendInline(parent, text, imageForAttachment, fileForAttachment) {
     const source = String(text || '');
-    const token = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|!\[[^\]\n]*\]\(attachment:[A-Za-z0-9_-]+\)|\[[^\]\n]+\]\([^)]+\))/g;
-    let last = 0;
-    let match;
-    while ((match = token.exec(source)) !== null) {
-      if (match.index > last) {
-        parent.appendChild(document.createTextNode(source.slice(last, match.index)));
+    let plain = '';
+    const flushPlain = () => {
+      if (!plain) return;
+      parent.appendChild(document.createTextNode(unescapeMarkdown(plain)));
+      plain = '';
+    };
+    for (let index = 0; index < source.length;) {
+      const char = source[index];
+      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+        plain += char + source[index + 1];
+        index += 2;
+        continue;
       }
-      const value = match[0];
-      if (value.startsWith('![')) {
-        const image = /^!\[([^\]]*)\]\(attachment:([A-Za-z0-9_-]+)\)$/.exec(value);
-        parent.append(imageForAttachment && image ? imageForAttachment(image[2],image[1]) : document.createTextNode(value));
-      } else if (value.startsWith('`')) {
-        parent.appendChild(make('code', '', value.slice(1, -1)));
-      } else if (value.startsWith('**')) {
-        parent.appendChild(make('strong', '', value.slice(2, -2)));
-      } else if (value.startsWith('*')) {
-        parent.appendChild(make('em', '', value.slice(1, -1)));
-      } else {
-        const attachment = /^\[([^\]\n]+)\]\(attachment:([A-Za-z0-9_-]+)\)$/.exec(value);
-        if (attachment) {
-          const node = fileForAttachment && fileForAttachment(attachment[2], attachment[1]);
-          parent.appendChild(node || document.createTextNode(attachment[1]));
-        } else {
-          const link = value.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-          const href = link ? safeHref(link[2]) : '';
-          if (link && href) {
-            const anchor = make('a', '', link[1]);
+      if (char === '`') {
+        const close = source.indexOf('`', index + 1);
+        if (close > index + 1 && !source.slice(index + 1, close).includes('\n')) {
+          flushPlain();
+          parent.appendChild(make('code', '', source.slice(index + 1, close)));
+          index = close + 1;
+          continue;
+        }
+      }
+      if (char === '*' && source[index + 1] === '*') {
+        const close = findClosingDelimiter(source, index + 2, '**');
+        if (close > index + 2) {
+          flushPlain();
+          parent.appendChild(make('strong', '', unescapeMarkdown(source.slice(index + 2, close))));
+          index = close + 2;
+          continue;
+        }
+      }
+      if (char === '*') {
+        const close = findClosingDelimiter(source, index + 1, '*');
+        if (close > index + 1) {
+          flushPlain();
+          parent.appendChild(make('em', '', unescapeMarkdown(source.slice(index + 1, close))));
+          index = close + 1;
+          continue;
+        }
+      }
+      if (char === '!' && source[index + 1] === '[') {
+        const image = linkAt(source, index + 1);
+        const target = image ? unescapeMarkdown(image.target.trim()) : '';
+        const id = attachmentId(target);
+        if (id) {
+          flushPlain();
+          const node = imageForAttachment
+            ? imageForAttachment(id, unescapeMarkdown(image.label))
+            : null;
+          parent.appendChild(node || document.createTextNode(unescapeMarkdown(source.slice(index, image.end))));
+          index = image.end;
+          continue;
+        }
+      }
+      if (char === '[') {
+        const link = linkAt(source, index);
+        if (link) {
+          const target = unescapeMarkdown(link.target.trim());
+          const id = attachmentId(target);
+          const label = unescapeMarkdown(link.label);
+          if (id) {
+            flushPlain();
+            const node = fileForAttachment ? fileForAttachment(id, label) : null;
+            parent.appendChild(node || document.createTextNode(label));
+            index = link.end;
+            continue;
+          }
+          const href = safeHref(target);
+          if (href) {
+            flushPlain();
+            const anchor = make('a', '', label);
             anchor.href = href;
             anchor.rel = 'noreferrer';
             parent.appendChild(anchor);
           } else {
-            parent.appendChild(document.createTextNode(value));
+            flushPlain();
+            parent.appendChild(document.createTextNode(unescapeMarkdown(source.slice(index, link.end))));
           }
+          index = link.end;
+          continue;
         }
       }
-      last = token.lastIndex;
+      plain += char;
+      index += 1;
     }
-    if (last < source.length) {
-      parent.appendChild(document.createTextNode(source.slice(last)));
-    }
+    flushPlain();
   }
 
   function splitTableRow(line) {
-    return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|')
-      .map(function (cell) { return cell.trim(); });
+    let source = line.trim();
+    if (source.startsWith('|')) source = source.slice(1);
+    if (source.endsWith('|')) {
+      let slashes = 0;
+      for (let index = source.length - 2; index >= 0 && source[index] === '\\'; index--) slashes += 1;
+      if (slashes % 2 === 0) source = source.slice(0, -1);
+    }
+    const cells = [];
+    let cell = '';
+    for (let index = 0; index < source.length; index++) {
+      const char = source[index];
+      if (char === '\\' && index + 1 < source.length) {
+        const next = source[index + 1];
+        cell += next === '|' ? '|' : char + next;
+        index += 1;
+        continue;
+      }
+      if (char === '|') {
+        cells.push(cell);
+        cell = '';
+        continue;
+      }
+      cell += char;
+    }
+    cells.push(cell);
+    return cells.map(function (value) { return value.trim(); });
   }
 
   function isTableStart(lines, index) {
