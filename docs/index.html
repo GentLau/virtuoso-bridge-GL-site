@@ -207,7 +207,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 }
 
 </style>
-  <link rel="stylesheet" href="../assets/workspace.css?v=20261231a">
+<link rel="stylesheet" href="../assets/workspace.css?v=20261231b">
 </head>
 <body data-right-panel="toc">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -957,7 +957,8 @@ body[data-right-panel="experience"] .guide-toc{display:none}
   }
 
   function wrapMarkdownTables(root) {
-    root.querySelectorAll(".markdown-body > table").forEach(function (table) {
+    root.querySelectorAll(".markdown-body table").forEach(function (table) {
+      if (table.closest(".markdown-table-wrap")) return;
       var wrap = document.createElement("div");
       wrap.className = "markdown-table-wrap";
       table.parentNode.insertBefore(wrap, table);

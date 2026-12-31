@@ -153,7 +153,7 @@ html[data-site-mode="docs"] .control-only {
 .announcement-markdown ol,
 .announcement-markdown blockquote,
 .announcement-markdown pre,
-.announcement-markdown table {
+.announcement-markdown .markdown-table-wrap {
   margin: 0 0 15px;
 }
 
@@ -215,39 +215,6 @@ html[data-site-mode="docs"] .control-only {
   margin: 22px 0;
   border: 0;
   border-top: 1px solid var(--line);
-}
-
-.announcement-markdown table {
-  display: block;
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-collapse: collapse;
-  font-size: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line2) transparent;
-}
-
-.announcement-markdown th,
-.announcement-markdown td {
-  min-width: 120px;
-  padding: 8px 10px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
-
-.announcement-markdown th {
-  color: var(--muted);
-  background: var(--subtle);
-}
-
-.announcement-markdown tr:last-child td {
-  border-bottom: 0;
-}
-
-.announcement-markdown th:last-child,
-.announcement-markdown td:last-child {
-  border-right: 0;
 }
 
 .announcement-state {
