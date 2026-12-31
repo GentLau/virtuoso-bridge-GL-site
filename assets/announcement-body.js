@@ -18,15 +18,30 @@
     return '';
   }
 
-  const ESCAPABLE = '\\`*_{}[]()#+-.!|';
-  const unescapeMarkdown = value =>
-    String(value || '').replace(/\\([\\`*_{}\[\]()#+\-.!|])/g, '$1');
+  // CommonMark §2.4: any ASCII punctuation character can be backslash-escaped.
+  const ESCAPABLE = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+  function isEscapable(char) {
+    return typeof char === 'string' && char.length === 1 && ESCAPABLE.includes(char);
+  }
+  function unescapeMarkdown(value) {
+    const source = String(value || '');
+    let output = '';
+    for (let index = 0; index < source.length; index++) {
+      if (source[index] === '\\' && isEscapable(source[index + 1])) {
+        output += source[index + 1];
+        index += 1;
+        continue;
+      }
+      output += source[index];
+    }
+    return output;
+  }
 
   function findClosingDelimiter(source, from, delimiter) {
     for (let index = from; index < source.length; index++) {
       const char = source[index];
       if (char === '\n') return -1;
-      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+      if (char === '\\' && isEscapable(source[index + 1])) {
         index += 1;
         continue;
       }
@@ -41,7 +56,7 @@
     for (let index = start + 1; index < source.length; index++) {
       const char = source[index];
       if (char === '\n') return null;
-      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+      if (char === '\\' && isEscapable(source[index + 1])) {
         index += 1;
         continue;
       }
@@ -60,7 +75,7 @@
     for (let index = labelEnd + 2; index < source.length; index++) {
       const char = source[index];
       if (char === '\n') return null;
-      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+      if (char === '\\' && isEscapable(source[index + 1])) {
         index += 1;
         continue;
       }
@@ -95,7 +110,7 @@
     };
     for (let index = 0; index < source.length;) {
       const char = source[index];
-      if (char === '\\' && index + 1 < source.length && ESCAPABLE.includes(source[index + 1])) {
+      if (char === '\\' && isEscapable(source[index + 1])) {
         plain += char + source[index + 1];
         index += 2;
         continue;
@@ -143,7 +158,7 @@
       }
       if (char === '[') {
         const link = linkAt(source, index);
-        if (link) {
+        if (link && link.label) {
           const target = unescapeMarkdown(link.target.trim());
           const id = attachmentId(target);
           const label = unescapeMarkdown(link.label);
