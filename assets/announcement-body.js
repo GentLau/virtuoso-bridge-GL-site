@@ -327,7 +327,9 @@
           index += 1;
         }
         table.appendChild(tbody);
-        target.appendChild(table);
+        const wrap = make('div', 'markdown-table-wrap');
+        wrap.appendChild(table);
+        target.appendChild(wrap);
         continue;
       }
 

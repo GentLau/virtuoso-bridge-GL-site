@@ -207,7 +207,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
 }
 
 </style>
-<link rel="stylesheet" href="../assets/workspace.css?v=20261228e">
+  <link rel="stylesheet" href="../assets/workspace.css?v=20261231a">
 </head>
 <body data-right-panel="toc">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -793,6 +793,7 @@ body[data-right-panel="experience"] .guide-toc{display:none}
       tocHtml + "</nav></details>" +
       '<article class="markdown-body">' + page.html + "</article>" + pager;
     attachCodeTools(docView);
+    wrapMarkdownTables(docView);
     setDocCategory(page);
     closeMenu();
     resetContentScroll();
@@ -952,6 +953,15 @@ body[data-right-panel="experience"] .guide-toc{display:none}
         tools.appendChild(tryButton);
       }
       block.appendChild(tools);
+    });
+  }
+
+  function wrapMarkdownTables(root) {
+    root.querySelectorAll(".markdown-body > table").forEach(function (table) {
+      var wrap = document.createElement("div");
+      wrap.className = "markdown-table-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
     });
   }
 
